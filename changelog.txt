@@ -5,7 +5,6 @@
 
 ~1.22_v2.0.0-dev.XX~
 - Mechanized Mixer & Cutting Board partially added; no they don't work yet stop asking me
-- Dedicated cork/uncork button?
 - Current trader building changed to spawn in temperate climates; desert + cold trader buildings added
 - New, larger spile mold shape
 
@@ -16,12 +15,17 @@ Lazula fixes:
 - Fixed: Vanilla bug caused item stacks to match wrong cooking recipe ingredient
     For example, compote now properly matches the wine slot and requires 0.1L.
     Previously, it matched the syrup slot, thus requiring 0.5L.
+- Fixed: Default wax was incorrectly set to cold instead of hot
+- Fixed: Ghosting when using inventory merging for stoppable containers
+- Fixed: Setting stoppable container liquid contents removed stoppers and sealants
+- Fixed: Couldn't seal stoppable containers in inventory
 - Feature: Allow multiple items on a single meat hook
 - Modding: Change "meatHookShape" to "meatHookShapeLoc"
 - Tweak: Add custom meal naming for:
   - Au gratin
   - Compote
-- Tweak: Add custom meal naming for au gratin
+  - Hot pasta
+- Tweak: Added more accurate ingredient detection for meal naming
 
 
 ~1.22_v2.0.0-dev.32~
