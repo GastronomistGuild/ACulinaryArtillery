@@ -222,7 +222,7 @@ namespace ACulinaryArtillery
 
         #endregion
 
-        public string GetContainedInfo(ItemSlot inSlot)
+        public new string GetContainedInfo(ItemSlot inSlot)
         {
             float litres = GetCurrentLitres(inSlot.Itemstack);
             ItemStack? contentStack = GetContent(inSlot.Itemstack);
