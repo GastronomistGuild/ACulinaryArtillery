@@ -659,6 +659,84 @@ namespace ACulinaryArtillery
                         MealFormat = Lang.Get(MealFormat, getMainIngredientsString(VegetableNames, VegetableNamesFormat), AddsFormat != "meal-adds-meatysalad" ? Lang.Get(AddsFormat, ToppingIngredientsString, FreshIngredientsString, FriedIngredientsString) : "");
                         return MealFormat.Trim().UcFirst();
                     }
+                case "yogurtmeal":
+                    {
+                        List<string> FruitNames = [];
+                        string? YogurtName = null;
+                        string? FruitCandyName = null;
+                        string? NutsName = null;
+                        string? SweetenerName = null;
+
+                        bool multiCandy = false;
+                        bool multiNuts = false;
+
+                        int max = 0;
+
+                        foreach ((ItemStack stack, int quantity) in quantitiesByStack)
+                        {
+                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+
+                            if (ingredient?.TypeName == "yogurt")
+                            {
+                                YogurtName = getMainIngredientName(stack, recipeCode);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "fruit")
+                            {
+                                string name = ingredientName(stack, EnumIngredientNameType.InsturmentalCase);
+                                if (!FruitNames.Contains(name)) FruitNames.Add(name);
+
+                                max += quantity;
+
+                                if (FruitNames.Count == 4)
+                                {
+                                    FruitNames = [Lang.Get("meal-ingredient-yogurtmeal-primary-generic-fruit")];
+                                }
+
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "fruitcandy")
+                            {
+                                if (FruitCandyName != null) multiCandy = true;
+                                AddMultiIngredientInstrumental(stack, recipeCode, "fruitcandy", ref FruitCandyName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "nuts")
+                            {
+                                if (NutsName != null) multiNuts = true;
+                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "sweetener")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "sweetener", ref SweetenerName);
+                                continue;
+                            }
+                        }
+
+
+
+                        if (multiCandy) FruitCandyName = Lang.Get("meal-adds-yogurtmeal-lotsof", FruitCandyName);
+                        if (multiNuts) NutsName = Lang.Get("meal-adds-yogurtmeal-lotsof", NutsName);
+                        if (SweetenerName?.Contains("gelatin") == true) SweetenerName = Lang.Get("meal-adds-yogurtmeal-chunksof", SweetenerName);
+
+                        List<string?> FreshIngredientNames = [
+                            .. FruitNames,
+                            FruitCandyName,
+                            NutsName,
+                            SweetenerName
+                        ];
+                        FreshIngredientNames = [.. FreshIngredientNames.Where(s => s != null)!];
+
+
+                        string MealFormat = getMaxMealFormat("meal", recipeCode, max);
+                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString([YogurtName!], "{0}"), getMealAddsString("meal-adds-yogurtmeal-fresh", FreshIngredientNames!));
+                        return MealFormat.Trim().UcFirst();
+                    }
             }
 
             return base.GetNameForMergedIngredients(worldForResolve, recipe, quantitiesByStack);
