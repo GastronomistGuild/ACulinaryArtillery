@@ -21,10 +21,7 @@ Lazula fixes:
 - Fixed: Couldn't seal stoppable containers in inventory
 - Feature: Allow multiple items on a single meat hook
 - Modding: Change "meatHookShape" to "meatHookShapeLoc"
-- Tweak: Add custom meal naming for:
-  - Au gratin
-  - Compote
-  - Hot pasta
+- Tweak: Add custom meal naming for all EF meals
 - Tweak: Added more accurate ingredient detection for meal naming
 
 
