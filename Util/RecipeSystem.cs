@@ -517,6 +517,148 @@ namespace ACulinaryArtillery
                         MealFormat = Lang.Get(MealFormat, getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat), getMealAddsString(ExtraIngredientsFormat, ExtraIngredientNames!));
                         return MealFormat.Trim().UcFirst();
                     }
+                case "meatysalad":
+                    {
+                        List<string> VegetableNames = [];
+                        string? MeatName = null;
+                        string? FruitName = null;
+                        string? CheeseName = null;
+                        string? BreadCrumbsName = null;
+                        string? NutsName = null;
+                        string? CookedEggName = null;
+                        string? FriedFoodName = null;
+                        string? ToppingName = null;
+                        string? SaltName = null;
+
+                        int max = 0;
+
+                        foreach ((ItemStack stack, int quantity) in quantitiesByStack)
+                        {
+                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+
+                            if (ingredient?.TypeName == "vegetable")
+                            {
+                                string name = getMainIngredientName(stack, recipeCode, VegetableNames.Count > 0);
+                                if (!VegetableNames.Contains(name)) VegetableNames.Add(name);
+
+                                max += quantity;
+
+                                if (VegetableNames.Count == 4)
+                                {
+                                    VegetableNames = [Lang.Get("meal-ingredient-meatysalad-primary-generic-vegetable")];
+                                }
+
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "meat")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "meat", ref MeatName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "fruit")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "fruit", ref FruitName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "cheese")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "cheese", ref CheeseName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "breadcrumbs")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "breadcrumbs", ref BreadCrumbsName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "friedfood")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "friedfood", ref FriedFoodName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "cookedegg")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "nuts")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "topping")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "salt")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
+                                continue;
+                            }
+                        }
+
+                        string VegetableNamesFormat = "{0}";
+                        if (VegetableNames.Count == 2)
+                        {
+                            VegetableNamesFormat = "multi-main-ingredients-format";
+                        }
+
+                        string AddsFormat = "meal-adds-meatysalad";
+
+                        List<string?> ToppingIngredientNames = [
+                            MeatName,
+                            ToppingName,
+                            SaltName
+                        ];
+                        ToppingIngredientNames = [.. ToppingIngredientNames.Where(s => s != null)];
+
+                        if (ToppingIngredientNames.Count > 0)
+                        {
+                            AddsFormat += "-topped";
+                        }
+
+                        List<string?> FreshIngredientNames = [
+                            CookedEggName,
+                            FruitName,
+                            CheeseName,
+                            BreadCrumbsName,
+                            NutsName
+                        ];
+                        FreshIngredientNames = [.. FreshIngredientNames.Where(s => s != null)!];
+
+                        if (FreshIngredientNames.Count > 0)
+                        {
+                            AddsFormat += "-fresh";
+                        }
+
+
+                        List<string?> FriedIngredientNames = [
+                            FriedFoodName
+                        ];
+                        FriedIngredientNames = [.. FriedIngredientNames.Where(s => s != null)!];
+
+                        if (FriedIngredientNames.Count > 0)
+                        {
+                            AddsFormat += "-fried";
+                        }
+
+                        string ToppingIngredientsString = ToppingIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{ToppingIngredientNames?.Count ?? 0}", ToppingIngredientNames?.ToArray() ?? [""]) : "";
+                        string FreshIngredientsString = FreshIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FreshIngredientNames?.Count ?? 0}", FreshIngredientNames?.ToArray() ?? [""]) : "";
+                        string FriedIngredientsString = FriedIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FriedIngredientNames?.Count ?? 0}", FriedIngredientNames?.ToArray() ?? [""]) : "";
+
+                        string MealFormat = getMaxMealFormat("meal", recipeCode, max);
+                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(VegetableNames, VegetableNamesFormat), AddsFormat != "meal-adds-meatysalad" ? Lang.Get(AddsFormat, ToppingIngredientsString, FreshIngredientsString, FriedIngredientsString) : "");
+                        return MealFormat.Trim().UcFirst();
+                    }
             }
 
             return base.GetNameForMergedIngredients(worldForResolve, recipe, quantitiesByStack);
