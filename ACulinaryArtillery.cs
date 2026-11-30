@@ -81,6 +81,7 @@ namespace ACulinaryArtillery
                 Title = "On Meathook"
             };
             GuiDialogTransformEditor.extraTransforms.Add(meatHookTransformConfig);
+            HandbookInfoExtensions.RegisterPrewarmRenderer(api);
         }
 
         public override void Dispose()

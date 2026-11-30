@@ -1024,6 +1024,7 @@ namespace ACulinaryArtillery
             for (int i = 0; i < __instance.ValidStacks.Length; i++)
             {
                 bool isWildCard = __instance.ValidStacks[i].Code.Path.Contains("*");
+                if (!HandbookInfoExtensions.MatchesCollectibleKey(inputStack, __instance.ValidStacks[i])) continue;
                 bool found =
                     (isWildCard && inputStack.Collectible.WildCardMatch(__instance.ValidStacks[i].Code))
                     || (!isWildCard && inputStack.Equals(__instance.world, __instance.ValidStacks[i].ResolvedItemStack, ignoredStackAttributes))
@@ -1250,6 +1251,8 @@ namespace ACulinaryArtillery
                     insertIndex++;
                 }
             }
+
+            HandbookInfoExtensions.StartPrewarm(___capi);
         }
     }
 
@@ -1277,17 +1280,22 @@ namespace ACulinaryArtillery
     [HarmonyPatch(typeof(CookingRecipe), "GenerateRandomMeal")]
     public static class CookingRecipeRandomPatch
     {
-        public static bool Prefix(ref CookingRecipe __instance, ref ICoreClientAPI api, ref Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? cachedValidStacksByIngredient)
+        public static bool Prefix(ref CookingRecipe __instance, ref ItemStack?[] __result, ICoreAPI api, ref Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? cachedValidStacksByIngredient, ItemStack[]? allstacks, int slots, ItemStack? ingredientStack)
         {
-            if (__instance.Ingredients == null || __instance.Ingredients.Length == 0) return false;
+            if (__instance.Ingredients == null || __instance.Ingredients.Length == 0)
+            {
+                __result = new ItemStack?[Math.Max(0, slots)];
+                return false;
+            }
             if (cachedValidStacksByIngredient == null)
             {
-                // PERF: lazy-fill vanilla cache key `valstacksbying-<Recipe.Code>` only when a recipe is actually rendered.
-                cachedValidStacksByIngredient = HandbookInfoExtensions.TryBuildVanillaCachedMealRecipeStacks(api, __instance, out var built)
-                    ? built
-                    : HandbookInfoExtensions.CreateCachedMealRecipeStacks(api, __instance);
+                HandbookInfoExtensions.TryBuildVanillaCachedMealRecipeStacks(api, __instance, allstacks, out var built);
+                cachedValidStacksByIngredient = built;
             }
-            return true;
+            __result = cachedValidStacksByIngredient == null
+                ? new ItemStack?[Math.Max(0, slots)]
+                : HandbookInfoExtensions.GenerateBoundedRandomMeal(api, __instance, cachedValidStacksByIngredient, slots, ingredientStack);
+            return false;
         }
     }
 

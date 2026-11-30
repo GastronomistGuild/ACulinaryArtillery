@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -276,46 +277,403 @@ namespace ACulinaryArtillery.Util
             return false;
         }
 
+        private const int MaxMealPreviewAttempts = 8;
+        private const long PrewarmBudgetMs = 3;
+
+        private static long totalRecipeCachesBuilt;
+        private static long totalCandidateChecks;
+        private static long totalBuildMs;
+        private static long previewFailureCount;
+        private static HandbookCachePrewarmRenderer? prewarmRenderer;
+
         public static Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? CreateCachedMealRecipeStacks(ICoreClientAPI capi, CookingRecipe recipe)
         {
             TryBuildVanillaCachedMealRecipeStacks(capi, recipe, out var result);
             return result;
         }
 
-        // PERF: lazily build the same vanilla cache key used by GuiHandbookMealRecipePage: `valstacksbying-<Recipe.Code>`.
-        // Avoids eager full recipe x allstacks scan during handbook generation.
-        internal static bool TryBuildVanillaCachedMealRecipeStacks(ICoreClientAPI capi, CookingRecipe recipe, out Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? result)
+        internal static bool TryBuildVanillaCachedMealRecipeStacks(ICoreAPI api, CookingRecipe recipe, out Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? result)
         {
-            result = ObjectCacheUtil.TryGet<Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>>(capi, "valstacksbying-" + recipe.Code);
+            return TryBuildVanillaCachedMealRecipeStacks(api, recipe, null, out result);
+        }
+
+        internal static bool TryBuildVanillaCachedMealRecipeStacks(ICoreAPI api, CookingRecipe recipe, ItemStack[]? allstacks, out Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? result)
+        {
+            string cacheKey = "valstacksbying-" + recipe.Code;
+            result = ObjectCacheUtil.TryGet<Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>>(api, cacheKey);
             if (result != null) return true;
 
-            ItemStack[]? allstacks = ObjectCacheUtil.TryGet<ItemStack[]>(capi, "handbookallstacks");
+            allstacks ??= ObjectCacheUtil.TryGet<ItemStack[]>(api, "handbookallstacks");
             if (allstacks == null || allstacks.Length == 0) return false;
 
-            result = ObjectCacheUtil.GetOrCreate(capi, "valstacksbying-" + recipe.Code, () =>
+            long buildStart = Environment.TickCount64;
+            result = ObjectCacheUtil.GetOrCreate(api, cacheKey, () => BuildMealRecipeStacks(api, recipe, allstacks));
+            totalRecipeCachesBuilt++;
+            totalBuildMs += Environment.TickCount64 - buildStart;
+            if (totalRecipeCachesBuilt % 100 == 0)
             {
-                Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>> valStacksByIng = [];
-                foreach (var ingredient in recipe.Ingredients ?? Array.Empty<CookingRecipeIngredient>())
-                {
-                    HashSet<ItemStack?> ingredientStacks = [];
-                    CookingRecipeIngredientPatcher.Resolve(ingredient, capi.World, "handbook meal recipes");
-                    foreach (var astack in allstacks)
-                    {
-                        if (ingredient.GetMatchingStack(astack) is not CookingRecipeStack vstack) continue;
-                        ItemStack stack = astack.Clone();
-                        stack.StackSize = vstack.StackSize;
-                        if (BlockLiquidContainerBase.GetContainableProps(stack) is WaterTightContainableProps props)
-                        {
-                            stack.StackSize *= (int)(props.ItemsPerLitre * ingredient.PortionSizeLitres);
-                        }
-                        ingredientStacks.Add(stack);
-                    }
-                    if (ingredient.MinQuantity <= 0) ingredientStacks.Add(null);
-                    valStacksByIng.Add(ingredient.Clone(), ingredientStacks);
-                }
-                return valStacksByIng;
-            });
+                api.Logger.Debug("[ACA] handbook caches built: {0}, candidate checks: {1}, ms: {2}", totalRecipeCachesBuilt, totalCandidateChecks, totalBuildMs);
+            }
             return result != null;
+        }
+
+        internal static ItemStack?[] GenerateBoundedRandomMeal(ICoreAPI api, CookingRecipe recipe, Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>> validStacksByIngredient, int slots, ItemStack? ingredientStack)
+        {
+            slots = Math.Max(0, slots);
+            if (slots == 0 || recipe.Ingredients == null || recipe.Ingredients.Length == 0) return new ItemStack?[slots];
+
+            AssetLocation? forcedCode = null;
+            if (ingredientStack?.Collectible?.Code != null)
+            {
+                CookingRecipeIngredient? forcedIngredient = recipe.Ingredients.FirstOrDefault(ingredient => ingredient.Matches(ingredientStack));
+                forcedCode = forcedIngredient?.Code;
+            }
+
+            for (int attempt = 0; attempt < MaxMealPreviewAttempts; attempt++)
+            {
+                List<MealPreviewEntry> entries = [.. validStacksByIngredient
+                    .Where(entry => entry.Key.MinQuantity > 0 || entry.Value.Any(stack => stack != null))
+                    .Select(entry => new MealPreviewEntry(entry.Key.Clone(), entry.Value.Where(stack => stack != null).ToList()))
+                    .OrderBy(_ => api.World.Rand.Next())];
+                if (entries.Count == 0) break;
+
+                List<ItemStack?> meal = [];
+                bool failed = false;
+                foreach (MealPreviewEntry entry in entries)
+                {
+                    while (entry.Ingredient.MinQuantity > 0)
+                    {
+                        ItemStack? stack = PickPreviewStack(api, entry.Stacks, ref forcedCode, ingredientStack);
+                        if (stack == null)
+                        {
+                            failed = true;
+                            break;
+                        }
+                        meal.Add(stack);
+                        entry.Ingredient.MinQuantity--;
+                        entry.Ingredient.MaxQuantity--;
+                    }
+                    if (failed) break;
+                }
+                if (failed) continue;
+
+                while (meal.Count < slots)
+                {
+                    bool added = false;
+                    foreach (MealPreviewEntry entry in entries)
+                    {
+                        if (entry.Ingredient.MaxQuantity <= 0) continue;
+                        if (api.World.Rand.NextDouble() > 0.5) continue;
+                        ItemStack? stack = PickPreviewStack(api, entry.Stacks, ref forcedCode, ingredientStack);
+                        if (stack == null) continue;
+                        meal.Add(stack);
+                        entry.Ingredient.MaxQuantity--;
+                        added = true;
+                        break;
+                    }
+                    if (!added) break;
+                }
+
+                for (int i = meal.Count - 1; i > 0; i--)
+                {
+                    int j = api.World.Rand.Next(i + 1);
+                    (meal[i], meal[j]) = (meal[j], meal[i]);
+                }
+                while (meal.Count > slots) meal.RemoveAt(meal.Count - 1);
+                while (meal.Count < slots) meal.Add(null);
+
+                if (recipe.Matches([.. meal])) return [.. meal];
+            }
+
+            previewFailureCount++;
+            if (previewFailureCount % 100 == 0)
+            {
+                api.Logger.Debug("[ACA] meal previews without a valid combination: {0}", previewFailureCount);
+            }
+            return new ItemStack?[slots];
+        }
+
+        internal static bool MatchesCollectibleKey(ItemStack inputStack, CookingRecipeStack validStack)
+        {
+            bool hasKey = false;
+            bool keyMatches = false;
+            if (validStack.ResolvedItemStack is ItemStack resolvedStack)
+            {
+                hasKey = true;
+                keyMatches |= SameCollectible(inputStack, resolvedStack);
+            }
+            if (validStack.CookedStack?.ResolvedItemStack is ItemStack cookedStack)
+            {
+                hasKey = true;
+                keyMatches |= SameCollectible(inputStack, cookedStack);
+            }
+            return !hasKey || keyMatches;
+        }
+
+        internal static void RegisterPrewarmRenderer(ICoreClientAPI capi)
+        {
+            if (prewarmRenderer != null) return;
+            prewarmRenderer = new HandbookCachePrewarmRenderer(capi);
+            capi.Event.RegisterRenderer(prewarmRenderer, EnumRenderStage.Opaque);
+        }
+
+        internal static void StartPrewarm(ICoreClientAPI capi)
+        {
+            RegisterPrewarmRenderer(capi);
+            ItemStack[]? allstacks = ObjectCacheUtil.TryGet<ItemStack[]>(capi, "handbookallstacks");
+            if (allstacks == null || allstacks.Length == 0 || prewarmRenderer == null) return;
+
+            foreach (CookingRecipe recipe in capi.GetMixingRecipes())
+            {
+                string cacheKey = "valstacksbying-" + recipe.Code;
+                if (ObjectCacheUtil.TryGet<Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>>(capi, cacheKey) == null)
+                {
+                    prewarmRenderer.Enqueue(recipe);
+                }
+            }
+        }
+
+        private static ItemStack? PickPreviewStack(ICoreAPI api, List<ItemStack?> stacks, ref AssetLocation? forcedCode, ItemStack? ingredientStack)
+        {
+            if (stacks.Count == 0) return null;
+            if (forcedCode != null && ingredientStack?.Collectible?.Code != null)
+            {
+                AssetLocation? localForcedCode = forcedCode;
+                ItemStack? forcedStack = stacks.FirstOrDefault(stack => stack?.Collectible.Code == localForcedCode);
+                if (forcedStack != null)
+                {
+                    forcedCode = null;
+                    return forcedStack.Clone();
+                }
+            }
+            return stacks[api.World.Rand.Next(stacks.Count)]?.Clone();
+        }
+
+        private static bool SameCollectible(ItemStack a, ItemStack b)
+        {
+            return a.Class == b.Class && a.Id == b.Id;
+        }
+
+        private static Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>> BuildMealRecipeStacks(ICoreAPI api, CookingRecipe recipe, ItemStack[] allstacks)
+        {
+            Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>> valStacksByIng = [];
+            HandbookIngredientReverseIndex? index = GetIngredientIndex(api, allstacks);
+
+            foreach (var ingredient in recipe.Ingredients ?? Array.Empty<CookingRecipeIngredient>())
+            {
+                HashSet<ItemStack?> ingredientStacks = [];
+                CookingRecipeIngredientPatcher.Resolve(ingredient, api.World, "handbook meal recipes");
+                IEnumerable<ItemStack> candidates = index?.GetCandidates(ingredient) ?? allstacks;
+                int candidateCount = 0;
+                foreach (ItemStack astack in candidates)
+                {
+                    candidateCount++;
+                    if (ingredient.GetMatchingStack(astack) is not CookingRecipeStack vstack) continue;
+                    ItemStack stack = astack.Clone();
+                    stack.StackSize = vstack.StackSize;
+                    if (BlockLiquidContainerBase.GetContainableProps(stack) is WaterTightContainableProps props)
+                    {
+                        stack.StackSize *= (int)(props.ItemsPerLitre * ingredient.PortionSizeLitres);
+                    }
+                    ingredientStacks.Add(stack);
+                }
+                totalCandidateChecks += candidateCount;
+                if (ingredient.MinQuantity <= 0) ingredientStacks.Add(null);
+                valStacksByIng.Add(ingredient.Clone(), ingredientStacks);
+            }
+            return valStacksByIng;
+        }
+
+        private static HandbookIngredientReverseIndex? GetIngredientIndex(ICoreAPI api, ItemStack[] allstacks)
+        {
+            try
+            {
+                return ObjectCacheUtil.GetOrCreate(api, "aca:handbookIngredientReverseIndex", () =>
+                {
+                    HandbookIngredientReverseIndex index = new(api, allstacks);
+                    api.Logger.Debug("[ACA] handbook ingredient index: allStacks={0}, recipes={1}, ingredients={2}, wildcardPatterns={3}", index.AllStackCount, index.RecipeCount, index.IngredientCount, index.WildcardPatternCount);
+                    return index;
+                });
+            }
+            catch (Exception exception)
+            {
+                api.Logger.Debug("[ACA] handbook ingredient index failed; falling back to full scans. {0}", exception);
+                return null;
+            }
+        }
+
+        private sealed class MealPreviewEntry
+        {
+            public MealPreviewEntry(CookingRecipeIngredient ingredient, List<ItemStack?> stacks)
+            {
+                Ingredient = ingredient;
+                Stacks = stacks;
+            }
+
+            public CookingRecipeIngredient Ingredient { get; }
+            public List<ItemStack?> Stacks { get; }
+        }
+
+        private sealed class HandbookCachePrewarmRenderer : IRenderer
+        {
+            private readonly ICoreClientAPI capi;
+            private readonly Queue<CookingRecipe> recipes = new();
+            private bool disposed;
+
+            public HandbookCachePrewarmRenderer(ICoreClientAPI capi)
+            {
+                this.capi = capi;
+            }
+
+            public double RenderOrder => -1;
+            public int RenderRange => 0;
+
+            public void Enqueue(CookingRecipe recipe)
+            {
+                if (recipe != null && !recipes.Contains(recipe)) recipes.Enqueue(recipe);
+            }
+
+            public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
+            {
+                if (disposed || stage != EnumRenderStage.Opaque) return;
+                if (capi.IsShuttingDown)
+                {
+                    Dispose();
+                    return;
+                }
+
+                long start = Environment.TickCount64;
+                while (recipes.Count > 0)
+                {
+                    CookingRecipe recipe = recipes.Dequeue();
+                    TryBuildVanillaCachedMealRecipeStacks(capi, recipe, out _);
+                    if (Environment.TickCount64 - start >= PrewarmBudgetMs) break;
+                }
+            }
+
+            public void Dispose()
+            {
+                if (disposed) return;
+                disposed = true;
+                capi.Event.UnregisterRenderer(this, EnumRenderStage.Opaque);
+                if (ReferenceEquals(prewarmRenderer, this)) prewarmRenderer = null;
+            }
+        }
+
+        private readonly record struct HandbookCollectibleKey(EnumItemClass Class, int Id);
+
+        private sealed class HandbookIngredientIndexEntry
+        {
+            public HashSet<HandbookCollectibleKey> ExactKeys { get; } = [];
+            public HashSet<AssetLocation> Wildcards { get; } = [];
+            public bool NeedsAllStacks { get; set; }
+        }
+
+        private sealed class HandbookIngredientReverseIndex
+        {
+            private readonly Dictionary<CookingRecipeIngredient, HandbookIngredientIndexEntry> byIngredient = [];
+            private readonly Dictionary<HandbookCollectibleKey, List<ItemStack>> stacksByKey = [];
+            private readonly Dictionary<AssetLocation, HashSet<HandbookCollectibleKey>> wildcardTargets = [];
+            private readonly ItemStack[] allstacks;
+
+            public HandbookIngredientReverseIndex(ICoreAPI api, ItemStack[] allstacks)
+            {
+                this.allstacks = allstacks;
+                foreach (ItemStack stack in allstacks)
+                {
+                    if (stack?.Collectible == null) continue;
+                    HandbookCollectibleKey key = new(stack.Class, stack.Id);
+                    if (!stacksByKey.TryGetValue(key, out List<ItemStack>? list)) stacksByKey[key] = list = [];
+                    list.Add(stack);
+                }
+
+                int ingredientCount = 0;
+                foreach (CookingRecipe recipe in api.GetMixingRecipes())
+                {
+                    RecipeCount++;
+                    foreach (CookingRecipeIngredient ingredient in recipe?.Ingredients ?? Array.Empty<CookingRecipeIngredient>())
+                    {
+                        if (ingredient == null || byIngredient.ContainsKey(ingredient)) continue;
+                        ingredientCount++;
+                        HandbookIngredientIndexEntry entry = BuildEntry(api, ingredient);
+                        byIngredient[ingredient] = entry;
+                    }
+                }
+                IngredientCount = ingredientCount;
+                AllStackCount = allstacks.Length;
+            }
+
+            public int AllStackCount { get; }
+            public int RecipeCount { get; private set; }
+            public int IngredientCount { get; }
+            public int WildcardPatternCount => wildcardTargets.Count;
+
+            public IEnumerable<ItemStack> GetCandidates(CookingRecipeIngredient ingredient)
+            {
+                if (!byIngredient.TryGetValue(ingredient, out HandbookIngredientIndexEntry? entry) || entry.NeedsAllStacks || (entry.ExactKeys.Count == 0 && entry.Wildcards.Count == 0))
+                {
+                    return allstacks;
+                }
+
+                HashSet<HandbookCollectibleKey> keys = [];
+                keys.UnionWith(entry.ExactKeys);
+                foreach (AssetLocation wildcard in entry.Wildcards)
+                {
+                    if (wildcardTargets.TryGetValue(wildcard, out HashSet<HandbookCollectibleKey>? targets)) keys.UnionWith(targets);
+                }
+                if (keys.Count == 0) return Array.Empty<ItemStack>();
+
+                List<ItemStack> candidates = [];
+                foreach (HandbookCollectibleKey key in keys)
+                {
+                    if (stacksByKey.TryGetValue(key, out List<ItemStack>? list)) candidates.AddRange(list);
+                }
+                return candidates;
+            }
+
+            private HandbookIngredientIndexEntry BuildEntry(ICoreAPI api, CookingRecipeIngredient ingredient)
+            {
+                HandbookIngredientIndexEntry entry = new();
+                CookingRecipeIngredientPatcher.Resolve(ingredient, api.World, "handbook meal recipes");
+                foreach (CookingRecipeStack validStack in ingredient.ValidStacks ?? Array.Empty<CookingRecipeStack>())
+                {
+                    AssetLocation code = validStack?.Code;
+                    if (code?.Path.Contains('*') == true)
+                    {
+                        entry.Wildcards.Add(code);
+                        AddWildcardTargets(api, code);
+                        continue;
+                    }
+
+                    bool hasResolvedStack = false;
+                    if (validStack?.ResolvedItemStack is ItemStack resolvedStack)
+                    {
+                        hasResolvedStack = true;
+                        entry.ExactKeys.Add(new HandbookCollectibleKey(resolvedStack.Class, resolvedStack.Id));
+                    }
+                    if (validStack?.CookedStack?.ResolvedItemStack is ItemStack cookedStack)
+                    {
+                        hasResolvedStack = true;
+                        entry.ExactKeys.Add(new HandbookCollectibleKey(cookedStack.Class, cookedStack.Id));
+                    }
+                    if (!hasResolvedStack) entry.NeedsAllStacks = true;
+                }
+                return entry;
+            }
+
+            private void AddWildcardTargets(ICoreAPI api, AssetLocation wildcard)
+            {
+                if (wildcardTargets.ContainsKey(wildcard)) return;
+                HashSet<HandbookCollectibleKey> targets = [];
+                foreach (CollectibleObject collectible in api.World.Collectibles)
+                {
+                    if (collectible?.Code != null && collectible.WildCardMatch(wildcard))
+                    {
+                        targets.Add(new HandbookCollectibleKey(collectible.ItemClass, collectible.Id));
+                    }
+                }
+                wildcardTargets[wildcard] = targets;
+            }
         }
     }
 }
