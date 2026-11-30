@@ -203,7 +203,7 @@ namespace ACulinaryArtillery
 
                             if (ingredient?.TypeName == "cookedegg")
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "eggs", ref CookedEggName);
+                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
                                 continue;
                             }
 
@@ -215,7 +215,7 @@ namespace ACulinaryArtillery
 
                             if (ingredient?.TypeName == "topping")
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "toppings", ref ToppingName);
+                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
                                 continue;
                             }
 
@@ -237,7 +237,7 @@ namespace ACulinaryArtillery
                         {
                             if (PrimaryIngredient == CheeseName || SecondaryIngredient == CheeseName)
                             {
-                                MainIngredientsFormat = $"meal-ingredientlist-hotpasta-2";
+                                MainIngredientsFormat = $"meal-ingredientlist-pastahot-2";
                             }
                             else
                             {
@@ -249,7 +249,7 @@ namespace ACulinaryArtillery
                             MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
                         }
 
-                        string ExtraIngredientsFormat = "meal-adds-hotpasta-fresh";
+                        string ExtraIngredientsFormat = "meal-adds-pastahot-fresh";
                         List<string?> ExtraIngredientNames = [
                             CookedEggName,
                             NutsName,
@@ -335,7 +335,7 @@ namespace ACulinaryArtillery
 
                             if (ingredient?.TypeName == "cookedegg")
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "eggs", ref CookedEggName);
+                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
                                 continue;
                             }
 
@@ -347,7 +347,7 @@ namespace ACulinaryArtillery
 
                             if (ingredient?.TypeName == "topping")
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "toppings", ref ToppingName);
+                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
                                 continue;
                             }
 
@@ -398,6 +398,125 @@ namespace ACulinaryArtillery
                         MealFormat = Lang.Get(MealFormat, GrainName, getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat), StockName, getMealAddsString(ExtraIngredientsFormat, ExtraIngredientNames!));
                         return MealFormat.Trim().UcFirst();
                     }
+                case "pastacold":
+                    {
+                        string? VegetableName = null;
+                        string? MeatName = null;
+                        string? CheeseName = null;
+                        string? NutsName = null;
+                        string? CookedEggName = null;
+                        string? FriedFoodName = null;
+                        string? ToppingName = null;
+                        string? SaltName = null;
+
+                        string? PrimaryIngredient = null;
+                        string? SecondaryIngredient = null;
+
+                        int max = 0;
+
+                        foreach ((ItemStack stack, int quantity) in quantitiesByStack)
+                        {
+                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+
+                            if (ingredient?.TypeName is "cookedpasta" or "pastaextra")
+                            {
+                                max += quantity;
+                                continue;
+                            }
+
+                            bool HavePrimary =
+                                   VegetableName != null
+                                || MeatName != null;
+                            bool doubled = false;
+
+                            if (ingredient?.TypeName == "vegetable")
+                            {
+                                if (VegetableName != null) doubled = true;
+                                AddMultiIngredient(stack, recipeCode, HavePrimary, "vegetable", ref VegetableName);
+                                if (HavePrimary && !doubled) SecondaryIngredient = VegetableName;
+                                else PrimaryIngredient = VegetableName;
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "meat")
+                            {
+                                if (MeatName != null) doubled = true;
+                                AddMultiIngredient(stack, recipeCode, HavePrimary, "meat", ref MeatName);
+                                if (HavePrimary && !doubled) SecondaryIngredient = MeatName;
+                                else PrimaryIngredient = MeatName;
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "cheese")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "cheese", ref CheeseName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "friedfood")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "friedfood", ref FriedFoodName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "cookedegg")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "nuts")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "topping")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "salt")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
+                                continue;
+                            }
+                        }
+
+                        string MainIngredientsFormat = "{0}";
+                        List<string?> MainIngredientNames = [
+                            PrimaryIngredient,
+                            SecondaryIngredient
+                        ];
+                        MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
+
+                        if (MainIngredientNames.Count == 2)
+                        {
+                            MainIngredientsFormat = "multi-main-ingredients-format";
+                        }
+
+                        string ExtraIngredientsFormat = "meal-adds-pastacold-fresh";
+                        List<string?> ExtraIngredientNames = [
+                            CheeseName,
+                            FriedFoodName,
+                            CookedEggName,
+                            NutsName,
+                            ToppingName,
+                            SaltName
+                        ];
+                        ExtraIngredientNames = [.. ExtraIngredientNames.Where(s => s != null)];
+
+                        string MealFormat = getMaxMealFormat("meal", recipeCode, max);
+
+                        if (MainIngredientNames.Count > 0)
+                        {
+                            MealFormat += "-with-main";
+                        }
+
+                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat), getMealAddsString(ExtraIngredientsFormat, ExtraIngredientNames!));
+                        return MealFormat.Trim().UcFirst();
+                    }
             }
 
             return base.GetNameForMergedIngredients(worldForResolve, recipe, quantitiesByStack);
@@ -416,14 +535,6 @@ namespace ACulinaryArtillery
                 ? name = ingredientName(stack, EnumIngredientNameType.InsturmentalCase)
                 : name = Lang.Get($"meal-ingredient-{recipeCode}-insturmental-generic-{genericName}");
         }
-
-        public void AddMultiIngredientInstrumental(ItemStack stack, string recipeCode, string genericName, ref string? name)
-        {
-            name = name == null
-                ? name = ingredientName(stack, EnumIngredientNameType.InsturmentalCase)
-                : name = Lang.Get($"meal-ingredient-{recipeCode}-insturmental-generic-{genericName}");
-        }
-
 
         public static Vintagestory.API.Datastructures.OrderedDictionary<ItemStack, CookingRecipeIngredient> GetIngredientsFromRecipe(CookingRecipe recipe, ItemStack[] stacks)
         {
