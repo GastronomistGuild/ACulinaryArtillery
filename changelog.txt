@@ -26,7 +26,8 @@ Lazula fixes:
   - Compote
   - Hot pasta
 - Tweak: Added more accurate ingredient detection for meal naming
-
+- Tweak: Expanded foods can now be used for expanded nutrients
+  (Fixes cheese not appearing in the "made with" list)
 
 ~1.22_v2.0.0-dev.32~
 Lazula changes:
