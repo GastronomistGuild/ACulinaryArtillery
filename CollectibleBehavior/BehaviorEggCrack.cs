@@ -9,6 +9,8 @@ using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 
+// Warning: Ground storability can break parts of this behavior.
+
 namespace ACulinaryArtillery
 {
     public class CollectibleBehaviorEggCrack : CollectibleBehaviorSqueezable
@@ -112,6 +114,7 @@ namespace ACulinaryArtillery
                 ];
             });
         }
+
         public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, bool firstEvent, ref EnumHandHandling handHandling, ref EnumHandling handling)
         {
             if (blockSel == null) return;
@@ -129,8 +132,8 @@ namespace ACulinaryArtillery
             {
                 base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent, ref handHandling, ref handling);
             }
-
         }
+
         public override bool OnHeldInteractStep(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, ref EnumHandling handling)
         {
             Block? block = blockSel == null ? null : byEntity.World.BlockAccessor.GetBlock(blockSel.Position);
@@ -163,7 +166,6 @@ namespace ACulinaryArtillery
                     {
                         byEntity.AnimManager.StopAnimation(AnimationCode);
                     }
-
                 }
 
                 return secondsUsed < SqueezeTime;
@@ -245,7 +247,7 @@ namespace ACulinaryArtillery
             else if (world.BlockAccessor.GetBlockEntity(blockSel.Position) is BlockEntityGroundStorage beg &&
                     beg.GetSlotAt(blockSel) is ItemSlot squeezeIntoSlot &&
                     squeezeIntoSlot.Itemstack?.Block is BlockLiquidContainerTopOpened begCnt &&
-                    CanSqueezeInto(world, begCnt, null))
+                    CanSqueezeInto(world, begCnt, blockSel))
             {
                 if (begCnt.TryPutLiquid(squeezeIntoSlot.Itemstack, liquid, ContainedEggLitres) == 0) return;
                 beg.MarkDirty(true);

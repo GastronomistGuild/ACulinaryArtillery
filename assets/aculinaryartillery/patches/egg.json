@@ -9,13 +9,6 @@
           "fullLiquidCode": "aculinaryartillery:eggyolkfullportion-{source}",
           "eggYolkCode": "aculinaryartillery:eggyolk-{source}"
         }
-      },
-      {
-        "name": "GroundStorable",
-        "properties": {
-          "layout": "Quadrants",
-          "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1 }
-        }
       }]
     },
     "side": "server",
