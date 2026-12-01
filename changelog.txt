@@ -25,6 +25,8 @@ Lazula fixes:
 - Tweak: Added more accurate ingredient detection for meal naming
 - Fixed: Couldn't crack eggs into ground stored containers in quadrants
 
+- Tweak: Expanded foods can now be used for expanded nutrients
+  (Fixes cheese not appearing in the "made with" list)
 
 ~1.22_v2.0.0-dev.32~
 Lazula changes:
