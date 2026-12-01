@@ -23,6 +23,8 @@ Lazula fixes:
 - Modding: Change "meatHookShape" to "meatHookShapeLoc"
 - Tweak: Add custom meal naming for all EF meals
 - Tweak: Added more accurate ingredient detection for meal naming
+- Fixed: Couldn't crack eggs into ground stored containers in quadrants
+
 - Tweak: Expanded foods can now be used for expanded nutrients
   (Fixes cheese not appearing in the "made with" list)
 
