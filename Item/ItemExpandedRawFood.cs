@@ -38,7 +38,7 @@ namespace ACulinaryArtillery
             else if (Textures.TryGetValue("all", out tex)) texturePath = tex.Baked.BakedName;  // Prio 2: Get from collectible textures, use "all" code
             else nowTesselatingShape?.Textures.TryGetValue(textureCode, out texturePath);      // Prio 3: Get from currently tesselating shape
 
-            return texturePath ??= new AssetLocation(textureCode);                             // Prio 4: The code is the path
+            return texturePath ?? new AssetLocation(textureCode);                              // Prio 4: The code is the path
         }
 
         protected TextureAtlasPosition GetOrCreateTexPos(AssetLocation texturePath)
@@ -73,14 +73,22 @@ namespace ACulinaryArtillery
                     string[]? addIngs = (slot.Itemstack.Attributes["madeWith"] as StringArrayAttribute)?.value;
                     float[]? addSat = (slot.Itemstack.Attributes["expandedSats"] as FloatArrayAttribute)?.value;
 
+                    var collObj = slot.Itemstack.Collectible;
+                    if (GetNutrientsFromIngredient(ref sat, collObj, match?.Quantity ?? 1))
+                    {
+                        ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    }
+
                     if (addSat?.Length == 6) sat = [.. sat.Zip(addSat, (x, y) => x + (y * match?.Quantity ?? 1))];
                     if (addIngs?.Length > 0) ingredients.AddRange(addIngs);
                 }
                 else
                 {
                     var collObj = slot.Itemstack.Collectible;
-                    GetNutrientsFromIngredient(ref sat, collObj, match?.Quantity ?? 1);
-                    ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    if (GetNutrientsFromIngredient(ref sat, collObj, match?.Quantity ?? 1))
+                    {
+                        ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    }
                 }
             }
 
@@ -101,6 +109,7 @@ namespace ACulinaryArtillery
 
             foreach (var val in input)
             {
+                var collObj = val.Key.Itemstack.Collectible;
                 if (val.Key.Itemstack.Collectible is ItemExpandedRawFood)
                 {
                     var stack = val.Key.Itemstack;
@@ -109,12 +118,18 @@ namespace ACulinaryArtillery
 
                     if (addSat?.Length == 6) sat = [.. sat.Zip(addSat, (x, y) => x + (y * (val.Value.Quantity / (stack.Collectible is ItemExpandedLiquid ? 10 : 1))))];
                     if (addIngs?.Length > 0) ingredients.AddRange(addIngs);
+
+                    if (GetNutrientsFromIngredient(ref sat, collObj, val.Value.Quantity))
+                    {
+                        ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    }
                 }
                 else
                 {
-                    var collObj = val.Key.Itemstack.Collectible;
-                    GetNutrientsFromIngredient(ref sat, collObj, val.Value.Quantity);
-                    ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    if (GetNutrientsFromIngredient(ref sat, collObj, val.Value.Quantity))
+                    {
+                        ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    }
                 }
             }
 
@@ -139,13 +154,22 @@ namespace ACulinaryArtillery
                     string[]? addIngs = (stack.Attributes["madeWith"] as StringArrayAttribute)?.value;
                     float[]? addSat = (stack.Attributes["expandedSats"] as FloatArrayAttribute)?.value;
 
+                    var collObj = val.Key.Itemstack.Collectible;
+                    if (GetNutrientsFromIngredient(ref sat, collObj, val.Value.Quantity))
+                    {
+                        ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    }
+
                     if (addSat?.Length == 6) sat = [.. sat.Zip(addSat, (x, y) => x + (y / (stack.Collectible is ItemExpandedLiquid ? 10 : 1)))];
                     if (addIngs?.Length > 0) ingredients.AddRange(addIngs);
                 }
                 else
                 {
                     var collObj = val.Key.Itemstack.Collectible;
-                    GetNutrientsFromIngredient(ref sat, collObj, val.Value.Quantity);
+                    if (GetNutrientsFromIngredient(ref sat, collObj, val.Value.Quantity))
+                    {
+                        ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
+                    }
                     ingredients.Add(collObj.Code.Domain + ":" + collObj.Code.Path);
                 }
             }
@@ -223,7 +247,10 @@ namespace ACulinaryArtillery
             return org;
         }
 
-        public void GetNutrientsFromIngredient(ref float[] satHolder, CollectibleObject ing, int mult)
+        /// <summary>
+        /// Returns true if nutrients were found and the ingredient should be listed.
+        /// </summary>
+        public bool GetNutrientsFromIngredient(ref float[] satHolder, CollectibleObject ing, int mult)
         {
             Dictionary<string, FoodNutritionProperties>? expProps = Attributes?["expandedNutritionProps"]?.AsObject<Dictionary<string, FoodNutritionProperties>>();
 
@@ -232,12 +259,14 @@ namespace ACulinaryArtillery
             ingProps ??= ing.Attributes?["nutritionPropsWhenInMeal"].AsObject<FoodNutritionProperties>();
             ingProps ??= ing.NutritionProps;
 
-            if (ingProps == null) return;
+            if (ingProps == null) return false;
 
             if (ingProps.Health != 0) satHolder[(int)EnumNutritionMatch.Hp] += ingProps.Health * mult;
 
             int foodCat = (int)ingProps.FoodCategory + 1;
             if (foodCat >= 1 && foodCat <= 5) satHolder[foodCat] += ingProps.Satiety * mult;
+
+            return true;
         }
 
         public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
