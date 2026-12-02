@@ -891,6 +891,8 @@ namespace ACulinaryArtillery
         {
             if (___inv[0].Itemstack?.Block is not BlockPie pieBlock) return false;
 
+            ___inv[0].Itemstack?.Attributes.SetBool("bakeable", __instance.HasAllFilling);
+
             ItemSlot? hotbarSlot = byPlayer.InventoryManager.ActiveHotbarSlot;
             EnumTool? tool = byPlayer.InventoryManager.ActiveTool;
 
@@ -963,6 +965,8 @@ namespace ACulinaryArtillery
                 ___inv[0].Itemstack?.Attributes.SetFloat("quantityServings", 0.25f);
             }
 
+            ___inv[0].Itemstack?.Attributes.SetBool("bakeable", __instance.HasAllFilling);
+
             if (byPlayer.Entity.Controls.ShiftKey)
             {
                 __result = false;
@@ -971,7 +975,6 @@ namespace ACulinaryArtillery
 
             if (__instance.Api.Side == EnumAppSide.Server)
             {
-                ___inv[0].Itemstack?.Attributes.SetBool("bakeable", __instance.HasAllFilling);
                 if (!byPlayer.InventoryManager.TryGiveItemstack(___inv[0].Itemstack))
                 {
                     __instance.Api.World.SpawnItemEntity(___inv[0].Itemstack, __instance.Pos.ToVec3d().Add(0.5, 0.25, 0.5));
