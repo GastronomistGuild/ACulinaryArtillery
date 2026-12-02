@@ -224,7 +224,7 @@ namespace ACulinaryArtillery
 
         private void mixInput()
         {
-            CookingRecipe? mrecipe = GetMatchingMixingRecipe(Api.World, IngredStacks);
+            CookingRecipe? mrecipe = GetMatchingMixingRecipe(Api.World, IngredStacks, out _);
             DoughRecipe? drecipe = GetMatchingDoughRecipe(Api.World, IngredSlots);
             if (mrecipe == null && drecipe == null) return;
 
@@ -411,7 +411,7 @@ namespace ACulinaryArtillery
             return mesh;
         }
 
-        public bool CanMix => GetMatchingMixingRecipe(Api.World, IngredStacks) != null || GetMatchingDoughRecipe(Api.World, IngredSlots) != null;
+        public bool CanMix => GetMatchingMixingRecipe(Api.World, IngredStacks, out _) != null || GetMatchingDoughRecipe(Api.World, IngredSlots) != null;
 
         #region Events
         public override bool OnPlayerRightClick(IPlayer byPlayer, BlockSelection blockSel)
@@ -633,11 +633,18 @@ namespace ACulinaryArtillery
             return true;
         }
 
-        public CookingRecipe? GetMatchingMixingRecipe(IWorldAccessor world, ItemStack[] stacks)
+        public CookingRecipe? GetMatchingMixingRecipe(IWorldAccessor world, ItemStack[] stacks, out int quantityServings)
         {
-            if (Pot == null) return null;
+            quantityServings = 0;
+            if (Pot == null || world.Api.GetMixingRecipes() is not List<CookingRecipe> recipes) return null;
 
-            return Api.GetMixingRecipes()?.FirstOrDefault(rec => rec.Matches(stacks) && rec.GetQuantityServings(stacks) <= Pot.MaxServingSize);
+            foreach (var recipe in recipes)
+            {
+                quantityServings = 0;
+                if (recipe.Matches(stacks, ref quantityServings) || quantityServings == -1) return recipe;
+            }
+
+            return null;
         }
 
         public DoughRecipe? GetMatchingDoughRecipe(IWorldAccessor world, ItemSlot[] slots)
@@ -656,14 +663,13 @@ namespace ACulinaryArtillery
 
         public string GetOutputText()
         {
-            CookingRecipe? mrecipe = GetMatchingMixingRecipe(Api.World, IngredStacks);
+            CookingRecipe? mrecipe = GetMatchingMixingRecipe(Api.World, IngredStacks, out int quantity);
             DoughRecipe? drecipe = GetMatchingDoughRecipe(Api.World, IngredSlots);
             string locked = invLocked ? Lang.Get("aculinaryartillery:(Locked) ") : "";
 
             if (mrecipe != null)
             {
-                double quantity = mrecipe.GetQuantityServings(IngredStacks);
-
+                if (quantity == -1) return Lang.Get("mealcreation-recipeerror", mrecipe.GetOutputName(Api.World, IngredStacks)?.ToLower() ?? Lang.Get("unknown"));
                 return locked + Lang.Get("mealcreation-make" + (quantity == 1 ? "singular" : "plural"), (int)quantity, mrecipe.GetOutputName(Api.World, IngredStacks).ToLowerInvariant());
             }
             else if (drecipe != null) return locked + drecipe.GetOutputName();
