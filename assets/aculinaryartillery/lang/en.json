@@ -188,6 +188,9 @@
   "liquid-container-fulloffhandslot": "You must have an empty offhand slot to open a container.",
   "not-enough-liquid-wax": "Need {0}L of this liquid to seal a container.",
 
+  "collectibleobject-perish-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} perish rate when applied to a container</font>",
+  "collectibleobject-container-cure-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} cure rate when applied to a container</font>",
+
   "bottle-toofullforrack": "There's too much liquid in this bottle. It would spill if you put it on the rack.",
 
   "item-stopper-bark-cork": "Cork stopper",

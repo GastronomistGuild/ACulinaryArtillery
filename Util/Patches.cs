@@ -162,6 +162,58 @@ namespace ACulinaryArtillery
     [HarmonyPatch(typeof(CollectibleObject))]
     public static class CollectibleObjectPatches
     {
+        [HarmonyPostfix]
+        [HarmonyPatch("GetHeldItemInfo")]
+        public static void AddStopperAndSealantRateModifierText(CollectibleObject __instance, ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+        {
+            if (inSlot.Itemstack?.Collectible is ILiquidSource liquidSource
+                && liquidSource.GetContent(inSlot.Itemstack) is ItemStack liquidStack)
+            {
+                float liquidSealantPerish = liquidStack.ItemAttributes?["liquidContainerSealantPerishRate"].AsFloat(1) ?? 1;
+                if (liquidSealantPerish != 1)
+                {
+                    dsc.AppendLine();
+                    if (liquidSealantPerish != 1) dsc.AppendLine(Lang.Get("aculinaryartillery:collectibleobject-perish-rate-desc", Math.Round(liquidSealantPerish, 2)));
+                }
+
+                float liquidSealantCure = liquidStack.ItemAttributes?["liquidContainerSealantCureRate"].AsFloat(1) ?? 1;
+                if (liquidSealantCure != 1)
+                {
+                    dsc.AppendLine();
+                    if (liquidSealantCure != 1) dsc.AppendLine(Lang.Get("aculinaryartillery:collectibleobject-cure-rate-desc", Math.Round(liquidSealantCure, 2)));
+                }
+            }
+
+            float stopperPerish = __instance.Attributes?["liquidContainerStopperPerishRate"].AsFloat(1) ?? 1;
+            if (stopperPerish != 1)
+            {
+                dsc.AppendLine();
+                if (stopperPerish != 1) dsc.AppendLine(Lang.Get("aculinaryartillery:collectibleobject-perish-rate-desc", Math.Round(stopperPerish, 2)));
+            }
+
+            float sealantPerish = __instance.Attributes?["liquidContainerSealantPerishRate"].AsFloat(1) ?? 1;
+            if (sealantPerish != 1)
+            {
+                dsc.AppendLine();
+                if (sealantPerish != 1) dsc.AppendLine(Lang.Get("aculinaryartillery:collectibleobject-perish-rate-desc", Math.Round(sealantPerish, 2)));
+            }
+
+            float stopperCure = __instance.Attributes?["liquidContainerStopperCureRate"].AsFloat(1) ?? 1;
+            if (stopperCure != 1)
+            {
+                dsc.AppendLine();
+                if (stopperCure != 1) dsc.AppendLine(Lang.Get("aculinaryartillery:collectibleobject-cure-rate-desc", Math.Round(stopperCure, 2)));
+            }
+
+            float sealantCure = __instance.Attributes?["liquidContainerSealantCureRate"].AsFloat(1) ?? 1;
+            if (sealantCure != 1)
+            {
+                dsc.AppendLine();
+                if (sealantCure != 1) dsc.AppendLine(Lang.Get("aculinaryartillery:collectibleobject-cure-rate-desc", Math.Round(sealantCure, 2)));
+            }
+        }
+
+
         // This patch lets us shim in the healing timer and ticks
         // set in the mod config. Only uses them as a fallback
         // should they not be explicitly set in the attributes.
