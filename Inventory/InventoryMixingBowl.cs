@@ -23,6 +23,7 @@ namespace ACulinaryArtillery
                 return machine.StackCapcity;
             }
         }
+
         public override void LateInitialize(string inventoryID, ICoreAPI api)
         {
             base.LateInitialize(inventoryID, api);
@@ -85,7 +86,7 @@ namespace ACulinaryArtillery
         protected override ItemSlot NewSlot(int i)
         {
             if (i == 0) return new ItemSlotPotInput(this);
-            if (i == 1) return new ItemSlotWatertight(this);
+            if (i == 1) return new ItemSlotWatertightOutput(this);
             return new ItemSlotMixingBowl(this, machine, i - 2);
         }
 
@@ -99,6 +100,15 @@ namespace ACulinaryArtillery
             ItemSlot goingTo = base.GetAutoPushIntoSlot(atBlockFace, fromSlot);
 
             return goingTo == slots[1] ? slots[0] : goingTo;
+        }
+
+
+        public override float GetSuitability(ItemSlot sourceSlot, ItemSlot targetSlot, bool isMerge)
+        {
+            // Prevent placing items into the output slot
+            if (targetSlot == slots[1]) return 0;
+
+            return base.GetSuitability(sourceSlot, targetSlot, isMerge);
         }
     }
 
@@ -187,12 +197,12 @@ namespace ACulinaryArtillery
             if (contentItemCode != null && !machine.invLocked)
             {
                 ItemSlot mixingSlot = inventory[1];
-                ItemStack contentStack = new ItemStack(world.GetItem(AssetLocation.Create(contentItemCode, sourceSlot.Itemstack!.Collectible.Code.Domain)));
+                ItemStack contentStack = new(world.GetItem(AssetLocation.Create(contentItemCode, sourceSlot.Itemstack!.Collectible.Code.Domain)));
                 bool stackable = !mixingSlot.Empty && mixingSlot.Itemstack.Equals(world, contentStack, GlobalConstants.IgnoredStackAttributes);
 
                 if ((mixingSlot.Empty || stackable) && contentStack != null)
                 {
-                    if (stackable) mixingSlot.Itemstack.StackSize++;
+                    if (stackable && mixingSlot.Itemstack != null) mixingSlot.Itemstack.StackSize++;
                     else mixingSlot.Itemstack = contentStack;
 
                     mixingSlot.MarkDirty();
@@ -222,10 +232,8 @@ namespace ACulinaryArtillery
 
         protected override void ActivateSlotRightClick(ItemSlot sourceSlot, ref ItemStackMoveOperation op)
         {
-            ItemSlotMixingBowl? mixingSlot = inventory[1] as ItemSlotMixingBowl;
             IWorldAccessor world = inventory.Api.World;
 
-            BlockLiquidContainerBase? liquidcontainerbaseblock = sourceSlot.Itemstack?.Block as BlockLiquidContainerBase;
             if (sourceSlot.Itemstack?.Collectible is ILiquidSink sink && !Empty && sink.AllowHeldLiquidTransfer)
             {
                 ItemStack mixSlotStack = Itemstack;
@@ -264,7 +272,7 @@ namespace ACulinaryArtillery
 
             if (itemstack != null && sourceSlot.Itemstack?.ItemAttributes?["contentItem2BlockCodes"].Exists == true)
             {
-                string outBlockCode = sourceSlot.Itemstack.ItemAttributes["contentItem2BlockCodes"][itemstack.Collectible.Code.ToShortString()].AsString();
+                string? outBlockCode = sourceSlot.Itemstack.ItemAttributes["contentItem2BlockCodes"][itemstack.Collectible.Code.ToShortString()].AsString();
 
                 if (outBlockCode != null)
                 {
@@ -330,6 +338,26 @@ namespace ACulinaryArtillery
         public override bool CanTakeFrom(ItemSlot sourceSlot, EnumMergePriority priority = EnumMergePriority.AutoMerge)
         {
             return sourceSlot.Itemstack?.Collectible is BlockCookingContainer && base.CanTakeFrom(sourceSlot, priority);
+        }
+    }
+
+    public class ItemSlotWatertightOutput : ItemSlotWatertight
+    {
+        public ItemSlotWatertightOutput(InventoryBase inventory) : base(inventory) { }
+
+        public override bool CanHold(ItemSlot itemstackFromSourceSlot)
+        {
+            return false;
+        }
+
+        public override bool CanTake()
+        {
+            return true;
+        }
+
+        public override bool CanTakeFrom(ItemSlot sourceSlot, EnumMergePriority priority = EnumMergePriority.AutoMerge)
+        {
+            return false;
         }
     }
 }
