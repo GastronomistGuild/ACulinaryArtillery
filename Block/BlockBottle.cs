@@ -57,7 +57,7 @@ namespace ACulinaryArtillery
             {
                 if (GetContainableProps(contentStack) is not WaterTightContainableProps props)
                 {
-                    ACulinaryArtillery.logger?.Error($"Bottle content stack {contentStack.Item.Code} does not have waterTightContainerProps and will not render any liquid.");
+                    ACulinaryArtillery.Logger?.Error($"Bottle content stack {contentStack.Item.Code} does not have waterTightContainerProps and will not render any liquid.");
                     return mesh;
                 }
 

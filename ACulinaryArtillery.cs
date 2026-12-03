@@ -3,15 +3,16 @@ using HarmonyLib;
 using System.Reflection;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Server;
 using Vintagestory.Client.NoObf;
-using Vintagestory.GameContent;
 
 namespace ACulinaryArtillery
 {
     public class ACulinaryArtillery : ModSystem
     {
+        private ICoreServerAPI? sapi;
         private static Harmony? harmony;
-        public static ILogger? logger;
+        public static ILogger? Logger;
 
         public override void Start(ICoreAPI api)
         {
@@ -43,27 +44,34 @@ namespace ACulinaryArtillery
 
             api.RegisterCollectibleBehaviorClass("EggCrack", typeof(CollectibleBehaviorEggCrack));
 
-            //Check for Existing Config file, create one if none exists
+            // Load the existing config file, or create a default config
             try
             {
                 var Config = api.LoadModConfig<ACulinaryArtilleryConfig>("aculinaryartillery.json");
                 if (Config != null)
                 {
-                    api.Logger.Notification("Mod Config successfully loaded.");
+                    api.Logger.Notification("Mod config successfully loaded.");
                     ACulinaryArtilleryConfig.Current = Config;
                 }
-                else api.Logger.Notification("No Mod Config specified. Falling back to default settings");
+                else
+                {
+                    api.Logger.Notification("No mod config file found. Falling back to default settings.");
+                }
             }
             catch
             {
-                api.Logger.Error("Failed to load custom mod configuration. Falling back to default settings!");
+                api.Logger.Error("Failed to load mod config file. Falling back to default settings.");
             }
             finally
             {
                 api.StoreModConfig(ACulinaryArtilleryConfig.Current, "aculinaryartillery.json");
             }
 
-            logger = api.Logger;
+            Logger = api.Logger;
+
+            api.Network
+                .RegisterChannel("acaconfig")
+                .RegisterMessageType<ACulinaryArtilleryConfig>();
 
             if (harmony is null)
             {
@@ -74,7 +82,10 @@ namespace ACulinaryArtillery
 
         public override void StartClientSide(ICoreClientAPI api)
         {
-            base.StartClientSide(api);
+            api.Network
+                .GetChannel("acaconfig")
+                .SetMessageHandler<ACulinaryArtilleryConfig>((config) => { ACulinaryArtilleryConfig.Current = config; });
+
             var meatHookTransformConfig = new TransformConfig
             {
                 AttributeName = "meatHookTransform",
@@ -83,16 +94,34 @@ namespace ACulinaryArtillery
             GuiDialogTransformEditor.extraTransforms.Add(meatHookTransformConfig);
         }
 
+        private void updateClientConfig(ACulinaryArtilleryConfig config)
+        {
+            ACulinaryArtilleryConfig.Current = config;
+        }
+
+        public override void StartServerSide(ICoreServerAPI api)
+        {
+            sapi = api;
+            api.Event.PlayerJoin += PlayerJoin;
+        }
+
+        public void PlayerJoin(IServerPlayer player)
+        {
+            sapi?.Network
+                .GetChannel("acaconfig")
+                .SendPacket(ACulinaryArtilleryConfig.Current, player);
+        }
+
         public override void Dispose()
         {
-            logger?.Debug("Unpatching harmony methods");
+            Logger?.Debug("Unpatching harmony methods");
             harmony?.UnpatchAll(harmony.Id);
             harmony = null;
         }
 
         internal static void LogError(string message)
         {
-            logger?.Error("(ACulinaryArtillery): {0}", message);
+            Logger?.Error("(ACulinaryArtillery): {0}", message);
         }
     }
 }
