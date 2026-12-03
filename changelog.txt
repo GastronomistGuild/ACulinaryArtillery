@@ -9,22 +9,24 @@
 - New, larger spile mold shape
 
 ~1.22_v2.0.0-dev.33~
-- Wax brick describes how to get it from liquid containers in the handbook
+- Wax brick describes how to get it from liquid containers in the handbook - DONE!!!
+- Liquid wax fixed so 1L hardens into 1L of hard wax
 
 Lazula fixes:
+- Feature: Allow multiple items on a single meat hook
 - Fixed: Vanilla bug caused item stacks to match wrong cooking recipe ingredient
-    For example, compote now properly matches the wine slot and requires 0.1L.
-    Previously, it matched the syrup slot, thus requiring 0.5L.
+    For example, compote now properly matches the wine slot and requires 0.1L
+    Previously, it matched the syrup slot, thus requiring 0.5L
 - Fixed: Default wax was incorrectly set to cold instead of hot
 - Fixed: Ghosting when using inventory merging for stoppable containers
 - Fixed: Setting stoppable container liquid contents removed stoppers and sealants
 - Fixed: Couldn't seal stoppable containers in inventory
-- Feature: Allow multiple items on a single meat hook
+- Fixed: Missing material texture in legacy racks
+- Fixed: Couldn't crack eggs into ground stored containers in quadrants
 - Modding: Change "meatHookShape" to "meatHookShapeLoc"
 - Tweak: Add custom meal naming for all EF meals
 - Tweak: Added more accurate ingredient detection for meal naming
-- Fixed: Couldn't crack eggs into ground stored containers in quadrants
-
+- Tweak: Potential fix for pies sometimes not being bakeable
 - Tweak: Expanded foods can now be used for expanded nutrients
   (Fixes cheese not appearing in the "made with" list)
 
