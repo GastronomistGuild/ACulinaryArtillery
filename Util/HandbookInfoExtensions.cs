@@ -253,39 +253,42 @@ namespace ACulinaryArtillery.Util
         public static Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? CreateCachedMealRecipeStacks(ICoreClientAPI capi, CookingRecipe recipe)
         {
             ItemStack[]? allstacks = ObjectCacheUtil.TryGet<ItemStack[]>(capi, "handbookallstacks");
-            if (allstacks == null || allstacks.Length == 0) return null;
+            if (allstacks == null || allstacks.Length == 0 || recipe == null || recipe.Ingredients == null) return null;
 
-            return ObjectCacheUtil.GetOrCreate(capi, "valstacksbying-" + recipe.Code, () =>
+            lock (capi.ObjectCache)
             {
-                Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? valStacksByIng = [];
-
-                foreach (var ingredient in recipe.Ingredients!)
+                return ObjectCacheUtil.GetOrCreate(capi, "valstacksbying-" + recipe.Code, () =>
                 {
-                    HashSet<ItemStack?> ingredientStacks = [];
+                    Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? valStacksByIng = [];
 
-                    CookingRecipeIngredientPatcher.Resolve(ingredient, capi.World, "handbook meal recipes");
-                    foreach (var astack in allstacks)
+                    foreach (CookingRecipeIngredient ingredient in recipe.Ingredients)
                     {
-                        if (ingredient.GetMatchingStack(astack) is not CookingRecipeStack vstack) continue;
+                        HashSet<ItemStack?> ingredientStacks = [];
 
-                        ItemStack stack = astack.Clone();
-                        stack.StackSize = vstack.StackSize;
-
-                        if (BlockLiquidContainerBase.GetContainableProps(stack) is WaterTightContainableProps props)
+                        CookingRecipeIngredientPatcher.Resolve(ingredient, capi.World, "handbook meal recipes");
+                        foreach (ItemStack astack in allstacks)
                         {
-                            stack.StackSize *= (int)(props.ItemsPerLitre * ingredient.PortionSizeLitres);
+                            if (ingredient.GetMatchingStack(astack) is not CookingRecipeStack vstack) continue;
+
+                            ItemStack stack = astack.Clone();
+                            stack.StackSize = vstack.StackSize;
+
+                            if (BlockLiquidContainerBase.GetContainableProps(stack) is WaterTightContainableProps props)
+                            {
+                                stack.StackSize *= (int)(props.ItemsPerLitre * ingredient.PortionSizeLitres);
+                            }
+
+                            ingredientStacks.Add(stack);
                         }
 
-                        ingredientStacks.Add(stack);
+                        if (ingredient.MinQuantity <= 0) ingredientStacks.Add(null);
+
+                        valStacksByIng.Add(ingredient.Clone(), ingredientStacks);
                     }
 
-                    if (ingredient.MinQuantity <= 0) ingredientStacks.Add(null);
-
-                    valStacksByIng.Add(ingredient.Clone(), ingredientStacks);
-                }
-
-                return valStacksByIng;
-            });
+                    return valStacksByIng;
+                });
+            }
         }
     }
 }
