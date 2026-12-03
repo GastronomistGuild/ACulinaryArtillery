@@ -1349,21 +1349,12 @@ namespace ACulinaryArtillery
         public static bool AllowPlacingSaucepanOnInteract(ref BlockFirepit __instance, ref bool __result, ref ICoreAPI ___api, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
         {
             if (__instance.Stage != 5) return true;
-
-            BlockEntityFirepit? bef = world.BlockAccessor.GetBlockEntity(blockSel.Position) as BlockEntityFirepit;
-            if (bef == null) return true;
+            if (world.BlockAccessor.GetBlockEntity(blockSel.Position) is not BlockEntityFirepit bef) return true;
 
             ItemStack? stack = byPlayer.InventoryManager.ActiveHotbarSlot?.Itemstack;
             if (stack?.Collectible is not BlockSaucepan) return true;
 
-            bool activated = false;
-
             if (byPlayer.InventoryManager.ActiveHotbarSlot?.TryPutInto(world, bef.inputSlot, 1) > 0)
-            {
-                activated = true;
-            }
-
-            if (activated)
             {
                 (byPlayer as IClientPlayer)?.TriggerFpAnimation(EnumHandInteract.HeldItemInteract);
 
@@ -1373,6 +1364,31 @@ namespace ACulinaryArtillery
                 {
                     ___api.World.PlaySoundAt(loc.WithPathPrefixOnce("sounds/"), blockSel.Position.X, blockSel.Position.InternalY, blockSel.Position.Z, byPlayer, 0.88f + (float)___api.World.Rand.NextDouble() * 0.24f, 16);
                 }
+
+                __result = true;
+                return false;
+            }
+
+            return true;
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch("OnBlockInteractStart")]
+        public static bool AllowTakingLiquidFromSaucepanOutput(ref BlockFirepit __instance, ref bool __result, ref ICoreAPI ___api, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
+        {
+            if (__instance.Stage != 5) return true;
+            if (world.BlockAccessor.GetBlockEntity(blockSel.Position) is not BlockEntityFirepit bef) return true;
+            if (bef.outputSlot.Itemstack?.Collectible is not BlockSaucepan saucepan || !saucepan.AllowHeldLiquidTransfer) return true;
+
+            ItemStack? stack = byPlayer.InventoryManager.ActiveHotbarSlot?.Itemstack;
+            if (stack?.Collectible is not ILiquidSink liquidSink || !liquidSink.AllowHeldLiquidTransfer) return true;
+
+            ItemStack? contentStack = saucepan.GetContent(bef.outputSlot.Itemstack);
+            int moved = saucepan.SplitStackAndPerformAction(byPlayer.Entity, byPlayer.InventoryManager.ActiveHotbarSlot, (stack) => saucepan.TryPutLiquid(stack, contentStack, liquidSink.CapacityLitres));
+            if (moved > 0)
+            {
+                saucepan.TryTakeContent(bef.outputSlot.Itemstack, moved);
+                saucepan.DoLiquidMovedEffects(byPlayer, contentStack, moved, BlockLiquidContainerBase.EnumLiquidDirection.Fill);
 
                 __result = true;
                 return false;
