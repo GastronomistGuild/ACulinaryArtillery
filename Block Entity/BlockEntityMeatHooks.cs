@@ -136,6 +136,13 @@ namespace ACulinaryArtillery
                     selectiveElements.Add($"origin/item{i + 1}/*");
                 }
 
+                if (selectiveElements.Count > 1
+                    && selectiveElements[stack.StackSize] != null
+                    && shape.GetElementByName($"item{stack.StackSize}-last") != null)
+                {
+                    selectiveElements[stack.StackSize] = $"origin/item{stack.StackSize}-last/*";
+                }
+
                 shape.Textures.AddRange(stackTextureLocs);
                 nowTesselatingObj = stack.Collectible;
                 nowTesselatingShape = shape;
