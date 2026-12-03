@@ -1003,23 +1003,23 @@ namespace ACulinaryArtillery
 
         [HarmonyPrefix]
         [HarmonyPatch("GetMatchingStack")]
-        public static bool displayFix(ItemStack inputStack, ref CookingRecipeStack? __result, CookingRecipeIngredient __instance)
+        public static bool IgnoreMadeWithAndExpandedSats(ItemStack inputStack, ref CookingRecipeStack? __result, CookingRecipeIngredient __instance)
         {
-            if (inputStack == null || __instance.ValidStacks.Length == 0)
+            if (inputStack == null || __instance.ValidStacks?.Length == 0)
             {
                 __result = null;
                 return false;
             }
 
             string[] ignoredStackAttributes = [.. GlobalConstants.IgnoredStackAttributes, "madeWith", "expandedSats", "timeFrozen"];
-            for (int i = 0; i < __instance.ValidStacks.Length; i++)
+            for (int i = 0; i < __instance.ValidStacks?.Length; i++)
             {
-                CookingRecipeStack stack = __instance.ValidStacks[i];
-                bool isWildCard = stack.Code.Path.Contains('*');
+                CookingRecipeStack? stack = __instance.ValidStacks[i];
+                bool isWildCard = stack?.Code.Path.Contains('*') ?? false;
                 bool found =
-                    (isWildCard && inputStack.Collectible.WildCardMatch(stack.Code))
-                    || (!isWildCard && inputStack.Equals(__instance.world, stack.ResolvedItemStack, ignoredStackAttributes))
-                    || (stack.CookedStack?.ResolvedItemStack is ItemStack cookedStack && inputStack.Equals(__instance.world, cookedStack, ignoredStackAttributes))
+                    (isWildCard && inputStack.Collectible.WildCardMatch(stack?.Code))
+                    || (!isWildCard && inputStack.Equals(__instance.world, stack?.ResolvedItemStack, ignoredStackAttributes))
+                    || (stack?.CookedStack?.ResolvedItemStack is ItemStack cookedStack && inputStack.Equals(__instance.world, cookedStack, ignoredStackAttributes))
                 ;
 
                 if (found)
