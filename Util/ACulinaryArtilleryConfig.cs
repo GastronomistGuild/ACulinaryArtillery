@@ -1,6 +1,9 @@
-﻿namespace ACulinaryArtillery.Util
+﻿using ProtoBuf;
+
+namespace ACulinaryArtillery.Util
 {
-    class ACulinaryArtilleryConfig
+    [ProtoContract(ImplicitFields = ImplicitFields.AllPublic, SkipConstructor = true)]
+    public class ACulinaryArtilleryConfig
     {
         public string OvenDTMod = "Modifies the rate at which the oven heats, cools, and bakes (1.25 for vanilla)";
         public float BEExpandedOvenDTMod = 1.25f;
