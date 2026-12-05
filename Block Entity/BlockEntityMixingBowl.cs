@@ -80,9 +80,9 @@ namespace ACulinaryArtillery
         {
             if (Api is not ICoreClientAPI capi) return new();
 
-            if (!Inventory[1].Empty)
+            if (Inventory[1].Itemstack?.Block is BlockCookedContainer cookedContainer)
             {
-                return (Inventory[1].Itemstack?.Block as BlockCookedContainer)?.GenMesh(Inventory[1], capi.BlockTextureAtlas, Pos);
+                return cookedContainer.GenMesh(Inventory[1], capi.BlockTextureAtlas, Pos);
             }
 
             if (!Inventory[0].Empty)
@@ -627,7 +627,7 @@ namespace ACulinaryArtillery
 
             mesher.AddMeshData(
                 cookingPotMesh(tesselator)?.Clone()
-                .Translate(0 / 16f, Block.Attributes["cookingPotYTranslate"].AsFloat(), 0 / 16f)
+                    .Translate(0 / 16f, Block.Attributes["cookingPotYTranslate"].AsFloat(), 0 / 16f)
             );
 
             return true;
