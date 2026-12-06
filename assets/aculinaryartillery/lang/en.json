@@ -271,6 +271,7 @@
   "efrecipes:x{0} {1} inserted" : "x{0} {1} inserted",
   "efrecipes:x{0} {1} leftover" : "x{0} {1} leftover",
   "efrecipes:Extra Nutrients" : "Extra nutrients",
+  "efrecipes:expanded-food-has-mealsatlossdelay": "<font color=\"lightgreen\">Hearty and filling. Pauses satiety drain like a home-cooked meal.</font>",
   "efrecipes:- {0} {2} sat, {1} hp" : "- {0} {2} sat, {1} hp",
   "efrecipes:- {0} {1} sat" : "- {0} {1} sat",
   "efrecipes:made with " : "made with ",
