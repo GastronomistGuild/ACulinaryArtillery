@@ -186,6 +186,7 @@
   "liquid-container-perish-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} perish rate</font>",
   "liquid-container-cure-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} cure rate</font>",
   "liquid-container-fulloffhandslot": "You must have an empty offhand slot to open a container.",
+  "liquid-container-nooffhandknife": "You must hold a knife in your offhand slot to unseal a container",
   "not-enough-liquid-wax": "Need {0}L of this liquid to seal a container.",
 
   "collectibleobject-perish-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} perish rate when applied to a container</font>",
