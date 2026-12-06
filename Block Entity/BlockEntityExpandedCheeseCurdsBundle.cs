@@ -215,14 +215,14 @@ public class BlockEntityExpandedCheeseCurdsBundle : BlockEntityContainer
     {
         if (animUtil?.animator == null)
         {
-            animUtil?.InitializeAnimator("curdbundle", (Block as BlockExpandedCheeseCurdsBundle).GetShapeExpanded(EnumCurdsBundleState.BundledStick), null, animRot);
+            animUtil?.InitializeAnimator("curdbundle", (Block as BlockExpandedCheeseCurdsBundle)?.GetShapeExpanded(EnumCurdsBundleState.BundledStick), null, animRot);
         }
 
         bool skipMesh = base.OnTesselation(mesher, tessThreadTesselator);
 
         if (!skipMesh)
         {
-            mesher.AddMeshData((Block as BlockExpandedCheeseCurdsBundle).GetMeshExpanded(state, meshangle));
+            mesher.AddMeshData((Block as BlockExpandedCheeseCurdsBundle)?.GetMeshExpanded(state, meshangle));
         }
 
         return true;
