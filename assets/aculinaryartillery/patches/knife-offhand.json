@@ -1,0 +1,8 @@
+[
+    {
+        "file": "game:itemtypes/tool/knife.json",
+        "path": "/storageFlags",
+        "op": "addmerge",
+        "value": 257
+    }
+]

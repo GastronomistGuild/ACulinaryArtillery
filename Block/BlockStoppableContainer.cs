@@ -43,6 +43,8 @@ namespace ACulinaryArtillery
 
         public static ItemStack[] stopperStacks = null!;
         public static ItemStack[] sealantStacks = null!;
+        public static ItemStack[] knifeStacks = null!;
+        private static TagSet knifeTag = TagSet.Empty;
 
         protected virtual AssetLocation EmptyShapeLoc(ItemStack stack)
         {
@@ -60,18 +62,29 @@ namespace ACulinaryArtillery
 
             props = Attributes?["liquidContainerProps"]?.AsObject(props, Code.Domain) ?? props;
             drinkPortionSizeFromAttributes = Attributes?["drinkPortionSize"].AsFloat(0.25f) ?? 0.25f; // base game reads this as an integer
+            if (knifeTag.IsEmpty) api.CollectibleTagRegistry.TryRegisterAndCreateTagSetAndLogIssues(out knifeTag, ["tool-knife"]);
 
-            if (api.Side is EnumAppSide.Client && stopperStacks == null)
+            if (api.Side is EnumAppSide.Client && (stopperStacks == null || knifeStacks == null))
             {
                 List<ItemStack> stopperStacks = [];
+                List<ItemStack> knifeStacks = [];
+
                 foreach (CollectibleObject obj in api.World.Collectibles)
                 {
                     if (obj.StorageFlags.HasFlag(EnumItemStorageFlags.Offhand) && obj.Attributes?["isLiquidContainerStopper"]?.AsBool() == true)
                     {
                         stopperStacks.Add(new ItemStack(obj));
                     }
+
+                    if (obj.StorageFlags.HasFlag(EnumItemStorageFlags.Offhand)
+                        && (obj.GetTags(new(obj)).Overlaps(knifeTag) || obj.Tool == EnumTool.Knife))
+                    {
+                        knifeStacks.Add(new ItemStack(obj));
+                    }
                 }
+
                 BlockStoppableContainer.stopperStacks = [.. stopperStacks];
+                BlockStoppableContainer.knifeStacks = [.. knifeStacks];
             }
 
             if (api.Side is EnumAppSide.Client && sealantStacks == null)
@@ -363,6 +376,13 @@ namespace ACulinaryArtillery
             // Unsealing waxed container
             if (player != null && Variant[CorkedTypeVariant] == "waxed" && !byEntity.Controls.ShiftKey && itemslot?.Itemstack != null)
             {
+                if (player.InventoryManager.OffhandHotbarSlot.Itemstack == null || player.InventoryManager.OffhandHotbarSlot.Itemstack?.Collectible.GetTags(player.InventoryManager.OffhandHotbarSlot.Itemstack).Overlaps(knifeTag) == false)
+                {
+                    (api as ICoreClientAPI)?.TriggerIngameError(this, "nooffhandknife", Lang.Get("aculinaryartillery:liquid-container-nooffhandknife"));
+                    handHandling = EnumHandHandling.PreventDefault;
+                    return;
+                }
+
                 ItemStack unsealedContainer = new(byEntity.World.GetBlock(CodeWithVariant(CorkedTypeVariant, "corked"))) { Attributes = itemslot.Itemstack.Attributes.Clone() };
                 SetSealant(unsealedContainer, null);
 
@@ -715,12 +735,14 @@ namespace ACulinaryArtillery
                     HotKeyCode = "shift",
                     MouseButton = EnumMouseButton.Right,
                     Itemstacks = stopperStacks,
-                    GetMatchingStacks = (wi, bs, es) => Variant[CorkedTypeVariant] == UncorkedVariant ? wi.Itemstacks : null
+                    GetMatchingStacks = (wi, bs, es) => Variant[CorkedTypeVariant] == UncorkedVariant ? wi.Itemstacks : null,
+                    ShouldApply = (wi, bs, es) => Variant[CorkedTypeVariant] == UncorkedVariant
                 },
                 new()
                 {
                     ActionLangCode = "aculinaryartillery:heldhelp-unseal",
                     MouseButton = EnumMouseButton.Right,
+                    Itemstacks = knifeStacks,
                     ShouldApply = (wi, bs, es) => Variant[CorkedTypeVariant] == "waxed"
                 },
                 new()
