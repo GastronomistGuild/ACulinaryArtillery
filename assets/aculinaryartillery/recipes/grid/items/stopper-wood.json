@@ -3,7 +3,7 @@
     "ingredients": {
         "K": { "type": "item", "tags": ["tool-knife"], "isTool": true, "toolDurabilityCost": 5  },
         "S": { "type": "item", "tags": ["tool-saw"], "isTool": true, "toolDurabilityCost": 5 },
-        "L": { "type": "block", "code": "game:debarkedlog-*-ud", "name": "wood", "skipVariants": [ "veryaged", "rotten", "veryrotten" ] }
+        "L": { "type": "block", "code": "game:debarkedlog-*-ud", "name": "wood", "allowedVariants": [ "aged", "acacia", "baldcypress", "birch", "ebony", "kapok", "larch", "maple", "oak", "pine", "purpleheart", "redwood", "walnut" ] }
     },
     "width": 3,
     "height": 1,
