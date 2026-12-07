@@ -49,5 +49,26 @@
             "isSliceable": false,
             "blueCheeseOutput": "cheese-blue-4slice"
         }
+    },
+    {
+        "file": "game:blocktypes/cloth/curdbundle.json",
+        "op": "replace",
+        "path": "/class",
+        "value": "BlockExpandedCheeseCurdsBundle"
+    },
+    {
+        "file": "game:blocktypes/cloth/curdbundle.json",
+        "op": "replace",
+        "path": "/entityClass",
+        "value": "ExpandedCheeseCurdsBundle"
+    },
+    {
+        "file": "game:blocktypes/cloth/curdbundle.json",
+        "op": "addmerge",
+        "path": "/attributes",
+        "side": "server",
+        "value": {
+            "saltStack": { "type": "item", "code": "game:salt", "quantity": 5 }
+        }
     }
 ]

@@ -20,9 +20,9 @@ public class BlockExpandedLinen : BlockLinen
         {
             ItemSlot? liqslot = beba?.Inventory[1];
             string curdBundleCode = liqslot?.Itemstack?.ItemAttributes?["curdBundleBlock"]?.AsString("curdbundle") ?? "curdbundle";
-            if (byEntity.World.GetBlock(curdBundleCode) is not BlockCheeseCurdsBundle bundle)
+            if (byEntity.World.GetBlock(curdBundleCode) is not BlockExpandedCheeseCurdsBundle bundle)
             {
-                (api as ICoreClientAPI)?.TriggerIngameError(this, "nosuchbundleitem", $"Curd bundle item {curdBundleCode} does not exist or is not a curd bundle");
+                (byEntity.Api as ICoreClientAPI)?.TriggerIngameError(this, "nosuchbundleitem", $"Curd bundle item {curdBundleCode} does not exist or is not a curd bundle");
                 return;
             }
 
@@ -36,7 +36,7 @@ public class BlockExpandedLinen : BlockLinen
 
                 if (curLitres < litresNeeded)
                 {
-                    (api as ICoreClientAPI)?.TriggerIngameError(this, "notenough", Lang.Get("aculinaryartillery:cheesemaking-notenoughliquid", litresNeeded));
+                    (byEntity.Api as ICoreClientAPI)?.TriggerIngameError(this, "notenough", Lang.Get("aculinaryartillery:cheesemaking-notenoughliquid", litresNeeded));
                     handHandling = EnumHandHandling.PreventDefault;
                     return;
                 }
