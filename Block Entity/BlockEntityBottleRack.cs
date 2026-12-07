@@ -231,7 +231,7 @@ namespace ACulinaryArtillery
         public override void GetBlockInfo(IPlayer forPlayer, StringBuilder sb)
         {
             sb.AppendLine(Lang.Get("Suitable spot for liquid storage."));
-            sb.AppendLine();
+            base.GetBlockInfo(forPlayer, sb);
 
             if (forPlayer?.CurrentBlockSelection == null) return;
 
