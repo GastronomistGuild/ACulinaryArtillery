@@ -101,6 +101,8 @@ namespace ACulinaryArtillery
                     {
                         string? FruitName = null;
                         string? SyrupName = null;
+                        string? WineName = null;
+                        string? SweetenerName = null;
 
                         List<string> FreshIngredientNames = [];
 
@@ -124,13 +126,34 @@ namespace ACulinaryArtillery
                                 continue;
                             }
 
+                            if (ingredient?.Code == "wine-extra")
+                            {
+                                WineName = ingredientName(stack, EnumIngredientNameType.InsturmentalCase);
+                                continue;
+                            }
+
+                            if (ingredient?.Code == "sweetener-extra")
+                            {
+                                SweetenerName = ingredientName(stack, EnumIngredientNameType.InsturmentalCase);
+                                continue;
+                            }
+
                             FreshIngredientNames.Add(ingredientName(stack, EnumIngredientNameType.InsturmentalCase));
                         }
 
                         string FreshIngredientsFormat = "meal-adds-compote-fresh";
+                        string DashOfFormat = "meal-adds-compote-dash";
+                        string SweetenedWithFormat = "meal-adds-compote-sweetened-with";
 
                         string MealFormat = getMaxMealFormat("meal", recipeCode, max);
-                        MealFormat = Lang.Get(MealFormat, FruitName, SyrupName, getMainIngredientsString(FreshIngredientNames, FreshIngredientsFormat));
+                        MealFormat = Lang.Get(
+                            MealFormat,
+                            FruitName,
+                            SyrupName,
+                            getMealAddsString(FreshIngredientsFormat, FreshIngredientNames),
+                            WineName != null ? getMealAddsString(DashOfFormat, [WineName]) : "",
+                            SweetenerName != null ? getMealAddsString(SweetenedWithFormat, [SweetenerName]) : ""
+                        );
 
                         return MealFormat.Trim().UcFirst();
                     }
