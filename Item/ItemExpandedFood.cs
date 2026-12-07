@@ -59,11 +59,11 @@ namespace ACulinaryArtillery
         {
             base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
 
-            ItemStack stack = inSlot.Itemstack;
+            ItemStack? stack = inSlot.Itemstack;
             EntityPlayer? entity = (world as IClientWorldAccessor)?.Player.Entity;
             float spoilState = AppendPerishableInfoText(inSlot, new StringBuilder(), world);
 
-            if (GetNutritionProperties(world, stack, entity) != null && GetPropsFromArray((inSlot.Itemstack.Attributes["expandedSats"] as FloatArrayAttribute)?.value) is FoodNutritionProperties[] addProps && addProps?.Length > 0)
+            if (GetNutritionProperties(world, stack, entity) != null && GetPropsFromArray((stack?.Attributes["expandedSats"] as FloatArrayAttribute)?.value) is FoodNutritionProperties[] addProps && addProps?.Length > 0)
             {
                 dsc.AppendLine(Lang.Get("efrecipes:Extra Nutrients"));
 
@@ -71,12 +71,18 @@ namespace ACulinaryArtillery
                 {
                     float satLossMul = GlobalConstants.FoodSpoilageSatLossMul(spoilState, stack, entity);
                     float healthLossMul = GlobalConstants.FoodSpoilageHealthLossMul(spoilState, stack, entity);
-                    float isLiquidMult = stack.Collectible.MatterState == EnumMatterState.Liquid ? stack.StackSize / 10 : 1;
+                    float isLiquidMult = stack?.Collectible.MatterState == EnumMatterState.Liquid ? stack.StackSize / 10 : 1;
                     string foodCategoryName = GetLocalizedFoodCategory(props.FoodCategory);
 
                     if (Math.Abs(props.Health * healthLossMul) <= 0.001f) dsc.AppendLine(Lang.Get("efrecipes:- {0} {1} sat", Math.Round(props.Satiety * satLossMul * isLiquidMult, 1), foodCategoryName));
                     else dsc.AppendLine(Lang.Get("efrecipes:- {0} {2} sat, {1} hp", Math.Round(props.Satiety * satLossMul * isLiquidMult, 1), Math.Round(props.Health * healthLossMul * isLiquidMult, 1), foodCategoryName));
                 }
+            }
+
+            if (stack?.ItemAttributes?.IsTrue("mealSatLossDelay") == true)
+            {
+                dsc.AppendLine();
+                dsc.AppendLine(Lang.Get("efrecipes:expanded-food-has-mealsatlossdelay"));
             }
         }
     }
