@@ -5,22 +5,22 @@ using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
-#nullable disable
-
 namespace ACulinaryArtillery;
 
 public class BlockExpandedCheeseCurdsBundle : Block
 {
     public Dictionary<string, MeshData> meshes = new Dictionary<string, MeshData>();
 
-    WorldInteraction[] interactions;
+    WorldInteraction[] interactions = null!;
+    JsonItemStack? saltStack = null;
 
     public override void OnLoaded(ICoreAPI api)
     {
         base.OnLoaded(api);
 
-        ItemStack[] stickStack = new ItemStack[] { new ItemStack(api.World.GetItem(new AssetLocation("stick"))) };
-        ItemStack[] saltStack = new ItemStack[] { new ItemStack(api.World.GetItem(new AssetLocation("salt")), 5) };
+        ItemStack[] stickStack = [new ItemStack(api.World.GetItem(new AssetLocation("stick")))];
+        saltStack = Attributes?["saltStack"]?.AsObject<JsonItemStack>();
+        saltStack?.Resolve(api.World, "curdbundlesaltstack");
 
         interactions = new WorldInteraction[] {
                 new WorldInteraction() {
@@ -29,7 +29,7 @@ public class BlockExpandedCheeseCurdsBundle : Block
                     Itemstacks = stickStack,
                     GetMatchingStacks = (WorldInteraction wi, BlockSelection blockSelection, EntitySelection entitySelection) =>
                     {
-                        BlockEntityExpandedCheeseCurdsBundle beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
+                        BlockEntityExpandedCheeseCurdsBundle? beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
                         return beccb?.State == EnumCurdsBundleState.Bundled ? stickStack : null;
                     }
                 },
@@ -39,7 +39,7 @@ public class BlockExpandedCheeseCurdsBundle : Block
                     Itemstacks = null,
                     ShouldApply = (WorldInteraction wi, BlockSelection blockSelection, EntitySelection entitySelection) =>
                     {
-                        BlockEntityExpandedCheeseCurdsBundle beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
+                        BlockEntityExpandedCheeseCurdsBundle? beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
                         return beccb?.State == EnumCurdsBundleState.BundledStick && !beccb.Squuezed;
                     }
                 },
@@ -49,28 +49,28 @@ public class BlockExpandedCheeseCurdsBundle : Block
                     Itemstacks = null,
                     ShouldApply = (WorldInteraction wi, BlockSelection blockSelection, EntitySelection entitySelection) =>
                     {
-                        BlockEntityExpandedCheeseCurdsBundle beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
+                        BlockEntityExpandedCheeseCurdsBundle? beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
                         return beccb?.State == EnumCurdsBundleState.BundledStick && beccb.Squuezed;
                     }
                 },
                 new WorldInteraction() {
-                    ActionLangCode = "blockhelp-curdbundle-addsalt",
+                    ActionLangCode = Attributes?["addSaltBlockHelp"]?.AsString("blockhelp-curdbundle-addsalt") ?? "blockhelp-curdbundle-addsalt",
                     MouseButton = EnumMouseButton.Right,
 
-                    Itemstacks = saltStack,
+                    Itemstacks = [saltStack?.ResolvedItemstack],
                     GetMatchingStacks = (WorldInteraction wi, BlockSelection blockSelection, EntitySelection entitySelection) =>
                     {
-                        BlockEntityExpandedCheeseCurdsBundle beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
-                        return beccb?.State == EnumCurdsBundleState.Opened ? saltStack : null;
-                    }
+                        BlockEntityExpandedCheeseCurdsBundle? beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
+                        return beccb?.State == EnumCurdsBundleState.Opened ? [saltStack?.ResolvedItemstack] : null;
+                    },
                 },
                 new WorldInteraction() {
-                    ActionLangCode = "blockhelp-curdbundle-pickupcheese",
+                    ActionLangCode = Attributes?["pickupBlockHelp"]?.AsString("blockhelp-curdbundle-pickupcheese") ?? "blockhelp-curdbundle-pickupcheese",
                     MouseButton = EnumMouseButton.Right,
                     Itemstacks = null,
                     ShouldApply = (WorldInteraction wi, BlockSelection blockSelection, EntitySelection entitySelection) =>
                     {
-                        BlockEntityExpandedCheeseCurdsBundle beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
+                        BlockEntityExpandedCheeseCurdsBundle? beccb = api.World.BlockAccessor.GetBlockEntity(blockSelection.Position) as BlockEntityExpandedCheeseCurdsBundle;
                         return beccb?.State == EnumCurdsBundleState.OpenedSalted;
                     }
                 }
@@ -154,13 +154,13 @@ public class BlockExpandedCheeseCurdsBundle : Block
         if (beccb.Rotten || beccb.Inventory.Empty)
         {
             beccb.Inventory.DropAll(beccb.Pos.ToVec3d().Add(0.5, 0.2, 0.5));
-            api.World.BlockAccessor.SetBlock(api.World.GetBlock(new AssetLocation("linen-normal-down")).Id, blockSel.Position);
+            api.World.BlockAccessor.SetBlock(api.World.GetBlock(new AssetLocation("linen-normal-down"))!.Id, blockSel.Position);
             return true;
         }
 
         if (beccb.State == EnumCurdsBundleState.BundledStick && beccb.Squuezed)
         {
-            beccb.State = EnumCurdsBundleState.Opened;
+            beccb.State = saltStack != null ? EnumCurdsBundleState.Opened : EnumCurdsBundleState.OpenedSalted;
             api.World.PlaySoundAt(Sounds.Place, blockSel.Position, -0.5, byPlayer);
 
             ItemStack stick = new ItemStack(api.World.GetItem(new AssetLocation("stick")));
@@ -178,10 +178,10 @@ public class BlockExpandedCheeseCurdsBundle : Block
 
         if (beccb.State == EnumCurdsBundleState.Opened)
         {
-            if (hotbarSlot.Itemstack?.Collectible.Code.Path == "salt" && hotbarSlot.StackSize >= 5)
+            if (hotbarSlot.Itemstack?.Collectible.Code == saltStack?.Code && hotbarSlot.StackSize >= saltStack?.Quantity)
             {
                 beccb.State = EnumCurdsBundleState.OpenedSalted;
-                hotbarSlot.TakeOut(5);
+                hotbarSlot.TakeOut(saltStack.Quantity);
                 hotbarSlot.MarkDirty();
             }
 
@@ -190,24 +190,36 @@ public class BlockExpandedCheeseCurdsBundle : Block
 
         if (beccb.State == EnumCurdsBundleState.OpenedSalted)
         {
-            ItemStack cheeseRoll = new ItemStack(api.World.GetItem(new AssetLocation("rawcheese-salted")));
-
-
-            if (!byPlayer.InventoryManager.TryGiveItemstack(cheeseRoll, true))
+            string cheeseCode = Attributes?["cheeseItem"]?.AsString("rawcheese-salted") ?? "rawcheese-salted";
+            if (api.World.GetItem(new AssetLocation(cheeseCode)) is not Item cheeseItem)
             {
-                api.World.SpawnItemEntity(cheeseRoll, byPlayer.Entity.Pos.XYZ.Add(0, 0.5, 0));
+                (api as ICoreClientAPI)?.TriggerIngameError(this, "nosuchcheeseitem", $"Cheese item {cheeseCode} does not exist");
+                return false;
             }
+
+            ItemStack cheese = new(cheeseItem);
+
+            if (!byPlayer.InventoryManager.TryGiveItemstack(cheese, true))
+            {
+                api.World.SpawnItemEntity(cheese, byPlayer.Entity.Pos.XYZ.Add(0, 0.5, 0));
+            }
+
             api.World.Logger.Audit("{0} Took 1x{1} at {2}.",
                 byPlayer.PlayerName,
-                cheeseRoll.Collectible.Code,
+                cheese.Collectible.Code,
                 blockSel.Position
             );
 
-            api.World.BlockAccessor.SetBlock(api.World.GetBlock(new AssetLocation("linen-normal-down")).Id, blockSel.Position);
+            string linenCode = Attributes?["linenBlock"]?.AsString("linen-normal-down") ?? "linen-normal-down";
+            if (api.World.GetBlock(linenCode) is not Block linenBlock)
+            {
+                (api as ICoreClientAPI)?.TriggerIngameError(this, "nosuchlinenblock", $"Linen block {linenCode} is not a Block!");
+                return false;
+            }
+
+            api.World.BlockAccessor.SetBlock(linenBlock.Id, blockSel.Position);
             return true;
         }
-
-
 
         return true;
     }
@@ -238,7 +250,7 @@ public class BlockExpandedCheeseCurdsBundle : Block
     {
         ItemStack stack = blockstack.Attributes.GetItemstack("contents");
         stack?.ResolveBlockOrItem(api.World);
-        return stack;
+        return stack ?? new();
     }
 
 
