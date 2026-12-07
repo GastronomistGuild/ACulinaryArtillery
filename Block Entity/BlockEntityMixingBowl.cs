@@ -208,7 +208,7 @@ namespace ACulinaryArtillery
             }
 
             // Use up fuel
-            if (CanMix && mixSpeed > 0)
+            if (CanMix() && mixSpeed > 0)
             {
                 inputMixTime += dt * mixSpeed;
 
@@ -236,12 +236,13 @@ namespace ACulinaryArtillery
             ItemStack[] stacks = [.. IngredStacks.Select(stack => stack.Clone())];
             if (mrecipe != null)
             {
-                string? mealBlockCode = InputStack.ItemAttributes?["mealBlockCode"].AsString();
+                string? mealBlockCode = InputStack?.ItemAttributes?["mealBlockCode"].AsString();
                 if (mealBlockCode == null) return;
 
                 Block? mealBlock = Api.World.GetBlock(new AssetLocation(mealBlockCode));
                 mixedStack = new ItemStack(mealBlock);
                 servings = mrecipe.GetQuantityServings(stacks);
+                if (servings == -1) return;
 
                 for (int i = 0; i < stacks.Length; i++)
                 {
@@ -411,7 +412,14 @@ namespace ACulinaryArtillery
             return mesh;
         }
 
-        public bool CanMix => GetMatchingMixingRecipe(Api.World, IngredStacks, out _) != null || GetMatchingDoughRecipe(Api.World, IngredSlots) != null;
+        public bool CanMix()
+        {
+            int servings = 0;
+            bool matchesMixing = GetMatchingMixingRecipe(Api.World, IngredStacks, out _) is CookingRecipe mRecipe && mRecipe.Matches(IngredStacks, ref servings) && servings > 0;
+            bool matchesDough = GetMatchingDoughRecipe(Api.World, IngredSlots) != null;
+
+            return matchesMixing || matchesDough;
+        }
 
         #region Events
         public override bool OnPlayerRightClick(IPlayer byPlayer, BlockSelection blockSel)

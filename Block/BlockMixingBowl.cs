@@ -74,7 +74,7 @@ namespace ACulinaryArtillery
                     return true;
                 }
 
-                if (beBowl.CanMix && (blockSel.SelectionBoxIndex == 1 || beBowl.Inventory.openedByPlayerGUIds.Contains(byPlayer.PlayerUID)))
+                if (beBowl.CanMix() && (blockSel.SelectionBoxIndex == 1 || beBowl.Inventory.openedByPlayerGUIds.Contains(byPlayer.PlayerUID)))
                 {
                     beBowl.SetPlayerMixing(byPlayer, true);
                     return true;
@@ -90,7 +90,7 @@ namespace ACulinaryArtillery
                 (blockSel.SelectionBoxIndex == 1 || beBowl.Inventory.openedByPlayerGUIds.Contains(byPlayer.PlayerUID)))
             {
                 beBowl.SetPlayerMixing(byPlayer, true);
-                return beBowl.CanMix;
+                return beBowl.CanMix();
             }
 
             return false;
@@ -119,7 +119,7 @@ namespace ACulinaryArtillery
                 _ => [ new() {
                     ActionLangCode = "aculinaryartillery:blockhelp-mixingbowl-mix",
                     MouseButton = EnumMouseButton.Right,
-                    ShouldApply = (wi, bs, es) =>  GetBlockEntity<BlockEntityMixingBowl>(bs.Position)?.CanMix == true
+                    ShouldApply = (wi, bs, es) =>  GetBlockEntity<BlockEntityMixingBowl>(bs.Position)?.CanMix() == true
                 }, new() {
                     ActionLangCode = "aculinaryartillery:blockhelp-mixingbowl-autounlock",
                     MouseButton = EnumMouseButton.Right,
