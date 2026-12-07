@@ -38,6 +38,7 @@ namespace ACulinaryArtillery
                         string? CheeseName = null!;
                         string? VegetableName = null;
                         string? MeatName = null;
+                        string? MushroomName = null;
 
                         List<string> FreshIngredientNames = [];
 
@@ -65,7 +66,12 @@ namespace ACulinaryArtillery
                             if (ingredient?.TypeName == "meat")
                             {
                                 AddMultiIngredient(stack, recipeCode, true, "meat", ref MeatName);
+                                continue;
+                            }
 
+                            if (ingredient?.TypeName == "mushroom")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "mushroom", ref MushroomName);
                                 continue;
                             }
 
@@ -78,6 +84,7 @@ namespace ACulinaryArtillery
                         string MainIngredientsFormat = "{0}";
                         List<string?> MainIngredientNames = [
                             VegetableName,
+                            MushroomName,
                             MeatName
                         ];
                         MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
@@ -161,6 +168,7 @@ namespace ACulinaryArtillery
                     {
                         string? StockName = null;
                         string? VegetableName = null;
+                        string? MushroomName = null;
                         string? MeatName = null;
                         string? CheeseName = null;
                         string? NutsName = null;
@@ -193,6 +201,7 @@ namespace ACulinaryArtillery
 
                             bool HavePrimary =
                                    VegetableName != null
+                                || MushroomName != null
                                 || MeatName != null
                                 || CheeseName != null;
                             bool doubled = false;
@@ -203,6 +212,15 @@ namespace ACulinaryArtillery
                                 AddMultiIngredient(stack, recipeCode, HavePrimary, "vegetable", ref VegetableName);
                                 if (HavePrimary && !doubled) SecondaryIngredient = VegetableName;
                                 else PrimaryIngredient = VegetableName;
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "mushroom")
+                            {
+                                if (MushroomName != null) doubled = true;
+                                AddMultiIngredient(stack, recipeCode, HavePrimary, "mushroom", ref MushroomName);
+                                if (HavePrimary && !doubled) SecondaryIngredient = MushroomName;
+                                else PrimaryIngredient = MushroomName;
                                 continue;
                             }
 
@@ -301,6 +319,7 @@ namespace ACulinaryArtillery
                         string? GrainName = null;
                         string? StockName = null;
                         string? VegetableName = null;
+                        string? MushroomName = null;
                         string? MeatName = null;
                         string? NutsName = null;
                         string? CookedEggName = null;
@@ -333,6 +352,7 @@ namespace ACulinaryArtillery
 
                             bool HavePrimary =
                                    VegetableName != null
+                                || MushroomName != null
                                 || MeatName != null;
                             bool doubled = false;
 
@@ -342,6 +362,16 @@ namespace ACulinaryArtillery
                                 AddMultiIngredient(stack, recipeCode, HavePrimary, "vegetable", ref VegetableName);
                                 if (HavePrimary && !doubled) SecondaryIngredient = VegetableName;
                                 else PrimaryIngredient = VegetableName;
+                                max += quantity;
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "mushroom")
+                            {
+                                if (MushroomName != null) doubled = true;
+                                AddMultiIngredient(stack, recipeCode, HavePrimary, "mushroom", ref MushroomName);
+                                if (HavePrimary && !doubled) SecondaryIngredient = MushroomName;
+                                else PrimaryIngredient = MushroomName;
                                 max += quantity;
                                 continue;
                             }
@@ -424,6 +454,7 @@ namespace ACulinaryArtillery
                 case "pastacold":
                     {
                         string? VegetableName = null;
+                        string? MushroomName = null;
                         string? MeatName = null;
                         string? CheeseName = null;
                         string? NutsName = null;
@@ -449,6 +480,7 @@ namespace ACulinaryArtillery
 
                             bool HavePrimary =
                                    VegetableName != null
+                                || MushroomName != null
                                 || MeatName != null;
                             bool doubled = false;
 
@@ -458,6 +490,15 @@ namespace ACulinaryArtillery
                                 AddMultiIngredient(stack, recipeCode, HavePrimary, "vegetable", ref VegetableName);
                                 if (HavePrimary && !doubled) SecondaryIngredient = VegetableName;
                                 else PrimaryIngredient = VegetableName;
+                                continue;
+                            }
+
+                            if (ingredient?.TypeName == "mushroom")
+                            {
+                                if (MushroomName != null) doubled = true;
+                                AddMultiIngredient(stack, recipeCode, HavePrimary, "mushroom", ref MushroomName);
+                                if (HavePrimary && !doubled) SecondaryIngredient = MushroomName;
+                                else PrimaryIngredient = MushroomName;
                                 continue;
                             }
 
@@ -559,7 +600,7 @@ namespace ACulinaryArtillery
                         {
                             CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
 
-                            if (ingredient?.TypeName == "vegetable")
+                            if (ingredient?.TypeName is "vegetable" or "mushroom")
                             {
                                 string name = getMainIngredientName(stack, recipeCode, VegetableNames.Count > 0);
                                 if (!VegetableNames.Contains(name)) VegetableNames.Add(name);
