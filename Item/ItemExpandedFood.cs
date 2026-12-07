@@ -19,11 +19,14 @@ namespace ACulinaryArtillery
         public override void OnHeldInteractStop(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel)
         {
             if (byEntity.World is IServerWorldAccessor && GetNutritionProperties(byEntity.World, slot.Itemstack, byEntity) != null &&
-                GetPropsFromArray((slot.Itemstack.Attributes["expandedSats"] as FloatArrayAttribute)?.value) is FoodNutritionProperties[] addProps && addProps?.Length > 0 && secondsUsed >= 0.95f)
+                GetPropsFromArray((slot.Itemstack?.Attributes["expandedSats"] as FloatArrayAttribute)?.value) is FoodNutritionProperties[] addProps && addProps?.Length > 0 && secondsUsed >= 0.95f)
             {
                 float spoilState = UpdateAndGetTransitionState(api.World, slot, EnumTransitionType.Perish)?.TransitionLevel ?? 0;
                 float satLossMul = GlobalConstants.FoodSpoilageSatLossMul(spoilState, slot.Itemstack, byEntity);
                 float healthLossMul = GlobalConstants.FoodSpoilageHealthLossMul(spoilState, slot.Itemstack, byEntity);
+
+                float totalIntox = 0;
+                float totalPsyche = 0;
 
                 if (byEntity.GetBehavior<EntityBehaviorHunger>() is not EntityBehaviorHunger ebh) return;
 
@@ -37,6 +40,8 @@ namespace ACulinaryArtillery
                     byEntity.ReceiveSaturation(sat, prop.FoodCategory, saturationLossDelay: satLossDelay);
 
                     float healthChange = prop.Health * healthLossMul;
+                    totalIntox += prop.Intoxication;
+                    totalPsyche += prop.Psychedelic;
 
                     float durationSec = slot.Itemstack?.Collectible?.Attributes?["eatHealthEffectDurationSec"].AsFloat(ACulinaryArtilleryConfig.Current.ExpandedFoodHealDurationSec) ?? ACulinaryArtilleryConfig.Current.ExpandedFoodHealDurationSec;
                     int ticks = slot.Itemstack?.Collectible?.Attributes?["eatHealthEffectTicks"].AsInt(ACulinaryArtilleryConfig.Current.ExpandedFoodHealTicks) ?? ACulinaryArtilleryConfig.Current.ExpandedFoodHealTicks;
@@ -50,6 +55,12 @@ namespace ACulinaryArtillery
                     },
                     Math.Abs(healthChange));
                 }
+
+                float intox = byEntity.WatchedAttributes.GetFloat("intoxication");
+                byEntity.WatchedAttributes.SetFloat("intoxication", Math.Min(1.1f, intox + totalIntox));
+
+                float psyche = byEntity.WatchedAttributes.GetFloat("psychedelic");
+                byEntity.WatchedAttributes.SetFloat("psychedelic", Math.Min(2.0f, psyche + totalPsyche));
             }
 
             base.OnHeldInteractStop(secondsUsed, slot, byEntity, blockSel, entitySel);

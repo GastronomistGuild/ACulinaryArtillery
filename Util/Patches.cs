@@ -1441,8 +1441,7 @@ namespace ACulinaryArtillery
         public static bool Harmony_InventorySmelting_GetSuitability_Prefix(
             ItemSlot sourceSlot, ItemSlot targetSlot, ItemSlot[] ___slots, ref float __result)
         {
-            var stack = sourceSlot.Itemstack;
-            if (targetSlot == ___slots[1] && stack.Collectible is BlockSaucepan)
+            if (targetSlot == ___slots[1] && sourceSlot.Itemstack?.Collectible is BlockSaucepan)
             {
                 __result = 2.2f;
                 return false;
@@ -1455,8 +1454,6 @@ namespace ACulinaryArtillery
     [HarmonyPatch(typeof(CookingRecipe))]
     public class CookingRecipePatches
     {
-        private static readonly ACACookingRecipeNames ACARecipeNamer = new();
-
         // Requires a patch instead of a simple naming registration
         // because we have to use `GetNameForIngredients`, which is
         // not virtual.
