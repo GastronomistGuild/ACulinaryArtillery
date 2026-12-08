@@ -175,6 +175,7 @@ namespace ACulinaryArtillery
                         string? CookedEggName = null;
                         string? ToppingName = null;
                         string? SaltName = null;
+                        string? SoyName = null;
 
                         string? PrimaryIngredient = null;
                         string? SecondaryIngredient = null;
@@ -265,6 +266,12 @@ namespace ACulinaryArtillery
                                 AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
                                 continue;
                             }
+
+                            if (ingredient?.TypeName == "soy")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
+                                continue;
+                            }
                         }
 
                         string MainIngredientsFormat = "{0}";
@@ -295,7 +302,8 @@ namespace ACulinaryArtillery
                             CookedEggName,
                             NutsName,
                             ToppingName,
-                            SaltName
+                            SaltName,
+                            SoyName
                         ];
                         ExtraIngredientNames = [.. ExtraIngredientNames.Where(s => s != null)];
 
@@ -325,6 +333,7 @@ namespace ACulinaryArtillery
                         string? CookedEggName = null;
                         string? ToppingName = null;
                         string? SaltName = null;
+                        string? SoyName = null;
 
                         string? PrimaryIngredient = null;
                         string? SecondaryIngredient = null;
@@ -409,6 +418,12 @@ namespace ACulinaryArtillery
                                 AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
                                 continue;
                             }
+
+                            if (ingredient?.TypeName == "soy")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
+                                continue;
+                            }
                         }
 
                         string MainIngredientsFormat;
@@ -432,7 +447,8 @@ namespace ACulinaryArtillery
                             CookedEggName,
                             NutsName,
                             ToppingName,
-                            SaltName
+                            SaltName,
+                            SoyName
                         ];
                         ExtraIngredientNames = [.. ExtraIngredientNames.Where(s => s != null)];
 
@@ -462,6 +478,7 @@ namespace ACulinaryArtillery
                         string? FriedFoodName = null;
                         string? ToppingName = null;
                         string? SaltName = null;
+                        string? SoyName = null;
 
                         string? PrimaryIngredient = null;
                         string? SecondaryIngredient = null;
@@ -546,6 +563,12 @@ namespace ACulinaryArtillery
                                 AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
                                 continue;
                             }
+
+                            if (ingredient?.TypeName == "soy")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
+                                continue;
+                            }
                         }
 
                         string MainIngredientsFormat = "{0}";
@@ -567,7 +590,8 @@ namespace ACulinaryArtillery
                             CookedEggName,
                             NutsName,
                             ToppingName,
-                            SaltName
+                            SaltName,
+                            SoyName
                         ];
                         ExtraIngredientNames = [.. ExtraIngredientNames.Where(s => s != null)];
 
@@ -600,7 +624,7 @@ namespace ACulinaryArtillery
                         {
                             CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
 
-                            if (ingredient?.TypeName is "vegetable" or "mushroom")
+                            if (ingredient?.TypeName is "salad" or "vegetable" or "mushroom" or "soy")
                             {
                                 string name = getMainIngredientName(stack, recipeCode, VegetableNames.Count > 0);
                                 if (!VegetableNames.Contains(name)) VegetableNames.Add(name);
