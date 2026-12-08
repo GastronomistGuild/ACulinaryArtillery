@@ -11,9 +11,12 @@
 ~1.22_v2.0.0-dev.33~
 - Wax brick describes how to get it from liquid containers in the handbook - DONE!!!
 - Liquid wax fixed so 1L hardens into 1L of hard wax
+- Russian translation updated (thanks to ChimMAG!)
+- When destroying cauldrons, chisels are now limited by material (thanks to Whiskey Sunshine!)
 
 Lazula fixes:
 - Feature: Allow multiple items on a single meat hook
+- Feature: Allow custom or no salt in expanded curd bundles
 - Fixed: Vanilla bug caused item stacks to match wrong cooking recipe ingredient
     For example, compote now properly matches the wine slot and requires 0.1L
     Previously, it matched the syrup slot, thus requiring 0.5L
@@ -23,12 +26,33 @@ Lazula fixes:
 - Fixed: Couldn't seal stoppable containers in inventory
 - Fixed: Missing material texture in legacy racks
 - Fixed: Couldn't crack eggs into ground stored containers in quadrants
+- Fixed: Mod config was not synchronized from server to client
+- Fixed: Meal cache creation did not take exclusive access
+- Fixed: CanMix did not check meal serving quantity
+- Fixed: Items in mixing bowl output slot prevented pot rendering
+- Fixed: Glass and wood stopper recipes did not limit variants
+- Fixed: Incorrect expanded curds downcast- #299
 - Modding: Change "meatHookShape" to "meatHookShapeLoc"
 - Tweak: Add custom meal naming for all EF meals
 - Tweak: Added more accurate ingredient detection for meal naming
 - Tweak: Potential fix for pies sometimes not being bakeable
 - Tweak: Expanded foods can now be used for expanded nutrients
   (Fixes cheese not appearing in the "made with" list)
+- Tweak: Potential fix for null reference crash in a CookingRecipeIngredient patch
+- Tweak: Show incorrect ratio text for mixing bowl meal recipes
+- Tweak: Add perish and cure rate text to stopper and sealant descriptions
+- Tweak: Allow taking liquid from saucepan and cauldron in firepit
+- Tweak: Can no longer place items into mixing bowl output slot
+- Tweak: Allow alternate shape elements for last meat hook item
+- Tweak: Add perish rate multiplier to bottle and meat racks
+- Tweak: Display text to identify mealSatLossDelay
+- Tweak: Require a knife in the offhand to open sealed liquid containers
+- Tweak: Add custom wine and sweetener text to compote
+- Tweak: Add separate mushroom ingredient to meals
+- Tweak: Add intoxication and satiety to expanded nutrients
+
+
+
 
 ~1.22_v2.0.0-dev.32~
 Lazula changes:
