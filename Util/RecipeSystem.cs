@@ -563,13 +563,13 @@ namespace ACulinaryArtillery
                             }
                         }
 
-                        string MainIngredientsFormat = "{0}";
                         List<string?> MainIngredientNames = [
                             PrimaryIngredient,
                             SecondaryIngredient
                         ];
                         MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
 
+                        string MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
                         if (MainIngredientNames.Count == 2)
                         {
                             MainIngredientsFormat = "multi-main-ingredients-format";
@@ -739,12 +739,23 @@ namespace ACulinaryArtillery
                             AddsFormat += "-fried";
                         }
 
-                        string ToppingIngredientsString = ToppingIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{ToppingIngredientNames?.Count ?? 0}", ToppingIngredientNames?.ToArray() ?? [""]) : "";
-                        string FreshIngredientsString = FreshIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FreshIngredientNames?.Count ?? 0}", FreshIngredientNames?.ToArray() ?? [""]) : "";
-                        string FriedIngredientsString = FriedIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FriedIngredientNames?.Count ?? 0}", FriedIngredientNames?.ToArray() ?? [""]) : "";
+                        string ToppingIngredientsString = ToppingIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{ToppingIngredientNames.Count}", [.. ToppingIngredientNames]) : "";
+                        string FreshIngredientsString = FreshIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FreshIngredientNames.Count}", [.. FreshIngredientNames]) : "";
+                        string FriedIngredientsString = FriedIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FriedIngredientNames.Count}", [.. FriedIngredientNames]) : "";
+
+                        if (FreshIngredientNames.Count > 1 && FriedIngredientNames.Count > 0)
+                        {
+                            FreshIngredientsString = Lang.Get($"meal-adds-meatysalad-ingredientlist-{FreshIngredientNames.Count}", FreshIngredientNames.ElementAtOrDefault(0), FreshIngredientNames.ElementAtOrDefault(1), FreshIngredientNames.ElementAtOrDefault(2));
+                        }
 
                         string MealFormat = getMaxMealFormat("meal", recipeCode, max);
-                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(VegetableNames, VegetableNamesFormat), AddsFormat != "meal-adds-meatysalad" ? Lang.Get(AddsFormat, ToppingIngredientsString, FreshIngredientsString, FriedIngredientsString) : "");
+                        MealFormat = Lang.Get(
+                            MealFormat,
+                            getMainIngredientsString(VegetableNames, VegetableNamesFormat),
+                            AddsFormat != "meal-adds-meatysalad"
+                                ? Lang.Get(AddsFormat, ToppingIngredientsString, FreshIngredientsString, FriedIngredientsString)
+                                : ""
+                        );
                         return MealFormat.Trim().UcFirst();
                     }
                 case "yogurtmeal":
