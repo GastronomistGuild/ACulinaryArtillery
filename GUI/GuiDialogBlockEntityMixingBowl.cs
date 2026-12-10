@@ -34,7 +34,7 @@ namespace ACulinaryArtillery
             if (hoveredSlot?.Inventory == Inventory) capi.Input.TriggerOnMouseLeaveSlot(hoveredSlot);
             else hoveredSlot = null;
 
-            ElementBounds ingredSlotBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, 30 + 75, 6, 1);
+            ElementBounds ingredSlotBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, 30 + 100, 6, 1);
             ingredSlotBounds.fixedHeight += 10;
 
             double top = ingredSlotBounds.fixedHeight + ingredSlotBounds.fixedY;
@@ -59,7 +59,7 @@ namespace ACulinaryArtillery
                 .AddDialogTitleBar(DialogTitle, OnTitleBarClose)
                 .BeginChildElements(bgBounds)
                     .AddDynamicCustomDraw(quernBounds, OnBgDraw, "symbolDrawer")
-                    .AddDynamicText(globalOutputText ?? "", CairoFont.WhiteDetailText().WithOrientation(EnumTextOrientation.Left), ElementBounds.Fixed(0, 30, 300, 75), "outputText")
+                    .AddDynamicText(globalOutputText ?? "", CairoFont.WhiteDetailText().WithOrientation(EnumTextOrientation.Left), ElementBounds.Fixed(0, 30, 300, 100), "outputText")
                     .AddItemSlotGrid(Inventory, SendInvPacket, 1, [0], inputSlotBounds, "inputSlot")
                     .AddItemSlotGrid(Inventory, SendInvPacket, 6, [2, 3, 4, 5, 6, 7], ingredSlotBounds, "ingredSlots")
                     .AddItemSlotGrid(Inventory, SendInvPacket, 1, [1], outputSlotBounds, "outputslot")

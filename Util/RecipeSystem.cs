@@ -35,60 +35,53 @@ namespace ACulinaryArtillery
             {
                 case "augratin":
                     {
-                        string? CheeseName = null!;
-                        string? VegetableName = null;
-                        string? MeatName = null;
-                        string? MushroomName = null;
+                        Vintagestory.API.Datastructures.OrderedDictionary<string, List<ItemStack>> StacksByIngredient = [];
 
-                        List<string> FreshIngredientNames = [];
+                        string CheeseName = null!;
+                        string[] SecondaryIngredientTypes = ["vegetable", "mushroom", "meat"];
 
                         int max = 0;
 
                         foreach ((ItemStack stack, int quantity) in quantitiesByStack)
                         {
-                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
-                            if (ingredient?.TypeName == "milk") continue;
-
-                            if (ingredient?.TypeName == "cheese")
+                            if (cookingRecipeIngredientsByStack.TryGetValue(stack) is not CookingRecipeIngredient ingredient) continue;
+                            if (ingredient.TypeName == "milk") continue;
+                            if (ingredient.TypeName == "cheese")
                             {
-                                AddMultiIngredient(stack, recipeCode, false, "cheese", ref CheeseName);
-
+                                AddMultiIngredientSingle(stack, recipeCode, false, "cheese", ref CheeseName!);
                                 max += quantity;
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "vegetable")
+                            if (StacksByIngredient.TryGetValue(ingredient.TypeName, out List<ItemStack>? list))
                             {
-                                AddMultiIngredient(stack, recipeCode, true, "vegetable", ref VegetableName);
+                                list.Add(stack);
+                            }
+                            else
+                            {
+                                StacksByIngredient[ingredient.TypeName] = [stack];
+                            }
+                        }
+
+                        if (CheeseName == null) return Lang.Get("unknown");
+
+                        List<string> MainIngredientNames = [];
+                        List<string> FreshIngredientNames = [];
+                        foreach ((string ingredient, List<ItemStack> stacks) in StacksByIngredient)
+                        {
+                            if (SecondaryIngredientTypes.Contains(ingredient))
+                            {
+                                AddMultiIngredient(MainIngredientNames, stacks, recipeCode, true, ingredient);
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "meat")
-                            {
-                                AddMultiIngredient(stack, recipeCode, true, "meat", ref MeatName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "mushroom")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "mushroom", ref MushroomName);
-                                continue;
-                            }
-
-                            FreshIngredientNames.Add(ingredientName(stack, EnumIngredientNameType.InsturmentalCase));
+                            AddMultiIngredientInstrumental(FreshIngredientNames, stacks, recipeCode, ingredient);
                         }
 
                         string CheeseIngredientsFormat = "{0}";
                         string FreshIngredientsFormat = "meal-adds-augratin-fresh";
 
-                        List<string?> MainIngredientNames = [
-                            VegetableName,
-                            MushroomName,
-                            MeatName
-                        ];
-                        MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
-
-                        string MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
+                        string MainIngredientsFormat = "{0}";
                         if (MainIngredientNames.Count == 2)
                         {
                             MainIngredientsFormat = "multi-main-ingredients-format";
@@ -100,12 +93,14 @@ namespace ACulinaryArtillery
                             MealFormat += "-with-main";
                         }
 
-                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString([CheeseName!], CheeseIngredientsFormat), getMealAddsString(FreshIngredientsFormat, FreshIngredientNames), getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat));
+                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString([CheeseName], CheeseIngredientsFormat), getMealAddsString(FreshIngredientsFormat, FreshIngredientNames), getMainIngredientsString(MainIngredientNames, MainIngredientsFormat));
 
                         return MealFormat.Trim().UcFirst();
                     }
                 case "compote":
                     {
+                        Vintagestory.API.Datastructures.OrderedDictionary<string, List<ItemStack>> StacksByIngredient = [];
+
                         string? FruitName = null;
                         string? SyrupName = null;
                         string? WineName = null;
@@ -121,27 +116,27 @@ namespace ACulinaryArtillery
 
                             if (ingredient?.TypeName == "fruit")
                             {
-                                AddMultiIngredient(stack, recipeCode, false, "fruit", ref FruitName);
+                                AddMultiIngredientSingle(stack, recipeCode, false, "fruit", ref FruitName);
 
                                 max += quantity;
                                 continue;
                             }
 
-                            if (ingredient?.Code == "syrup-base")
+                            if (ingredient?.TypeName == "fruitsyrup")
                             {
-                                SyrupName = getMainIngredientName(stack, recipeCode, true);
+                                AddMultiIngredientSingle(stack, recipeCode, true, "syrup", ref SyrupName);
                                 continue;
                             }
 
-                            if (ingredient?.Code == "wine-extra")
+                            if (ingredient?.TypeName == "wine")
                             {
-                                WineName = ingredientName(stack, EnumIngredientNameType.InsturmentalCase);
+                                AddMultiIngredientInstrumentalSingle(stack, recipeCode, "wine", ref WineName);
                                 continue;
                             }
 
-                            if (ingredient?.Code == "sweetener-extra")
+                            if (ingredient?.TypeName == "sweetener")
                             {
-                                SweetenerName = ingredientName(stack, EnumIngredientNameType.InsturmentalCase);
+                                AddMultiIngredientInstrumentalSingle(stack, recipeCode, "sweetener", ref SweetenerName);
                                 continue;
                             }
 
@@ -166,33 +161,26 @@ namespace ACulinaryArtillery
                     }
                 case "pastahot":
                     {
+                        bool haveCheese = false;
                         string? StockName = null;
-                        string? VegetableName = null;
-                        string? MushroomName = null;
-                        string? MeatName = null;
-                        string? CheeseName = null;
-                        string? NutsName = null;
-                        string? CookedEggName = null;
-                        string? ToppingName = null;
-                        string? SaltName = null;
-                        string? SoyName = null;
 
-                        string? PrimaryIngredient = null;
-                        string? SecondaryIngredient = null;
+                        Vintagestory.API.Datastructures.OrderedDictionary<string, List<ItemStack>> StacksByIngredient = [];
+
+                        string[] MainIngredientTypes = ["vegetable", "mushroom", "meat", "cheese"];
 
                         int max = 0;
 
                         foreach ((ItemStack stack, int quantity) in quantitiesByStack)
                         {
-                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+                            if (cookingRecipeIngredientsByStack.TryGetValue(stack) is not CookingRecipeIngredient ingredient) continue;
 
-                            if (ingredient?.TypeName == "uncookedpasta")
+                            if (ingredient.TypeName is "uncookedpasta" or "pastaextra")
                             {
                                 max += quantity;
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "stock")
+                            if (ingredient.TypeName == "stock")
                             {
                                 if (stack.Collectible.Code.Path == "waterportion") continue;
 
@@ -200,92 +188,43 @@ namespace ACulinaryArtillery
                                 continue;
                             }
 
-                            bool HavePrimary =
-                                   VegetableName != null
-                                || MushroomName != null
-                                || MeatName != null
-                                || CheeseName != null;
-                            bool doubled = false;
-
-                            if (ingredient?.TypeName == "vegetable")
+                            if (ingredient.TypeName == "cheese")
                             {
-                                if (VegetableName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "vegetable", ref VegetableName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = VegetableName;
-                                else PrimaryIngredient = VegetableName;
-                                continue;
+                                haveCheese = true;
                             }
 
-                            if (ingredient?.TypeName == "mushroom")
+                            if (StacksByIngredient.TryGetValue(ingredient.TypeName, out List<ItemStack>? list))
                             {
-                                if (MushroomName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "mushroom", ref MushroomName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = MushroomName;
-                                else PrimaryIngredient = MushroomName;
-                                continue;
+                                list.Add(stack);
                             }
-
-                            if (ingredient?.TypeName == "meat")
+                            else
                             {
-                                if (MeatName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "meat", ref MeatName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = MeatName;
-                                else PrimaryIngredient = MeatName;
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "cheese")
-                            {
-                                if (CheeseName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "cheese", ref CheeseName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = CheeseName;
-                                else PrimaryIngredient = CheeseName;
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "cookedegg")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "nuts")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "topping")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "salt")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "soy")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
-                                continue;
+                                StacksByIngredient[ingredient.TypeName] = [stack];
                             }
                         }
 
-                        List<string?> MainIngredientNames = [
-                            PrimaryIngredient,
-                            SecondaryIngredient
-                        ];
-                        MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
+                        List<string> MainIngredientNames = [];
+                        List<string> FreshIngredientNames = [];
+                        bool havePrimary = false;
+                        foreach ((string ingredient, List<ItemStack> stacks) in StacksByIngredient)
+                        {
+                            if (MainIngredientTypes.Contains(ingredient))
+                            {
+                                AddMultiIngredient(MainIngredientNames, stacks, recipeCode, havePrimary, ingredient);
 
-                        string MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
+                                havePrimary = true;
+                                continue;
+                            }
+
+                            AddMultiIngredientInstrumental(FreshIngredientNames, stacks, recipeCode, ingredient);
+                        }
+
+                        string MainIngredientsFormat = "{0}";
                         if (MainIngredientNames.Count == 2)
                         {
-                            if (PrimaryIngredient == CheeseName || SecondaryIngredient == CheeseName)
+                            if (haveCheese)
                             {
-                                MainIngredientsFormat = $"meal-ingredientlist-pastahot-2";
+                                MainIngredientsFormat = "meal-ingredientlist-pastahot-2";
                             }
                             else
                             {
@@ -293,15 +232,7 @@ namespace ACulinaryArtillery
                             }
                         }
 
-                        string ExtraIngredientsFormat = "meal-adds-pastahot-fresh";
-                        List<string?> ExtraIngredientNames = [
-                            CookedEggName,
-                            NutsName,
-                            ToppingName,
-                            SaltName,
-                            SoyName
-                        ];
-                        ExtraIngredientNames = [.. ExtraIngredientNames.Where(s => s != null)];
+                        string FreshIngredientsFormat = "meal-adds-pastahot-fresh";
 
                         string MealFormat = getMaxMealFormat("meal", recipeCode, max);
 
@@ -315,39 +246,31 @@ namespace ACulinaryArtillery
                             MealFormat += "-with-main";
                         }
 
-                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat), StockName, getMealAddsString(ExtraIngredientsFormat, ExtraIngredientNames!));
+                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat), StockName, getMealAddsString(FreshIngredientsFormat, FreshIngredientNames));
                         return MealFormat.Trim().UcFirst();
                     }
                 case "riceandbeans":
                     {
+                        Vintagestory.API.Datastructures.OrderedDictionary<string, List<ItemStack>> StacksByIngredient = [];
+
+                        string[] MainIngredientTypes = ["vegetable", "mushroom", "meat", "cheese"];
+
                         string? GrainName = null;
                         string? StockName = null;
-                        string? VegetableName = null;
-                        string? MushroomName = null;
-                        string? MeatName = null;
-                        string? NutsName = null;
-                        string? CookedEggName = null;
-                        string? ToppingName = null;
-                        string? SaltName = null;
-                        string? SoyName = null;
-
-                        string? PrimaryIngredient = null;
-                        string? SecondaryIngredient = null;
 
                         int max = 0;
 
                         foreach ((ItemStack stack, int quantity) in quantitiesByStack)
                         {
-                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+                            if (cookingRecipeIngredientsByStack.TryGetValue(stack) is not CookingRecipeIngredient ingredient) continue;
 
-                            if (ingredient?.TypeName == "rice")
+                            if (ingredient.TypeName == "rice")
                             {
-                                AddMultiIngredient(stack, recipeCode, true, "grain", ref GrainName);
+                                AddMultiIngredientSingle(stack, recipeCode, true, "grain", ref GrainName);
                                 max += quantity;
-                                continue;
                             }
 
-                            if (ingredient?.TypeName == "stock")
+                            if (ingredient.TypeName == "stock")
                             {
                                 if (stack.Collectible.Code.Path == "waterportion") continue;
 
@@ -355,95 +278,39 @@ namespace ACulinaryArtillery
                                 continue;
                             }
 
-                            bool HavePrimary =
-                                   VegetableName != null
-                                || MushroomName != null
-                                || MeatName != null;
-                            bool doubled = false;
-
-                            if (ingredient?.TypeName == "vegetable")
+                            if (StacksByIngredient.TryGetValue(ingredient.TypeName, out List<ItemStack>? list))
                             {
-                                if (VegetableName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "vegetable", ref VegetableName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = VegetableName;
-                                else PrimaryIngredient = VegetableName;
-                                max += quantity;
-                                continue;
+                                list.Add(stack);
                             }
-
-                            if (ingredient?.TypeName == "mushroom")
+                            else
                             {
-                                if (MushroomName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "mushroom", ref MushroomName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = MushroomName;
-                                else PrimaryIngredient = MushroomName;
-                                max += quantity;
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "meat")
-                            {
-                                if (MeatName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "meat", ref MeatName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = MeatName;
-                                else PrimaryIngredient = MeatName;
-                                max += quantity;
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "cookedegg")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "nuts")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "topping")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "salt")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "soy")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
-                                continue;
+                                StacksByIngredient[ingredient.TypeName] = [stack];
                             }
                         }
 
-                        List<string?> MainIngredientNames = [
-                            PrimaryIngredient,
-                            SecondaryIngredient
-                        ];
-                        MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
+                        List<string> MainIngredientNames = [];
+                        List<string> FreshIngredientNames = [];
+                        bool havePrimary = false;
+                        foreach ((string ingredient, List<ItemStack> stacks) in StacksByIngredient)
+                        {
+                            if (MainIngredientTypes.Contains(ingredient))
+                            {
+                                AddMultiIngredient(MainIngredientNames, stacks, recipeCode, havePrimary, ingredient);
 
-                        string MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
+                                havePrimary = true;
+                                continue;
+                            }
+
+                            AddMultiIngredientInstrumental(FreshIngredientNames, stacks, recipeCode, ingredient);
+                        }
+
+                        string MainIngredientsFormat = "{0}";
                         if (MainIngredientNames.Count == 2)
                         {
                             MainIngredientsFormat = "multi-main-ingredients-format";
                         }
 
-                        string ExtraIngredientsFormat = "meal-adds-riceandbeans-fresh";
-                        List<string?> ExtraIngredientNames = [
-                            CookedEggName,
-                            NutsName,
-                            ToppingName,
-                            SaltName,
-                            SoyName
-                        ];
-                        ExtraIngredientNames = [.. ExtraIngredientNames.Where(s => s != null)];
-
+                        string FreshIngredientsFormat = "meal-adds-riceandbeans-fresh";
                         string MealFormat = getMaxMealFormat("meal", recipeCode, max);
 
                         if (StockName != null)
@@ -456,137 +323,60 @@ namespace ACulinaryArtillery
                             MealFormat += "-with-main";
                         }
 
-                        MealFormat = Lang.Get(MealFormat, GrainName, getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat), StockName, getMealAddsString(ExtraIngredientsFormat, ExtraIngredientNames!));
+                        MealFormat = Lang.Get(MealFormat, GrainName, getMainIngredientsString(MainIngredientNames, MainIngredientsFormat), StockName, getMealAddsString(FreshIngredientsFormat, FreshIngredientNames));
                         return MealFormat.Trim().UcFirst();
                     }
                 case "pastacold":
                     {
-                        string? VegetableName = null;
-                        string? MushroomName = null;
-                        string? MeatName = null;
-                        string? CheeseName = null;
-                        string? NutsName = null;
-                        string? CookedEggName = null;
-                        string? FriedFoodName = null;
-                        string? ToppingName = null;
-                        string? SaltName = null;
-                        string? SoyName = null;
+                        Vintagestory.API.Datastructures.OrderedDictionary<string, List<ItemStack>> StacksByIngredient = [];
 
-                        string? PrimaryIngredient = null;
-                        string? SecondaryIngredient = null;
+                        string[] MainIngredientTypes = ["vegetable", "mushroom", "meat"];
 
                         int max = 0;
 
                         foreach ((ItemStack stack, int quantity) in quantitiesByStack)
                         {
-                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+                            if (cookingRecipeIngredientsByStack.TryGetValue(stack) is not CookingRecipeIngredient ingredient) continue;
 
-                            if (ingredient?.TypeName is "cookedpasta" or "pastaextra")
+                            if (ingredient.TypeName is "cookedpasta" or "pastaextra")
                             {
                                 max += quantity;
                                 continue;
                             }
 
-                            bool HavePrimary =
-                                   VegetableName != null
-                                || MushroomName != null
-                                || MeatName != null;
-                            bool doubled = false;
-
-                            if (ingredient?.TypeName == "vegetable")
+                            if (StacksByIngredient.TryGetValue(ingredient.TypeName, out List<ItemStack>? list))
                             {
-                                if (VegetableName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "vegetable", ref VegetableName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = VegetableName;
-                                else PrimaryIngredient = VegetableName;
-                                continue;
+                                list.Add(stack);
                             }
-
-                            if (ingredient?.TypeName == "mushroom")
+                            else
                             {
-                                if (MushroomName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "mushroom", ref MushroomName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = MushroomName;
-                                else PrimaryIngredient = MushroomName;
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "meat")
-                            {
-                                if (MeatName != null) doubled = true;
-                                AddMultiIngredient(stack, recipeCode, HavePrimary, "meat", ref MeatName);
-                                if (HavePrimary && !doubled) SecondaryIngredient = MeatName;
-                                else PrimaryIngredient = MeatName;
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "cheese")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "cheese", ref CheeseName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "friedfood")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "friedfood", ref FriedFoodName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "cookedegg")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "nuts")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "topping")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "salt")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "soy")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
-                                continue;
+                                StacksByIngredient[ingredient.TypeName] = [stack];
                             }
                         }
 
-                        string MainIngredientsFormat = "{0}";
-                        List<string?> MainIngredientNames = [
-                            PrimaryIngredient,
-                            SecondaryIngredient
-                        ];
-                        MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
+                        List<string> MainIngredientNames = [];
+                        List<string> FreshIngredientNames = [];
+                        bool havePrimary = false;
+                        foreach ((string ingredient, List<ItemStack> stacks) in StacksByIngredient)
+                        {
+                            if (MainIngredientTypes.Contains(ingredient))
+                            {
+                                AddMultiIngredient(MainIngredientNames, stacks, recipeCode, havePrimary, ingredient);
 
+                                havePrimary = true;
+                                continue;
+                            }
+
+                            AddMultiIngredientInstrumental(FreshIngredientNames, stacks, recipeCode, ingredient);
+                        }
+
+                        string MainIngredientsFormat = "{0}";
                         if (MainIngredientNames.Count == 2)
                         {
                             MainIngredientsFormat = "multi-main-ingredients-format";
                         }
 
-                        string ExtraIngredientsFormat = "meal-adds-pastacold-fresh";
-                        List<string?> ExtraIngredientNames = [
-                            CheeseName,
-                            FriedFoodName,
-                            CookedEggName,
-                            NutsName,
-                            ToppingName,
-                            SaltName,
-                            SoyName
-                        ];
-                        ExtraIngredientNames = [.. ExtraIngredientNames.Where(s => s != null)];
-
+                        string FreshIngredientsFormat = "meal-adds-pastacold-fresh";
                         string MealFormat = getMaxMealFormat("meal", recipeCode, max);
 
                         if (MainIngredientNames.Count > 0)
@@ -594,235 +384,190 @@ namespace ACulinaryArtillery
                             MealFormat += "-with-main";
                         }
 
-                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(MainIngredientNames!, MainIngredientsFormat), getMealAddsString(ExtraIngredientsFormat, ExtraIngredientNames!));
+                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(MainIngredientNames, MainIngredientsFormat), getMealAddsString(FreshIngredientsFormat, FreshIngredientNames));
                         return MealFormat.Trim().UcFirst();
                     }
                 case "meatysalad":
                     {
-                        List<string> VegetableNames = [];
-                        string? MeatName = null;
-                        string? FruitName = null;
-                        string? CheeseName = null;
-                        string? BreadCrumbsName = null;
-                        string? NutsName = null;
-                        string? CookedEggName = null;
-                        string? FriedFoodName = null;
-                        string? ToppingName = null;
-                        string? SoyName = null;
-                        string? SaltName = null;
+                        Vintagestory.API.Datastructures.OrderedDictionary<string, List<ItemStack>> StacksByIngredient = [];
+
+                        string[] VegetableIngredientTypes = ["salad", "vegetable", "mushroom"];
+                        string[] ToppingIngredientTypes = ["meat", "topping", "salt"];
+                        string[] FriedIngredientTypes = ["friedfood"];
 
                         int max = 0;
 
                         foreach ((ItemStack stack, int quantity) in quantitiesByStack)
                         {
-                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+                            if (cookingRecipeIngredientsByStack.TryGetValue(stack) is not CookingRecipeIngredient ingredient) continue;
 
-                            if (ingredient?.TypeName is "salad" or "vegetable" or "mushroom")
+                            if (ingredient.TypeName is "salad" or "vegetable" or "mushroom")
                             {
-                                string name = getMainIngredientName(stack, recipeCode, VegetableNames.Count > 0);
-                                if (!VegetableNames.Contains(name)) VegetableNames.Add(name);
-
                                 max += quantity;
-
-                                if (VegetableNames.Count == 4)
-                                {
-                                    VegetableNames = [Lang.Get("meal-ingredient-meatysalad-primary-generic-vegetable")];
-                                }
-
-                                continue;
                             }
 
-                            if (ingredient?.TypeName == "meat")
+                            if (StacksByIngredient.TryGetValue(ingredient.TypeName, out List<ItemStack>? list))
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "meat", ref MeatName);
+                                list.Add(stack);
+                            }
+                            else
+                            {
+                                StacksByIngredient[ingredient.TypeName] = [stack];
+                            }
+                        }
+
+                        List<string> VegetableIngredientNames = [];
+                        List<string> ToppingIngredientNames = [];
+                        List<string> FreshIngredientNames = [];
+                        List<string> FriedIngredientNames = [];
+                        bool havePrimary = false;
+                        foreach ((string ingredient, List<ItemStack> stacks) in StacksByIngredient)
+                        {
+                            if (VegetableIngredientTypes.Contains(ingredient))
+                            {
+                                AddMultiIngredient(VegetableIngredientNames, stacks, recipeCode, havePrimary, ingredient);
+
+                                havePrimary = true;
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "fruit")
+                            if (ToppingIngredientTypes.Contains(ingredient))
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "fruit", ref FruitName);
+                                AddMultiIngredientInstrumental(ToppingIngredientNames, stacks, recipeCode, ingredient);
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "cheese")
+                            if (FriedIngredientTypes.Contains(ingredient))
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "cheese", ref CheeseName);
+                                AddMultiIngredientInstrumental(FriedIngredientNames, stacks, recipeCode, ingredient);
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "breadcrumbs")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "breadcrumbs", ref BreadCrumbsName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "friedfood")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "friedfood", ref FriedFoodName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "cookedegg")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "cookedegg", ref CookedEggName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "nuts")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "topping")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "topping", ref ToppingName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "soy")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
-                                continue;
-                            }
-
-                            if (ingredient?.TypeName == "salt")
-                            {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
-                                continue;
-                            }
+                            AddMultiIngredientInstrumental(FreshIngredientNames, stacks, recipeCode, ingredient);
                         }
 
                         string VegetableNamesFormat = "{0}";
-                        if (VegetableNames.Count == 2)
+                        if (VegetableIngredientNames.Count == 2)
                         {
                             VegetableNamesFormat = "multi-main-ingredients-format";
                         }
+                        else if (VegetableIngredientNames.Count == 4)
+                        {
+                            VegetableIngredientNames = [Lang.Get("meal-ingredient-meatysalad-primary-generic-vegetable")];
+                        }
 
                         string AddsFormat = "meal-adds-meatysalad";
-
-                        List<string?> ToppingIngredientNames = [
-                            MeatName,
-                            ToppingName,
-                            SaltName
-                        ];
-                        ToppingIngredientNames = [.. ToppingIngredientNames.Where(s => s != null)];
 
                         if (ToppingIngredientNames.Count > 0)
                         {
                             AddsFormat += "-topped";
                         }
 
-                        List<string?> FreshIngredientNames = [
-                            CookedEggName,
-                            FruitName,
-                            CheeseName,
-                            BreadCrumbsName,
-                            NutsName,
-                            SoyName
-                        ];
-                        FreshIngredientNames = [.. FreshIngredientNames.Where(s => s != null)!];
-
                         if (FreshIngredientNames.Count > 0)
                         {
                             AddsFormat += "-fresh";
                         }
-
-
-                        List<string?> FriedIngredientNames = [
-                            FriedFoodName
-                        ];
-                        FriedIngredientNames = [.. FriedIngredientNames.Where(s => s != null)!];
 
                         if (FriedIngredientNames.Count > 0)
                         {
                             AddsFormat += "-fried";
                         }
 
-                        string ToppingIngredientsString = ToppingIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{ToppingIngredientNames?.Count ?? 0}", ToppingIngredientNames?.ToArray() ?? [""]) : "";
-                        string FreshIngredientsString = FreshIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FreshIngredientNames?.Count ?? 0}", FreshIngredientNames?.ToArray() ?? [""]) : "";
-                        string FriedIngredientsString = FriedIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FriedIngredientNames?.Count ?? 0}", FriedIngredientNames?.ToArray() ?? [""]) : "";
+                        string ToppingIngredientsString = ToppingIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{ToppingIngredientNames.Count}", [.. ToppingIngredientNames]) : "";
+                        string FreshIngredientsString = FreshIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FreshIngredientNames.Count}", [.. FreshIngredientNames]) : "";
+                        string FriedIngredientsString = FriedIngredientNames.Count > 0 ? Lang.Get($"meal-ingredientlist-{FriedIngredientNames.Count}", [.. FriedIngredientNames]) : "";
+
+                        if (FreshIngredientNames.Count > 1 && FriedIngredientNames.Count > 0)
+                        {
+                            FreshIngredientsString = Lang.Get($"meal-adds-meatysalad-ingredientlist-{FreshIngredientNames.Count}", FreshIngredientNames.ElementAtOrDefault(0), FreshIngredientNames.ElementAtOrDefault(1), FreshIngredientNames.ElementAtOrDefault(2));
+                        }
 
                         string MealFormat = getMaxMealFormat("meal", recipeCode, max);
-                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString(VegetableNames, VegetableNamesFormat), AddsFormat != "meal-adds-meatysalad" ? Lang.Get(AddsFormat, ToppingIngredientsString, FreshIngredientsString, FriedIngredientsString) : "");
+                        MealFormat = Lang.Get(
+                            MealFormat,
+                            getMainIngredientsString(VegetableIngredientNames, VegetableNamesFormat),
+                            AddsFormat != "meal-adds-meatysalad"
+                                ? Lang.Get(AddsFormat, ToppingIngredientsString, FreshIngredientsString, FriedIngredientsString)
+                                : ""
+                        );
                         return MealFormat.Trim().UcFirst();
                     }
                 case "yogurtmeal":
                     {
+                        Vintagestory.API.Datastructures.OrderedDictionary<string, List<ItemStack>> StacksByIngredient = [];
+
                         List<string> FruitNames = [];
                         string? YogurtName = null;
                         string? FruitCandyName = null;
                         string? NutsName = null;
                         string? SweetenerName = null;
 
-                        bool multiCandy = false;
-                        bool multiNuts = false;
-
                         int max = 0;
 
                         foreach ((ItemStack stack, int quantity) in quantitiesByStack)
                         {
-                            CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
+                            if (cookingRecipeIngredientsByStack.TryGetValue(stack) is not CookingRecipeIngredient ingredient) continue;
 
-                            if (ingredient?.TypeName == "yogurt")
+                            if (ingredient.TypeName == "yogurt")
                             {
-                                YogurtName = getMainIngredientName(stack, recipeCode);
+                                AddMultiIngredientSingle(stack, recipeCode, false, "yogurt", ref YogurtName);
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "fruit")
+                            if (ingredient.TypeName == "fruitcandy")
                             {
-                                string name = ingredientName(stack, EnumIngredientNameType.InsturmentalCase);
-                                if (!FruitNames.Contains(name)) FruitNames.Add(name);
-
-                                max += quantity;
-
-                                if (FruitNames.Count == 4)
-                                {
-                                    FruitNames = [Lang.Get("meal-ingredient-yogurtmeal-primary-generic-fruit")];
-                                }
-
+                                AddMultiIngredientInstrumentalSingle(stack, recipeCode, "fruitcandy", ref FruitCandyName);
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "fruitcandy")
+                            if (ingredient.TypeName == "nuts")
                             {
-                                if (FruitCandyName != null) multiCandy = true;
-                                AddMultiIngredientInstrumental(stack, recipeCode, "fruitcandy", ref FruitCandyName);
+                                AddMultiIngredientInstrumentalSingle(stack, recipeCode, "nuts", ref NutsName);
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "nuts")
+                            if (ingredient.TypeName == "sweetener")
                             {
-                                if (NutsName != null) multiNuts = true;
-                                AddMultiIngredientInstrumental(stack, recipeCode, "nuts", ref NutsName);
+                                AddMultiIngredientInstrumentalSingle(stack, recipeCode, "sweetener", ref SweetenerName);
                                 continue;
                             }
 
-                            if (ingredient?.TypeName == "sweetener")
+                            if (StacksByIngredient.TryGetValue(ingredient.TypeName, out List<ItemStack>? list))
                             {
-                                AddMultiIngredientInstrumental(stack, recipeCode, "sweetener", ref SweetenerName);
-                                continue;
+                                list.Add(stack);
+                            }
+                            else
+                            {
+                                StacksByIngredient[ingredient.TypeName] = [stack];
                             }
                         }
 
+                        List<string> FruitIngredientNames = [];
+                        foreach ((string ingredient, List<ItemStack> stacks) in StacksByIngredient)
+                        {
+                            if (ingredient == "fruit")
+                            {
+                                AddMultiIngredientInstrumental(FruitIngredientNames, stacks, recipeCode, ingredient);
+                            }
+                        }
 
+                        if (FruitNames.Count == 4)
+                        {
+                            FruitNames = [Lang.Get("meal-ingredient-yogurtmeal-primary-generic-fruit")];
+                        }
 
-                        if (multiCandy) FruitCandyName = Lang.Get("meal-adds-yogurtmeal-lotsof", FruitCandyName);
-                        if (multiNuts) NutsName = Lang.Get("meal-adds-yogurtmeal-lotsof", NutsName);
+                        if (StacksByIngredient.TryGetValue("fruitcandy")?.Count > 1) FruitCandyName = Lang.Get("meal-adds-yogurtmeal-lotsof", FruitCandyName);
+                        if (StacksByIngredient.TryGetValue("nuts")?.Count > 1) NutsName = Lang.Get("meal-adds-yogurtmeal-lotsof", NutsName);
                         if (SweetenerName?.Contains("gelatin") == true) SweetenerName = Lang.Get("meal-adds-yogurtmeal-chunksof", SweetenerName);
 
-                        List<string?> FreshIngredientNames = [
-                            .. FruitNames,
-                            FruitCandyName,
-                            NutsName,
-                            SweetenerName
-                        ];
-                        FreshIngredientNames = [.. FreshIngredientNames.Where(s => s != null)!];
-
+                        List<string> FreshIngredientNames = [];
+                        FreshIngredientNames.AddRange(FruitNames);
+                        if (FruitCandyName != null) FreshIngredientNames.Add(FruitCandyName);
+                        if (NutsName != null) FreshIngredientNames.Add(NutsName);
+                        if (SweetenerName != null) FreshIngredientNames.Add(SweetenerName);
 
                         string MealFormat = getMaxMealFormat("meal", recipeCode, max);
-                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString([YogurtName!], "{0}"), getMealAddsString("meal-adds-yogurtmeal-fresh", FreshIngredientNames!));
+                        MealFormat = Lang.Get(MealFormat, getMainIngredientsString([YogurtName!], "{0}"), getMealAddsString("meal-adds-yogurtmeal-fresh", FreshIngredientNames));
                         return MealFormat.Trim().UcFirst();
                     }
             }
@@ -830,14 +575,28 @@ namespace ACulinaryArtillery
             return base.GetNameForMergedIngredients(worldForResolve, recipe, quantitiesByStack);
         }
 
-        public void AddMultiIngredient(ItemStack stack, string recipeCode, bool HavePrimary, string genericName, ref string? name)
+        public void AddMultiIngredient(List<string> names, List<ItemStack> stacks, string recipeCode, bool isSecondary, string ingredient)
+        {
+            names.Add(stacks.Count > 1
+                ? Lang.Get($"meal-ingredient-{recipeCode}-{(isSecondary ? "secondary" : "primary")}-generic-{ingredient}")
+                : getMainIngredientName(stacks[0], recipeCode, isSecondary));
+        }
+
+        public void AddMultiIngredientInstrumental(List<string> names, List<ItemStack> stacks, string recipeCode, string ingredient)
+        {
+            names.Add(stacks.Count > 1
+                ? Lang.Get($"meal-ingredient-{recipeCode}-insturmental-generic-{ingredient}")
+                : ingredientName(stacks[0], EnumIngredientNameType.InsturmentalCase));
+        }
+
+        public void AddMultiIngredientSingle(ItemStack stack, string recipeCode, bool HavePrimary, string genericName, ref string? name)
         {
             name = name == null
                 ? name = getMainIngredientName(stack, recipeCode, secondary: HavePrimary)
                 : name = Lang.Get($"meal-ingredient-{recipeCode}-primary-generic-{genericName}");
         }
 
-        public void AddMultiIngredientInstrumental(ItemStack stack, string recipeCode, string genericName, ref string? name)
+        public void AddMultiIngredientInstrumentalSingle(ItemStack stack, string recipeCode, string genericName, ref string? name)
         {
             name = name == null
                 ? name = ingredientName(stack, EnumIngredientNameType.InsturmentalCase)
