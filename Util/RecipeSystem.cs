@@ -89,7 +89,7 @@ namespace ACulinaryArtillery
                         ];
                         MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
 
-                        if (MainIngredientNames.Count > 1)
+                        if (MainIngredientNames.Count == 2)
                         {
                             MainIngredientsFormat = "multi-main-ingredients-format";
                         }

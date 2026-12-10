@@ -496,9 +496,9 @@ namespace ACulinaryArtillery
                 if (satieties[i] != 0) props.Add(new() { FoodCategory = (EnumFoodCategory)(i - 1), Satiety = satieties[i] * SatMult });
             }
 
-            if (satieties[0] != 0 && props.Count > 0) props[0].Health = satieties[0] * SatMult;
-            if (satieties[6] != 0 && props.Count > 0) props[0].Intoxication = satieties[6] * SatMult;
-            if (satieties[7] != 0 && props.Count > 0) props[0].Psychedelic = satieties[7] * SatMult;
+            if (satieties[0] != 0 && props.Count > 0 && satieties.Length > 0) props[0].Health = satieties[0] * SatMult;
+            if (satieties.Length > 6 && satieties[6] != 0 && props.Count > 6) props[0].Intoxication = satieties[6] * SatMult;
+            if (satieties.Length > 7 && satieties[7] != 0 && props.Count > 7) props[0].Psychedelic = satieties[7] * SatMult;
 
             return [.. props];
         }
