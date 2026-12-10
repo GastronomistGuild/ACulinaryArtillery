@@ -81,7 +81,6 @@ namespace ACulinaryArtillery
                         string CheeseIngredientsFormat = "{0}";
                         string FreshIngredientsFormat = "meal-adds-augratin-fresh";
 
-                        string MainIngredientsFormat = "{0}";
                         List<string?> MainIngredientNames = [
                             VegetableName,
                             MushroomName,
@@ -89,6 +88,7 @@ namespace ACulinaryArtillery
                         ];
                         MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
 
+                        string MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
                         if (MainIngredientNames.Count == 2)
                         {
                             MainIngredientsFormat = "multi-main-ingredients-format";
@@ -274,13 +274,13 @@ namespace ACulinaryArtillery
                             }
                         }
 
-                        string MainIngredientsFormat = "{0}";
                         List<string?> MainIngredientNames = [
                             PrimaryIngredient,
                             SecondaryIngredient
                         ];
                         MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
 
+                        string MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
                         if (MainIngredientNames.Count == 2)
                         {
                             if (PrimaryIngredient == CheeseName || SecondaryIngredient == CheeseName)
@@ -291,10 +291,6 @@ namespace ACulinaryArtillery
                             {
                                 MainIngredientsFormat = "multi-main-ingredients-format";
                             }
-                        }
-                        else
-                        {
-                            MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
                         }
 
                         string ExtraIngredientsFormat = "meal-adds-pastahot-fresh";
@@ -426,20 +422,16 @@ namespace ACulinaryArtillery
                             }
                         }
 
-                        string MainIngredientsFormat;
                         List<string?> MainIngredientNames = [
                             PrimaryIngredient,
                             SecondaryIngredient
                         ];
                         MainIngredientNames = [.. MainIngredientNames.Where(s => s != null)!];
 
+                        string MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
                         if (MainIngredientNames.Count == 2)
                         {
                             MainIngredientsFormat = "multi-main-ingredients-format";
-                        }
-                        else
-                        {
-                            MainIngredientsFormat = $"meal-ingredientlist-{MainIngredientNames.Count}";
                         }
 
                         string ExtraIngredientsFormat = "meal-adds-riceandbeans-fresh";
@@ -616,6 +608,7 @@ namespace ACulinaryArtillery
                         string? CookedEggName = null;
                         string? FriedFoodName = null;
                         string? ToppingName = null;
+                        string? SoyName = null;
                         string? SaltName = null;
 
                         int max = 0;
@@ -624,7 +617,7 @@ namespace ACulinaryArtillery
                         {
                             CookingRecipeIngredient? ingredient = cookingRecipeIngredientsByStack.TryGetValue(stack);
 
-                            if (ingredient?.TypeName is "salad" or "vegetable" or "mushroom" or "soy")
+                            if (ingredient?.TypeName is "salad" or "vegetable" or "mushroom")
                             {
                                 string name = getMainIngredientName(stack, recipeCode, VegetableNames.Count > 0);
                                 if (!VegetableNames.Contains(name)) VegetableNames.Add(name);
@@ -687,6 +680,12 @@ namespace ACulinaryArtillery
                                 continue;
                             }
 
+                            if (ingredient?.TypeName == "soy")
+                            {
+                                AddMultiIngredientInstrumental(stack, recipeCode, "soy", ref SoyName);
+                                continue;
+                            }
+
                             if (ingredient?.TypeName == "salt")
                             {
                                 AddMultiIngredientInstrumental(stack, recipeCode, "salt", ref SaltName);
@@ -719,7 +718,8 @@ namespace ACulinaryArtillery
                             FruitName,
                             CheeseName,
                             BreadCrumbsName,
-                            NutsName
+                            NutsName,
+                            SoyName
                         ];
                         FreshIngredientNames = [.. FreshIngredientNames.Where(s => s != null)!];
 
