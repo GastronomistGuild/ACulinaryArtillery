@@ -11,6 +11,7 @@
 ~1.22_v2.0.0-dev.33~
 - Wax brick describes how to get it from liquid containers in the handbook - DONE!!!
 - Liquid wax fixed so 1L hardens into 1L of hard wax
+- Meat hook shape updated to be better centered - DONE!!!
 - Russian translation updated (thanks to ChimMAG!)
 - When destroying cauldrons, chisels are now limited by material (thanks to Whiskey Sunshine!)
 
@@ -31,7 +32,7 @@ Lazula fixes:
 - Fixed: CanMix did not check meal serving quantity
 - Fixed: Items in mixing bowl output slot prevented pot rendering
 - Fixed: Glass and wood stopper recipes did not limit variants
-- Fixed: Incorrect expanded curds downcast- #299
+- Fixed: Incorrect expanded curds downcast
 - Modding: Change "meatHookShape" to "meatHookShapeLoc"
 - Tweak: Add custom meal naming for all EF meals
 - Tweak: Added more accurate ingredient detection for meal naming
