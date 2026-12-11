@@ -50,7 +50,7 @@ Lazula fixes:
 - Tweak: Require a knife in the offhand to open sealed liquid containers
 - Tweak: Add custom wine and sweetener text to compote
 - Tweak: Add separate mushroom ingredient to meals
-- Tweak: Add intoxication and satiety to expanded nutrients
+- Tweak: Add intoxication and psychedelic to expanded nutrients
 
 
 
