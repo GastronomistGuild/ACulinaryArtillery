@@ -1,1311 +1,2435 @@
 {
-	"editor": {
-		"allAngles": false,
-		"entityTextureMode": false
-	},
-	"textureWidth": 16,
-	"textureHeight": 16,
-	"textures": {
-		"wood": "game:block/wood/planks/oak1",
-		"metal": "game:block/metal/ingot/copper"
-	},
-	"elements": [
-		{
-			"name": "Plank1",
-			"from": [ 0.0, 14.8, 3.0 ], 
-			"to": [ 16.0, 15.8, 7.0 ], 
-			"rotationOrigin": [ 0.0, 14.8, 3.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 0.0, 5.0, 16.0, 6.0 ] },
-				"east": { "texture": "#wood", "uv": [ 3.5, 5.0, 7.5, 6.0 ] },
-				"south": { "texture": "#wood", "uv": [ 0.0, 5.0, 16.0, 6.0 ] },
-				"west": { "texture": "#wood", "uv": [ 7.5, 5.0, 11.5, 6.0 ] },
-				"up": { "texture": "#wood", "uv": [ 0.0, 6.5, 16.0, 10.5 ] },
-				"down": { "texture": "#wood", "uv": [ 0.0, 7.0, 16.0, 11.0 ] }
-			}
-		},
-		{
-			"name": "Plank2",
-			"from": [ 0.0, 14.8, 9.0 ], 
-			"to": [ 16.0, 15.8, 13.0 ], 
-			"rotationOrigin": [ 0.0, 14.8, 9.0 ],
-			"faces": {
-				"north": { "texture": "#wood", "uv": [ 0.0, 10.0, 16.0, 11.0 ] },
-				"east": { "texture": "#wood", "uv": [ 11.5, 10.0, 15.5, 11.0 ] },
-				"south": { "texture": "#wood", "uv": [ 0.0, 10.0, 16.0, 11.0 ] },
-				"west": { "texture": "#wood", "uv": [ 4.5, 10.0, 8.5, 11.0 ] },
-				"up": { "texture": "#wood", "uv": [ 0.0, 12.0, 16.0, 16.0 ] },
-				"down": { "texture": "#wood", "uv": [ 0.0, 1.5, 16.0, 5.5 ] }
-			}
-		},
-		{
-			"name": "RoundHook1",
-			"from": [ 4.75, 13.5, 11.0 ], 
-			"to": [ 4.75, 13.5, 11.0 ], 
-			"rotationOrigin": [ 4.75, 13.5, 11.0 ],
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 5.0, 3.5, 5.5, 4.0 ] },
-				"east": { "texture": "#metal", "uv": [ 9.0, 3.0, 9.5, 3.5 ] },
-				"south": { "texture": "#metal", "uv": [ 10.5, 2.0, 11.0, 2.5 ] },
-				"west": { "texture": "#metal", "uv": [ 13.0, 5.5, 13.5, 6.0 ] },
-				"up": { "texture": "#metal", "uv": [ 13.5, 5.0, 14.0, 5.5 ] },
-				"down": { "texture": "#metal", "uv": [ 3.5, 4.5, 4.0, 5.0 ] }
-			},
-			"children": [
-				{
-					"name": "HookPart1",
-					"from": [ 0.01, 0.0, 0.0 ], 
-					"to": [ 0.47, 0.5, 3.0 ], 
-					"rotationOrigin": [ 0.01, 0.0, 0.0 ],
-					"rotationX": -22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 6.5, 12.5, 7.0, 13.0 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 7.0, 11.5, 10.0, 12.0 ] },
-						"south": { "texture": "#metal", "uv": [ 2.0, 15.0, 2.5, 15.5 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 10.5, 13.5, 13.5, 14.0 ] },
-						"up": { "texture": "#metal", "uv": [ 10.0, 0.0, 10.5, 3.0 ] },
-						"down": { "texture": "#metal", "uv": [ 1.0, 5.0, 1.5, 8.0 ] }
-					}
-				},
-				{
-					"name": "HookPart2",
-					"from": [ 0.0, 1.15, 2.77 ], 
-					"to": [ 0.5, 1.65, 4.07 ], 
-					"rotationOrigin": [ 0.0, 1.15, 2.77 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 8.0, 12.5, 8.5, 13.0 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 6.0, 4.0, 7.0, 4.5 ] },
-						"south": { "texture": "#metal", "uv": [ 3.5, 4.0, 4.0, 4.5 ] },
-						"west": { "texture": "#metal", "uv": [ 0.5, 14.0, 1.5, 14.5 ] },
-						"up": { "texture": "#metal", "uv": [ 2.0, 3.5, 2.5, 4.5 ] },
-						"down": { "texture": "#metal", "uv": [ 12.5, 11.0, 13.0, 12.0 ] }
-					}
-				},
-				{
-					"name": "HookPart3",
-					"from": [ 0.0, 2.2, 2.27 ], 
-					"to": [ 0.5, 6.7, 2.52 ], 
-					"rotationOrigin": [ 0.0, 2.2, 2.27 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 13.5, 9.0, 14.0, 13.5 ] },
-						"east": { "texture": "#metal", "uv": [ 13.0, 4.5, 13.5, 9.0 ] },
-						"south": { "texture": "#metal", "uv": [ 10.5, 9.5, 11.0, 14.0 ] },
-						"west": { "texture": "#metal", "uv": [ 10.0, 10.0, 10.5, 14.5 ] },
-						"up": { "texture": "#metal", "uv": [ 8.5, 13.0, 9.0, 13.5 ], "enabled": false },
-						"down": { "texture": "#metal", "uv": [ 13.0, 9.5, 13.5, 10.0 ], "enabled": false }
-					}
-				},
-				{
-					"name": "HookPart4",
-					"from": [ 0.0, 1.15, -2.23 ], 
-					"to": [ 0.5, 1.65, -0.93 ], 
-					"rotationOrigin": [ 0.0, 1.15, -2.23 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 9.5, 7.0, 10.0, 7.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 9.5, 2.5, 10.5, 3.0 ] },
-						"south": { "texture": "#metal", "uv": [ 3.5, 8.5, 4.0, 9.0 ] },
-						"west": { "texture": "#metal", "uv": [ 6.5, 9.0, 7.5, 9.5 ] },
-						"up": { "texture": "#metal", "uv": [ 4.0, 2.5, 4.5, 3.5 ] },
-						"down": { "texture": "#metal", "uv": [ 10.5, 4.0, 11.0, 5.0 ] }
-					}
-				},
-				{
-					"name": "HookPart5",
-					"from": [ 0.01, 1.15, -2.73 ], 
-					"to": [ 0.49, 1.65, 0.25 ], 
-					"rotationOrigin": [ 0.01, 1.15, -2.73 ],
-					"rotationX": 22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 2.5, 10.0, 3.0, 10.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 7.5, 6.0, 10.0, 6.5 ] },
-						"south": { "texture": "#metal", "uv": [ 2.5, 1.5, 3.0, 2.0 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 0.0, 3.0, 2.5, 3.5 ] },
-						"up": { "texture": "#metal", "uv": [ 14.0, 4.0, 14.5, 6.5 ] },
-						"down": { "texture": "#metal", "uv": [ 9.5, 11.0, 10.0, 13.5 ] }
-					}
-				},
-				{
-					"name": "Loop1",
-					"from": [ 0.4, 0.55, 0.0 ], 
-					"to": [ 0.4, 0.55, 0.0 ], 
-					"rotationOrigin": [ 0.4, 0.55, 0.0 ],
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 2.0, 10.5, 2.5, 11.0 ] },
-						"east": { "texture": "#metal", "uv": [ 8.0, 11.0, 8.5, 11.5 ] },
-						"south": { "texture": "#metal", "uv": [ 5.0, 7.5, 5.5, 8.0 ] },
-						"west": { "texture": "#metal", "uv": [ 9.0, 3.5, 9.5, 4.0 ] },
-						"up": { "texture": "#metal", "uv": [ 14.0, 9.5, 14.5, 10.0 ] },
-						"down": { "texture": "#metal", "uv": [ 5.0, 3.0, 5.5, 3.5 ] }
-					},
-					"children": [
-						{
-							"name": "LoopPart1",
-							"from": [ -1.0, -0.5, -0.24 ], 
-							"to": [ 0.25, -0.25, 0.24 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.24 ],
-							"rotationZ": 45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 9.0, 12.0, 10.0, 12.5 ] },
-								"east": { "texture": "#metal", "uv": [ 11.0, 10.0, 11.5, 10.5 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 6.5, 11.5, 7.5, 12.0 ] },
-								"west": { "texture": "#metal", "uv": [ 10.0, 7.5, 10.5, 8.0 ] },
-								"up": { "texture": "#metal", "uv": [ 0.5, 11.5, 1.5, 12.0 ] },
-								"down": { "texture": "#metal", "uv": [ 10.5, 9.5, 11.5, 10.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart2",
-							"from": [ -1.0, -0.5, -0.25 ], 
-							"to": [ 0.0, -0.25, 0.25 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 3.0, 10.5, 4.0, 11.0 ] },
-								"east": { "texture": "#metal", "uv": [ 9.5, 6.0, 10.0, 6.5 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
-								"west": { "texture": "#metal", "uv": [ 14.0, 10.0, 14.5, 10.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.5, 0.5 ] },
-								"down": { "texture": "#metal", "uv": [ 8.0, 9.5, 9.0, 10.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart3",
-							"from": [ -0.35, 0.5, -0.25 ], 
-							"to": [ 1.15, 0.75, 0.25 ], 
-							"rotationOrigin": [ -0.35, 0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 9.0, 2.5, 10.5, 3.0 ] },
-								"east": { "texture": "#metal", "uv": [ 13.0, 7.0, 13.5, 7.5 ] },
-								"south": { "texture": "#metal", "uv": [ 9.0, 5.0, 10.5, 5.5 ] },
-								"west": { "texture": "#metal", "uv": [ 2.0, 12.0, 2.5, 12.5 ] },
-								"up": { "texture": "#metal", "uv": [ 8.0, 14.0, 9.5, 14.5 ] },
-								"down": { "texture": "#metal", "uv": [ 10.0, 10.0, 11.5, 10.5 ] }
-							}
-						},
-						{
-							"name": "LoopPart4",
-							"from": [ 0.55, -0.425, -0.25 ], 
-							"to": [ 1.71, -0.175, 0.25 ], 
-							"rotationOrigin": [ 0.55, -0.4, -0.25 ],
-							"rotationZ": -135.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 6.0, 12.0, 7.0, 12.5 ] },
-								"east": { "texture": "#metal", "uv": [ 9.0, 10.5, 9.5, 11.0 ] },
-								"south": { "texture": "#metal", "uv": [ 14.5, 12.5, 15.5, 13.0 ] },
-								"west": { "texture": "#metal", "uv": [ 12.5, 1.5, 13.0, 2.0 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 6.5, 6.0, 7.5, 6.5 ] },
-								"down": { "texture": "#metal", "uv": [ 3.5, 14.5, 4.5, 15.0 ] }
-							}
-						},
-						{
-							"name": "SmallHook1",
-							"from": [ -0.25, -1.0, 0.0 ], 
-							"to": [ -0.25, -1.0, 0.0 ], 
-							"rotationOrigin": [ -0.25, -1.0, 0.0 ],
-							"rotationY": 180.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 1.0, 8.5, 1.5, 9.0 ], "enabled": false },
-								"east": { "texture": "#metal", "uv": [ 13.5, 14.5, 14.0, 15.0 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 10.0, 8.5, 10.5, 9.0 ], "enabled": false },
-								"west": { "texture": "#metal", "uv": [ 14.5, 11.0, 15.0, 11.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 1.5, 9.5, 2.0, 10.0 ], "enabled": false },
-								"down": { "texture": "#metal", "uv": [ 10.0, 11.5, 10.5, 12.0 ], "enabled": false }
-							},
-							"children": [
-								{
-									"name": "SmallHookPart1",
-									"from": [ -0.4, 0.2, -0.5 ], 
-									"to": [ 0.1, 0.45, 0.5 ], 
-									"rotationOrigin": [ -0.4, 0.2, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 12.5, 11.5, 13.0, 12.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 8.5, 15.0, 9.5, 15.5 ] },
-										"south": { "texture": "#metal", "uv": [ 10.5, 12.0, 11.0, 12.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 11.0, 11.5, 12.0, 12.0 ] },
-										"up": { "texture": "#metal", "uv": [ 13.0, 11.5, 13.5, 12.5 ] },
-										"down": { "texture": "#metal", "uv": [ 6.0, 11.0, 6.5, 12.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart2",
-									"from": [ -0.39, 0.35, 0.27 ], 
-									"to": [ 0.09, 0.6, 1.27 ], 
-									"rotationOrigin": [ -0.39, 0.35, 0.27 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 3.5, 1.0, 4.0, 1.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.5, 10.0 ] },
-										"south": { "texture": "#metal", "uv": [ 9.0, 14.0, 9.5, 14.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 11.5, 14.5, 12.5, 15.0 ] },
-										"up": { "texture": "#metal", "uv": [ 7.0, 7.0, 7.5, 8.0 ] },
-										"down": { "texture": "#metal", "uv": [ 14.5, 13.0, 15.0, 14.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart4",
-									"from": [ -0.39, 0.45, -0.5 ], 
-									"to": [ 0.09, 0.7, 0.5 ], 
-									"rotationOrigin": [ -0.39, 0.45, -0.5 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 13.5, 9.5, 14.0, 10.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
-										"south": { "texture": "#metal", "uv": [ 6.0, 4.5, 6.5, 5.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
-										"up": { "texture": "#metal", "uv": [ 9.5, 6.5, 10.0, 7.5 ] },
-										"down": { "texture": "#metal", "uv": [ 1.5, 9.0, 2.0, 10.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart3",
-									"from": [ -0.4, -0.46, 0.62 ], 
-									"to": [ 0.1, -0.21, 1.12 ], 
-									"rotationOrigin": [ -0.4, -0.47, 0.62 ],
-									"rotationX": 90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 2.5, 2.5, 3.0, 3.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 6.5, 11.5, 7.0, 12.0 ] },
-										"south": { "texture": "#metal", "uv": [ 9.0, 10.0, 9.5, 10.5 ] },
-										"west": { "texture": "#metal", "uv": [ 11.0, 9.0, 11.5, 9.5 ] },
-										"up": { "texture": "#metal", "uv": [ 8.5, 5.0, 9.0, 5.5 ] },
-										"down": { "texture": "#metal", "uv": [ 0.0, 13.0, 0.5, 13.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart5",
-									"from": [ -0.4, -0.46, -0.88 ], 
-									"to": [ 0.1, -0.21, 3.12 ], 
-									"rotationOrigin": [ -0.4, -0.46, -0.88 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 2.5, 7.5, 3.0, 8.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 11.5, 14.5, 15.5, 15.0 ] },
-										"south": { "texture": "#metal", "uv": [ 8.0, 11.5, 8.5, 12.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 3.5, 8.0, 7.5, 8.5 ] },
-										"up": { "texture": "#metal", "uv": [ 3.5, 2.5, 4.0, 6.5 ] },
-										"down": { "texture": "#metal", "uv": [ 7.0, 7.5, 7.5, 11.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart6",
-									"from": [ -0.39, -3.95, 0.65 ], 
-									"to": [ 0.09, -3.7, 1.65 ], 
-									"rotationOrigin": [ -0.39, -3.95, 0.65 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 14.5, 0.5, 15.0, 1.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 14.5, 6.5, 15.5, 7.0 ] },
-										"south": { "texture": "#metal", "uv": [ 12.0, 5.5, 12.5, 6.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 9.5, 15.0, 10.5, 15.5 ] },
-										"up": { "texture": "#metal", "uv": [ 0.0, 14.5, 0.5, 15.5 ] },
-										"down": { "texture": "#metal", "uv": [ 11.5, 6.0, 12.0, 7.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart7",
-									"from": [ -0.4, -4.97, -0.5 ], 
-									"to": [ 0.1, -4.72, 0.5 ], 
-									"rotationOrigin": [ -0.4, -4.97, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 13.0, 5.5, 13.5, 6.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 12.5, 12.0, 13.5, 12.5 ] },
-										"south": { "texture": "#metal", "uv": [ 4.0, 1.0, 4.5, 1.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 7.0, 12.0, 8.0, 12.5 ] },
-										"up": { "texture": "#metal", "uv": [ 6.5, 14.0, 7.0, 15.0 ] },
-										"down": { "texture": "#metal", "uv": [ 9.5, 5.5, 10.0, 6.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart8",
-									"from": [ -0.39, -4.87, -0.27 ], 
-									"to": [ 0.09, -4.62, 0.73 ], 
-									"rotationOrigin": [ -0.39, -4.87, -0.27 ],
-									"rotationX": -112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 11.0, 1.0, 11.5, 1.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 14.0, 8.5, 15.0, 9.0 ] },
-										"south": { "texture": "#metal", "uv": [ 3.0, 8.0, 3.5, 8.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 10.0, 9.0, 11.0, 9.5 ] },
-										"up": { "texture": "#metal", "uv": [ 0.5, 4.5, 1.0, 5.5 ] },
-										"down": { "texture": "#metal", "uv": [ 8.0, 13.5, 8.5, 14.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart9",
-									"from": [ -0.4, -4.05, -0.63 ], 
-									"to": [ 0.1, -3.8, -0.13 ], 
-									"rotationOrigin": [ -0.4, -4.05, -0.63 ],
-									"rotationX": -90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 4.5, 8.5, 5.0, 9.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 8.0, 4.0, 8.5, 4.5 ] },
-										"south": { "texture": "#metal", "uv": [ 0.0, 11.5, 0.5, 12.0 ] },
-										"west": { "texture": "#metal", "uv": [ 2.5, 9.0, 3.0, 9.5 ] },
-										"up": { "texture": "#metal", "uv": [ 6.0, 0.0, 6.5, 0.5 ] },
-										"down": { "texture": "#metal", "uv": [ 9.0, 7.0, 9.5, 7.5 ] }
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"name": "RoundHook2",
-			"from": [ 10.75, 13.5, 11.0 ], 
-			"to": [ 10.75, 13.5, 11.0 ], 
-			"rotationOrigin": [ 10.75, 13.5, 11.0 ],
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 9.5, 4.5, 10.0, 5.0 ] },
-				"east": { "texture": "#metal", "uv": [ 2.0, 15.0, 2.5, 15.5 ] },
-				"south": { "texture": "#metal", "uv": [ 7.5, 12.0, 8.0, 12.5 ] },
-				"west": { "texture": "#metal", "uv": [ 10.5, 7.0, 11.0, 7.5 ] },
-				"up": { "texture": "#metal", "uv": [ 14.0, 0.0, 14.5, 0.5 ] },
-				"down": { "texture": "#metal", "uv": [ 0.5, 13.5, 1.0, 14.0 ] }
-			},
-			"children": [
-				{
-					"name": "HookPart41",
-					"from": [ 0.01, 0.0, 0.0 ], 
-					"to": [ 0.49, 0.5, 3.0 ], 
-					"rotationOrigin": [ 0.01, 0.0, 0.0 ],
-					"rotationX": -22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 8.0, 13.0, 8.5, 13.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 9.5, 10.0, 12.5, 10.5 ] },
-						"south": { "texture": "#metal", "uv": [ 10.5, 15.0, 11.0, 15.5 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 5.5, 8.5, 8.5, 9.0 ] },
-						"up": { "texture": "#metal", "uv": [ 7.5, 12.5, 8.0, 15.5 ] },
-						"down": { "texture": "#metal", "uv": [ 7.0, 2.5, 7.5, 5.5 ] }
-					}
-				},
-				{
-					"name": "HookPart42",
-					"from": [ 0.0, 1.15, 2.77 ], 
-					"to": [ 0.5, 1.65, 4.07 ], 
-					"rotationOrigin": [ 0.0, 1.15, 2.77 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 14.0, 7.0, 14.5, 7.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 13.5, 0.0, 14.5, 0.5 ] },
-						"south": { "texture": "#metal", "uv": [ 2.5, 9.5, 3.0, 10.0 ] },
-						"west": { "texture": "#metal", "uv": [ 6.0, 11.5, 7.0, 12.0 ] },
-						"up": { "texture": "#metal", "uv": [ 8.0, 10.0, 8.5, 11.0 ] },
-						"down": { "texture": "#metal", "uv": [ 11.0, 9.5, 11.5, 10.5 ] }
-					}
-				},
-				{
-					"name": "HookPart43",
-					"from": [ 0.0, 2.2, 2.27 ], 
-					"to": [ 0.5, 6.7, 2.52 ], 
-					"rotationOrigin": [ 0.0, 2.2, 2.27 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 0.0, 2.0, 0.5, 6.5 ] },
-						"east": { "texture": "#metal", "uv": [ 11.5, 0.0, 12.0, 4.5 ] },
-						"south": { "texture": "#metal", "uv": [ 0.5, 1.5, 1.0, 6.0 ] },
-						"west": { "texture": "#metal", "uv": [ 13.0, 10.0, 13.5, 14.5 ] },
-						"up": { "texture": "#metal", "uv": [ 0.5, 2.5, 1.0, 3.0 ], "enabled": false },
-						"down": { "texture": "#metal", "uv": [ 9.5, 14.5, 10.0, 15.0 ], "enabled": false }
-					}
-				},
-				{
-					"name": "HookPart44",
-					"from": [ 0.0, 1.15, -2.23 ], 
-					"to": [ 0.5, 1.65, -0.93 ], 
-					"rotationOrigin": [ 0.0, 1.15, -2.23 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 5.5, 0.0, 6.0, 0.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 7.5, 6.0, 8.5, 6.5 ] },
-						"south": { "texture": "#metal", "uv": [ 7.0, 8.5, 7.5, 9.0 ] },
-						"west": { "texture": "#metal", "uv": [ 13.0, 14.5, 14.0, 15.0 ] },
-						"up": { "texture": "#metal", "uv": [ 3.5, 1.0, 4.0, 2.0 ] },
-						"down": { "texture": "#metal", "uv": [ 2.0, 13.0, 2.5, 14.0 ] }
-					}
-				},
-				{
-					"name": "HookPart45",
-					"from": [ 0.02, 1.15, -2.73 ], 
-					"to": [ 0.48, 1.65, 0.25 ], 
-					"rotationOrigin": [ 0.02, 1.15, -2.73 ],
-					"rotationX": 22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 15.0, 14.0, 15.5, 14.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 4.5, 3.5, 7.0, 4.0 ] },
-						"south": { "texture": "#metal", "uv": [ 6.5, 13.5, 7.0, 14.0 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 6.0, 7.5, 8.5, 8.0 ] },
-						"up": { "texture": "#metal", "uv": [ 2.5, 11.5, 3.0, 14.0 ] },
-						"down": { "texture": "#metal", "uv": [ 14.0, 2.0, 14.5, 4.5 ] }
-					}
-				},
-				{
-					"name": "Loop2",
-					"from": [ 0.4, 0.55, 0.0 ], 
-					"to": [ 0.4, 0.55, 0.0 ], 
-					"rotationOrigin": [ 0.4, 0.55, 0.0 ],
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 10.5, 13.5, 11.0, 14.0 ] },
-						"east": { "texture": "#metal", "uv": [ 0.0, 2.5, 0.5, 3.0 ] },
-						"south": { "texture": "#metal", "uv": [ 13.0, 8.5, 13.5, 9.0 ] },
-						"west": { "texture": "#metal", "uv": [ 8.5, 2.0, 9.0, 2.5 ] },
-						"up": { "texture": "#metal", "uv": [ 3.0, 7.0, 3.5, 7.5 ] },
-						"down": { "texture": "#metal", "uv": [ 1.0, 12.0, 1.5, 12.5 ] }
-					},
-					"children": [
-						{
-							"name": "LoopPart47",
-							"from": [ -1.0, -0.5, -0.24 ], 
-							"to": [ 0.25, -0.25, 0.24 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.24 ],
-							"rotationZ": 45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 2.0, 2.0, 3.0, 2.5 ] },
-								"east": { "texture": "#metal", "uv": [ 15.0, 10.5, 15.5, 11.0 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.5, 0.5 ] },
-								"west": { "texture": "#metal", "uv": [ 11.0, 7.0, 11.5, 7.5 ] },
-								"up": { "texture": "#metal", "uv": [ 6.5, 10.0, 7.5, 10.5 ] },
-								"down": { "texture": "#metal", "uv": [ 5.0, 6.0, 6.0, 6.5 ] }
-							}
-						},
-						{
-							"name": "LoopPart48",
-							"from": [ -1.0, -0.5, -0.25 ], 
-							"to": [ 0.0, -0.25, 0.25 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 10.5, 0.0, 11.5, 0.5 ] },
-								"east": { "texture": "#metal", "uv": [ 4.0, 13.0, 4.5, 13.5 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 7.5, 0.5, 8.5, 1.0 ] },
-								"west": { "texture": "#metal", "uv": [ 11.5, 5.0, 12.0, 5.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 13.5, 3.0, 14.5, 3.5 ] },
-								"down": { "texture": "#metal", "uv": [ 12.5, 8.5, 13.5, 9.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart49",
-							"from": [ -0.35, 0.5, -0.25 ], 
-							"to": [ 1.15, 0.75, 0.25 ], 
-							"rotationOrigin": [ -0.35, 0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 6.0, 14.0, 7.5, 14.5 ] },
-								"east": { "texture": "#metal", "uv": [ 7.5, 9.5, 8.0, 10.0 ] },
-								"south": { "texture": "#metal", "uv": [ 14.0, 8.0, 15.5, 8.5 ] },
-								"west": { "texture": "#metal", "uv": [ 2.5, 11.5, 3.0, 12.0 ] },
-								"up": { "texture": "#metal", "uv": [ 6.0, 9.5, 7.5, 10.0 ] },
-								"down": { "texture": "#metal", "uv": [ 2.0, 2.0, 3.5, 2.5 ] }
-							}
-						},
-						{
-							"name": "LoopPart50",
-							"from": [ 0.55, -0.425, -0.25 ], 
-							"to": [ 1.71, -0.175, 0.25 ], 
-							"rotationOrigin": [ 0.55, -0.4, -0.25 ],
-							"rotationZ": -135.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 10.5, 4.5, 11.5, 5.0 ] },
-								"east": { "texture": "#metal", "uv": [ 3.5, 9.5, 4.0, 10.0 ] },
-								"south": { "texture": "#metal", "uv": [ 9.0, 12.0, 10.0, 12.5 ] },
-								"west": { "texture": "#metal", "uv": [ 7.5, 3.0, 8.0, 3.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 1.5, 8.5, 2.5, 9.0 ] },
-								"down": { "texture": "#metal", "uv": [ 7.5, 11.5, 8.5, 12.0 ] }
-							}
-						},
-						{
-							"name": "SmallHook2",
-							"from": [ -0.25, -1.0, 0.0 ], 
-							"to": [ -0.25, -1.0, 0.0 ], 
-							"rotationOrigin": [ -0.25, -1.0, 0.0 ],
-							"rotationY": 180.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 13.0, 0.5, 13.5, 1.0 ], "enabled": false },
-								"east": { "texture": "#metal", "uv": [ 11.5, 13.5, 12.0, 14.0 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 11.0, 1.0, 11.5, 1.5 ], "enabled": false },
-								"west": { "texture": "#metal", "uv": [ 7.0, 3.0, 7.5, 3.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 4.5, 2.0, 5.0, 2.5 ], "enabled": false },
-								"down": { "texture": "#metal", "uv": [ 1.5, 5.5, 2.0, 6.0 ], "enabled": false }
-							},
-							"children": [
-								{
-									"name": "SmallHookPart52",
-									"from": [ -0.4, 0.2, -0.5 ], 
-									"to": [ 0.1, 0.45, 0.5 ], 
-									"rotationOrigin": [ -0.4, 0.2, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 13.0, 1.0, 13.5, 1.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 0.0, 11.0, 1.0, 11.5 ] },
-										"south": { "texture": "#metal", "uv": [ 6.0, 4.0, 6.5, 4.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 10.0, 0.5, 11.0, 1.0 ] },
-										"up": { "texture": "#metal", "uv": [ 6.5, 7.5, 7.0, 8.5 ] },
-										"down": { "texture": "#metal", "uv": [ 9.5, 13.0, 10.0, 14.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart53",
-									"from": [ -0.39, 0.35, 0.27 ], 
-									"to": [ 0.09, 0.6, 1.27 ], 
-									"rotationOrigin": [ -0.39, 0.35, 0.27 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 10.0, 1.0, 10.5, 1.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 1.5, 8.5, 2.5, 9.0 ] },
-										"south": { "texture": "#metal", "uv": [ 13.5, 15.0, 14.0, 15.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 2.0, 8.5, 3.0, 9.0 ] },
-										"up": { "texture": "#metal", "uv": [ 7.0, 1.0, 7.5, 2.0 ] },
-										"down": { "texture": "#metal", "uv": [ 13.5, 5.5, 14.0, 6.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart54",
-									"from": [ -0.39, 0.45, -0.5 ], 
-									"to": [ 0.09, 0.7, 0.5 ], 
-									"rotationOrigin": [ -0.39, 0.45, -0.5 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 14.0, 12.5, 14.5, 13.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 13.5, 0.0, 14.5, 0.5 ] },
-										"south": { "texture": "#metal", "uv": [ 8.0, 3.5, 8.5, 4.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 1.0, 14.5, 2.0, 15.0 ] },
-										"up": { "texture": "#metal", "uv": [ 10.0, 3.0, 10.5, 4.0 ] },
-										"down": { "texture": "#metal", "uv": [ 3.5, 12.0, 4.0, 13.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart55",
-									"from": [ -0.4, -0.46, 0.62 ], 
-									"to": [ 0.1, -0.21, 1.12 ], 
-									"rotationOrigin": [ -0.4, -0.47, 0.62 ],
-									"rotationX": 90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 2.0, 4.5, 2.5, 5.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 6.5, 9.0, 7.0, 9.5 ] },
-										"south": { "texture": "#metal", "uv": [ 14.5, 5.0, 15.0, 5.5 ] },
-										"west": { "texture": "#metal", "uv": [ 0.0, 12.0, 0.5, 12.5 ] },
-										"up": { "texture": "#metal", "uv": [ 8.5, 13.5, 9.0, 14.0 ] },
-										"down": { "texture": "#metal", "uv": [ 4.0, 12.0, 4.5, 12.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart56",
-									"from": [ -0.4, -0.46, -0.88 ], 
-									"to": [ 0.1, -0.21, 3.12 ], 
-									"rotationOrigin": [ -0.4, -0.46, -0.88 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 7.0, 8.0, 7.5, 8.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 1.5, 8.0, 5.5, 8.5 ] },
-										"south": { "texture": "#metal", "uv": [ 12.5, 7.5, 13.0, 8.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 6.5, 10.5, 10.5, 11.0 ] },
-										"up": { "texture": "#metal", "uv": [ 13.0, 7.0, 13.5, 11.0 ] },
-										"down": { "texture": "#metal", "uv": [ 11.5, 9.0, 12.0, 13.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart57",
-									"from": [ -0.39, -3.95, 0.65 ], 
-									"to": [ 0.09, -3.7, 1.65 ], 
-									"rotationOrigin": [ -0.39, -3.95, 0.65 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 2.5, 1.5, 3.0, 2.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 6.5, 13.0, 7.5, 13.5 ] },
-										"south": { "texture": "#metal", "uv": [ 1.5, 8.0, 2.0, 8.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 6.0, 9.5, 7.0, 10.0 ] },
-										"up": { "texture": "#metal", "uv": [ 0.0, 12.0, 0.5, 13.0 ] },
-										"down": { "texture": "#metal", "uv": [ 14.5, 14.5, 15.0, 15.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart58",
-									"from": [ -0.4, -4.97, -0.5 ], 
-									"to": [ 0.1, -4.72, 0.5 ], 
-									"rotationOrigin": [ -0.4, -4.97, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 6.0, 10.5, 6.5, 11.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 1.0, 7.0, 2.0, 7.5 ] },
-										"south": { "texture": "#metal", "uv": [ 11.5, 7.5, 12.0, 8.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 1.5, 14.0, 2.5, 14.5 ] },
-										"up": { "texture": "#metal", "uv": [ 14.5, 13.0, 15.0, 14.0 ] },
-										"down": { "texture": "#metal", "uv": [ 4.5, 6.5, 5.0, 7.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart59",
-									"from": [ -0.39, -4.87, -0.27 ], 
-									"to": [ 0.09, -4.62, 0.73 ], 
-									"rotationOrigin": [ -0.39, -4.87, -0.27 ],
-									"rotationX": -112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.0, 0.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 1.5, 7.0, 2.5, 7.5 ] },
-										"south": { "texture": "#metal", "uv": [ 13.5, 9.5, 14.0, 10.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 5.5, 10.5, 6.5, 11.0 ] },
-										"up": { "texture": "#metal", "uv": [ 6.0, 5.0, 6.5, 6.0 ] },
-										"down": { "texture": "#metal", "uv": [ 11.0, 5.0, 11.5, 6.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart60",
-									"from": [ -0.4, -4.05, -0.63 ], 
-									"to": [ 0.1, -3.8, -0.13 ], 
-									"rotationOrigin": [ -0.4, -4.05, -0.63 ],
-									"rotationX": -90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 13.5, 13.5, 14.0, 14.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 6.0, 13.5, 6.5, 14.0 ] },
-										"south": { "texture": "#metal", "uv": [ 5.5, 6.5, 6.0, 7.0 ] },
-										"west": { "texture": "#metal", "uv": [ 8.0, 11.5, 8.5, 12.0 ] },
-										"up": { "texture": "#metal", "uv": [ 13.5, 13.0, 14.0, 13.5 ] },
-										"down": { "texture": "#metal", "uv": [ 3.5, 12.0, 4.0, 12.5 ] }
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"name": "RoundHook3",
-			"from": [ 5.25, 13.5, 5.0 ], 
-			"to": [ 5.25, 13.5, 5.0 ], 
-			"rotationOrigin": [ 5.25, 13.5, 5.0 ],
-			"rotationY": 180.0,
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 14.0, 12.0, 14.5, 12.5 ] },
-				"east": { "texture": "#metal", "uv": [ 7.5, 5.0, 8.0, 5.5 ] },
-				"south": { "texture": "#metal", "uv": [ 3.5, 8.5, 4.0, 9.0 ] },
-				"west": { "texture": "#metal", "uv": [ 10.0, 12.5, 10.5, 13.0 ] },
-				"up": { "texture": "#metal", "uv": [ 13.0, 4.0, 13.5, 4.5 ] },
-				"down": { "texture": "#metal", "uv": [ 1.0, 0.5, 1.5, 1.0 ] }
-			},
-			"children": [
-				{
-					"name": "HookPart62",
-					"from": [ 0.02, 0.0, 0.0 ], 
-					"to": [ 0.48, 0.5, 3.0 ], 
-					"rotationOrigin": [ 0.02, 0.0, 0.0 ],
-					"rotationX": -22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 12.5, 7.5, 13.0, 8.0 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 0.5, 4.0, 3.5, 4.5 ] },
-						"south": { "texture": "#metal", "uv": [ 14.5, 4.0, 15.0, 4.5 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 1.0, 14.0, 4.0, 14.5 ] },
-						"up": { "texture": "#metal", "uv": [ 14.5, 12.5, 15.0, 15.5 ] },
-						"down": { "texture": "#metal", "uv": [ 10.0, 1.0, 10.5, 4.0 ] }
-					}
-				},
-				{
-					"name": "HookPart63",
-					"from": [ 0.0, 1.15, 2.77 ], 
-					"to": [ 0.5, 1.65, 4.07 ], 
-					"rotationOrigin": [ 0.0, 1.15, 2.77 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 14.0, 4.5, 14.5, 5.0 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 4.5, 11.5, 5.5, 12.0 ] },
-						"south": { "texture": "#metal", "uv": [ 10.5, 1.5, 11.0, 2.0 ] },
-						"west": { "texture": "#metal", "uv": [ 11.0, 7.5, 12.0, 8.0 ] },
-						"up": { "texture": "#metal", "uv": [ 8.0, 13.5, 8.5, 14.5 ] },
-						"down": { "texture": "#metal", "uv": [ 6.0, 8.5, 6.5, 9.5 ] }
-					}
-				},
-				{
-					"name": "HookPart64",
-					"from": [ 0.0, 2.2, 2.27 ], 
-					"to": [ 0.5, 6.7, 2.52 ], 
-					"rotationOrigin": [ 0.0, 2.2, 2.27 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 4.0, 4.5, 4.5, 9.0 ] },
-						"east": { "texture": "#metal", "uv": [ 13.5, 6.5, 14.0, 11.0 ] },
-						"south": { "texture": "#metal", "uv": [ 3.5, 2.0, 4.0, 6.5 ] },
-						"west": { "texture": "#metal", "uv": [ 3.0, 3.0, 3.5, 7.5 ] },
-						"up": { "texture": "#metal", "uv": [ 6.0, 14.0, 6.5, 14.5 ], "enabled": false },
-						"down": { "texture": "#metal", "uv": [ 4.0, 3.5, 4.5, 4.0 ], "enabled": false }
-					}
-				},
-				{
-					"name": "HookPart65",
-					"from": [ 0.0, 1.15, -2.23 ], 
-					"to": [ 0.5, 1.65, -0.93 ], 
-					"rotationOrigin": [ 0.0, 1.15, -2.23 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 1.5, 15.0, 2.0, 15.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 4.0, 6.5, 5.0, 7.0 ] },
-						"south": { "texture": "#metal", "uv": [ 4.5, 4.5, 5.0, 5.0 ] },
-						"west": { "texture": "#metal", "uv": [ 4.0, 14.5, 5.0, 15.0 ] },
-						"up": { "texture": "#metal", "uv": [ 14.5, 14.0, 15.0, 15.0 ] },
-						"down": { "texture": "#metal", "uv": [ 12.5, 2.5, 13.0, 3.5 ] }
-					}
-				},
-				{
-					"name": "HookPart66",
-					"from": [ 0.01, 1.15, -2.73 ], 
-					"to": [ 0.49, 1.65, 0.25 ], 
-					"rotationOrigin": [ 0.01, 1.15, -2.73 ],
-					"rotationX": 22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 13.5, 10.5, 14.0, 11.0 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 0.0, 6.0, 2.5, 6.5 ] },
-						"south": { "texture": "#metal", "uv": [ 14.5, 2.0, 15.0, 2.5 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 9.5, 7.5, 12.0, 8.0 ] },
-						"up": { "texture": "#metal", "uv": [ 7.5, 9.0, 8.0, 11.5 ] },
-						"down": { "texture": "#metal", "uv": [ 7.5, 3.0, 8.0, 5.5 ] }
-					}
-				},
-				{
-					"name": "Loop3",
-					"from": [ 0.4, 0.55, 0.0 ], 
-					"to": [ 0.4, 0.55, 0.0 ], 
-					"rotationOrigin": [ 0.4, 0.55, 0.0 ],
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 4.5, 10.5, 5.0, 11.0 ] },
-						"east": { "texture": "#metal", "uv": [ 6.0, 10.5, 6.5, 11.0 ] },
-						"south": { "texture": "#metal", "uv": [ 0.5, 1.5, 1.0, 2.0 ] },
-						"west": { "texture": "#metal", "uv": [ 13.0, 12.0, 13.5, 12.5 ] },
-						"up": { "texture": "#metal", "uv": [ 7.0, 5.5, 7.5, 6.0 ] },
-						"down": { "texture": "#metal", "uv": [ 1.0, 5.5, 1.5, 6.0 ] }
-					},
-					"children": [
-						{
-							"name": "LoopPart68",
-							"from": [ -1.0, -0.5, -0.24 ], 
-							"to": [ 0.25, -0.25, 0.24 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.24 ],
-							"rotationZ": 45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 11.5, 13.0, 12.5, 13.5 ] },
-								"east": { "texture": "#metal", "uv": [ 8.0, 8.0, 8.5, 8.5 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 9.5, 5.5, 10.5, 6.0 ] },
-								"west": { "texture": "#metal", "uv": [ 6.0, 0.0, 6.5, 0.5 ] },
-								"up": { "texture": "#metal", "uv": [ 14.0, 12.5, 15.0, 13.0 ] },
-								"down": { "texture": "#metal", "uv": [ 2.5, 4.5, 3.5, 5.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart69",
-							"from": [ -1.0, -0.5, -0.25 ], 
-							"to": [ 0.0, -0.25, 0.25 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 2.5, 11.0, 3.5, 11.5 ] },
-								"east": { "texture": "#metal", "uv": [ 0.0, 4.0, 0.5, 4.5 ] },
-								"south": { "texture": "#metal", "uv": [ 10.0, 1.5, 11.0, 2.0 ] },
-								"west": { "texture": "#metal", "uv": [ 3.5, 8.0, 4.0, 8.5 ] },
-								"up": { "texture": "#metal", "uv": [ 8.0, 13.0, 9.0, 13.5 ] },
-								"down": { "texture": "#metal", "uv": [ 13.5, 8.0, 14.5, 8.5 ] }
-							}
-						},
-						{
-							"name": "LoopPart70",
-							"from": [ -0.35, 0.5, -0.25 ], 
-							"to": [ 1.15, 0.75, 0.25 ], 
-							"rotationOrigin": [ -0.35, 0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 0.5, 8.0, 2.0, 8.5 ] },
-								"east": { "texture": "#metal", "uv": [ 2.0, 10.5, 2.5, 11.0 ] },
-								"south": { "texture": "#metal", "uv": [ 1.5, 14.5, 3.0, 15.0 ] },
-								"west": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.0, 10.0 ] },
-								"up": { "texture": "#metal", "uv": [ 3.0, 11.0, 4.5, 11.5 ] },
-								"down": { "texture": "#metal", "uv": [ 1.5, 4.5, 3.0, 5.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart71",
-							"from": [ 0.55, -0.425, -0.25 ], 
-							"to": [ 1.71, -0.175, 0.25 ], 
-							"rotationOrigin": [ 0.55, -0.4, -0.25 ],
-							"rotationZ": -135.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 5.5, 7.5, 6.5, 8.0 ] },
-								"east": { "texture": "#metal", "uv": [ 3.0, 12.5, 3.5, 13.0 ] },
-								"south": { "texture": "#metal", "uv": [ 13.0, 8.0, 14.0, 8.5 ] },
-								"west": { "texture": "#metal", "uv": [ 0.5, 12.0, 1.0, 12.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 0.5, 15.0, 1.5, 15.5 ] },
-								"down": { "texture": "#metal", "uv": [ 4.0, 7.5, 5.0, 8.0 ] }
-							}
-						},
-						{
-							"name": "SmallHook3",
-							"from": [ -0.25, -1.0, 0.0 ], 
-							"to": [ -0.25, -1.0, 0.0 ], 
-							"rotationOrigin": [ -0.25, -1.0, 0.0 ],
-							"rotationY": 180.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 2.5, 0.5, 3.0, 1.0 ], "enabled": false },
-								"east": { "texture": "#metal", "uv": [ 11.5, 6.0, 12.0, 6.5 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 7.5, 10.0, 8.0, 10.5 ], "enabled": false },
-								"west": { "texture": "#metal", "uv": [ 5.0, 0.5, 5.5, 1.0 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 10.5, 6.0, 11.0, 6.5 ], "enabled": false },
-								"down": { "texture": "#metal", "uv": [ 1.5, 13.5, 2.0, 14.0 ], "enabled": false }
-							},
-							"children": [
-								{
-									"name": "SmallHookPart73",
-									"from": [ -0.4, 0.2, -0.5 ], 
-									"to": [ 0.1, 0.45, 0.5 ], 
-									"rotationOrigin": [ -0.4, 0.2, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 8.0, 0.5, 8.5, 1.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 5.0, 0.5, 6.0, 1.0 ] },
-										"south": { "texture": "#metal", "uv": [ 3.0, 0.5, 3.5, 1.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 0.5, 0.5, 1.5, 1.0 ] },
-										"up": { "texture": "#metal", "uv": [ 0.5, 5.5, 1.0, 6.5 ] },
-										"down": { "texture": "#metal", "uv": [ 4.0, 12.5, 4.5, 13.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart74",
-									"from": [ -0.39, 0.35, 0.27 ], 
-									"to": [ 0.09, 0.6, 1.27 ], 
-									"rotationOrigin": [ -0.39, 0.35, 0.27 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 5.5, 0.0, 6.0, 0.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 0.5, 14.0, 1.5, 14.5 ] },
-										"south": { "texture": "#metal", "uv": [ 9.5, 1.0, 10.0, 1.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 14.0, 12.0, 15.0, 12.5 ] },
-										"up": { "texture": "#metal", "uv": [ 5.0, 14.5, 5.5, 15.5 ] },
-										"down": { "texture": "#metal", "uv": [ 7.0, 13.0, 7.5, 14.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart75",
-									"from": [ -0.39, 0.45, -0.5 ], 
-									"to": [ 0.09, 0.7, 0.5 ], 
-									"rotationOrigin": [ -0.39, 0.45, -0.5 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 10.0, 0.5, 10.5, 1.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 1.5, 13.5, 2.5, 14.0 ] },
-										"south": { "texture": "#metal", "uv": [ 12.0, 2.0, 12.5, 2.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 14.5, 4.5, 15.5, 5.0 ] },
-										"up": { "texture": "#metal", "uv": [ 7.0, 2.5, 7.5, 3.5 ] },
-										"down": { "texture": "#metal", "uv": [ 10.5, 9.0, 11.0, 10.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart76",
-									"from": [ -0.4, -0.46, 0.62 ], 
-									"to": [ 0.1, -0.21, 1.12 ], 
-									"rotationOrigin": [ -0.4, -0.47, 0.62 ],
-									"rotationX": 90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 2.5, 8.5, 3.0, 9.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 13.5, 5.0, 14.0, 5.5 ] },
-										"south": { "texture": "#metal", "uv": [ 11.0, 10.0, 11.5, 10.5 ] },
-										"west": { "texture": "#metal", "uv": [ 8.5, 0.5, 9.0, 1.0 ] },
-										"up": { "texture": "#metal", "uv": [ 0.5, 10.5, 1.0, 11.0 ] },
-										"down": { "texture": "#metal", "uv": [ 14.5, 9.5, 15.0, 10.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart77",
-									"from": [ -0.4, -0.46, -0.88 ], 
-									"to": [ 0.1, -0.21, 3.12 ], 
-									"rotationOrigin": [ -0.4, -0.46, -0.88 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 0.5, 13.0, 1.0, 13.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 9.0, 1.0, 13.0, 1.5 ] },
-										"south": { "texture": "#metal", "uv": [ 4.0, 7.5, 4.5, 8.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 1.5, 2.5, 5.5, 3.0 ] },
-										"up": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.0, 13.5 ] },
-										"down": { "texture": "#metal", "uv": [ 13.0, 7.5, 13.5, 11.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart78",
-									"from": [ -0.39, -3.95, 0.65 ], 
-									"to": [ 0.09, -3.7, 1.65 ], 
-									"rotationOrigin": [ -0.39, -3.95, 0.65 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 4.0, 6.0, 4.5, 6.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 6.0, 15.0, 7.0, 15.5 ] },
-										"south": { "texture": "#metal", "uv": [ 12.0, 14.5, 12.5, 15.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 6.0, 4.5, 7.0, 5.0 ] },
-										"up": { "texture": "#metal", "uv": [ 8.0, 8.5, 8.5, 9.5 ] },
-										"down": { "texture": "#metal", "uv": [ 3.0, 0.5, 3.5, 1.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart79",
-									"from": [ -0.4, -4.97, -0.5 ], 
-									"to": [ 0.1, -4.72, 0.5 ], 
-									"rotationOrigin": [ -0.4, -4.97, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 8.5, 4.5, 9.0, 5.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 11.5, 11.0, 12.5, 11.5 ] },
-										"south": { "texture": "#metal", "uv": [ 4.5, 7.5, 5.0, 8.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 3.5, 0.0, 4.5, 0.5 ] },
-										"up": { "texture": "#metal", "uv": [ 2.0, 5.0, 2.5, 6.0 ] },
-										"down": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.0, 1.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart80",
-									"from": [ -0.39, -4.87, -0.27 ], 
-									"to": [ 0.09, -4.62, 0.73 ], 
-									"rotationOrigin": [ -0.39, -4.87, -0.27 ],
-									"rotationX": -112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 3.0, 1.0, 3.5, 1.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 5.0, 10.5, 6.0, 11.0 ] },
-										"south": { "texture": "#metal", "uv": [ 4.0, 11.0, 4.5, 11.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 3.0, 3.0, 4.0, 3.5 ] },
-										"up": { "texture": "#metal", "uv": [ 2.0, 2.0, 2.5, 3.0 ] },
-										"down": { "texture": "#metal", "uv": [ 13.5, 6.0, 14.0, 7.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart81",
-									"from": [ -0.4, -4.05, -0.63 ], 
-									"to": [ 0.1, -3.8, -0.13 ], 
-									"rotationOrigin": [ -0.4, -4.05, -0.63 ],
-									"rotationX": -90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 12.0, 8.5, 12.5, 9.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 0.0, 8.5, 0.5, 9.0 ] },
-										"south": { "texture": "#metal", "uv": [ 2.5, 2.0, 3.0, 2.5 ] },
-										"west": { "texture": "#metal", "uv": [ 11.5, 11.5, 12.0, 12.0 ] },
-										"up": { "texture": "#metal", "uv": [ 5.5, 12.5, 6.0, 13.0 ] },
-										"down": { "texture": "#metal", "uv": [ 10.5, 1.0, 11.0, 1.5 ] }
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"name": "RoundHook4",
-			"from": [ 11.25, 13.5, 5.0 ], 
-			"to": [ 11.25, 13.5, 5.0 ], 
-			"rotationOrigin": [ 11.25, 13.5, 5.0 ],
-			"rotationY": 180.0,
-			"faces": {
-				"north": { "texture": "#metal", "uv": [ 14.0, 0.5, 14.5, 1.0 ] },
-				"east": { "texture": "#metal", "uv": [ 1.5, 11.5, 2.0, 12.0 ] },
-				"south": { "texture": "#metal", "uv": [ 14.0, 4.0, 14.5, 4.5 ] },
-				"west": { "texture": "#metal", "uv": [ 14.5, 6.5, 15.0, 7.0 ] },
-				"up": { "texture": "#metal", "uv": [ 1.5, 9.5, 2.0, 10.0 ] },
-				"down": { "texture": "#metal", "uv": [ 5.5, 12.0, 6.0, 12.5 ] }
-			},
-			"children": [
-				{
-					"name": "HookPart83",
-					"from": [ 0.02, 0.0, 0.0 ], 
-					"to": [ 0.48, 0.5, 3.0 ], 
-					"rotationOrigin": [ 0.02, 0.0, 0.0 ],
-					"rotationX": -22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 12.0, 8.0, 12.5, 8.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 2.5, 12.5, 5.5, 13.0 ] },
-						"south": { "texture": "#metal", "uv": [ 14.5, 5.0, 15.0, 5.5 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 11.5, 4.0, 14.5, 4.5 ] },
-						"up": { "texture": "#metal", "uv": [ 7.5, 12.5, 8.0, 15.5 ] },
-						"down": { "texture": "#metal", "uv": [ 8.5, 7.5, 9.0, 10.5 ] }
-					}
-				},
-				{
-					"name": "HookPart84",
-					"from": [ 0.0, 1.15, 2.77 ], 
-					"to": [ 0.5, 1.65, 4.07 ], 
-					"rotationOrigin": [ 0.0, 1.15, 2.77 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 0.5, 0.0, 1.0, 0.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 11.0, 2.5, 12.0, 3.0 ] },
-						"south": { "texture": "#metal", "uv": [ 4.0, 15.0, 4.5, 15.5 ] },
-						"west": { "texture": "#metal", "uv": [ 13.5, 8.0, 14.5, 8.5 ] },
-						"up": { "texture": "#metal", "uv": [ 5.5, 0.5, 6.0, 1.5 ] },
-						"down": { "texture": "#metal", "uv": [ 8.0, 6.0, 8.5, 7.0 ] }
-					}
-				},
-				{
-					"name": "HookPart85",
-					"from": [ 0.0, 2.2, 2.27 ], 
-					"to": [ 0.5, 6.7, 2.52 ], 
-					"rotationOrigin": [ 0.0, 2.2, 2.27 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 5.5, 7.0, 6.0, 11.5 ] },
-						"east": { "texture": "#metal", "uv": [ 8.0, 1.5, 8.5, 6.0 ] },
-						"south": { "texture": "#metal", "uv": [ 6.5, 3.5, 7.0, 8.0 ] },
-						"west": { "texture": "#metal", "uv": [ 14.5, 7.0, 15.0, 11.5 ] },
-						"up": { "texture": "#metal", "uv": [ 14.5, 9.5, 15.0, 10.0 ], "enabled": false },
-						"down": { "texture": "#metal", "uv": [ 13.5, 8.5, 14.0, 9.0 ], "enabled": false }
-					}
-				},
-				{
-					"name": "HookPart86",
-					"from": [ 0.0, 1.15, -2.23 ], 
-					"to": [ 0.5, 1.65, -0.93 ], 
-					"rotationOrigin": [ 0.0, 1.15, -2.23 ],
-					"rotationX": -90.0,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 6.0, 2.5, 6.5, 3.0 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 1.0, 13.0, 2.0, 13.5 ] },
-						"south": { "texture": "#metal", "uv": [ 0.5, 8.5, 1.0, 9.0 ] },
-						"west": { "texture": "#metal", "uv": [ 14.5, 4.5, 15.5, 5.0 ] },
-						"up": { "texture": "#metal", "uv": [ 6.5, 3.0, 7.0, 4.0 ] },
-						"down": { "texture": "#metal", "uv": [ 11.0, 4.0, 11.5, 5.0 ] }
-					}
-				},
-				{
-					"name": "HookPart87",
-					"from": [ 0.01, 1.15, -2.73 ], 
-					"to": [ 0.49, 1.65, 0.25 ], 
-					"rotationOrigin": [ 0.01, 1.15, -2.73 ],
-					"rotationX": 22.5,
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 14.0, 14.0, 14.5, 14.5 ], "enabled": false },
-						"east": { "texture": "#metal", "uv": [ 2.0, 3.0, 4.5, 3.5 ] },
-						"south": { "texture": "#metal", "uv": [ 2.5, 12.5, 3.0, 13.0 ], "enabled": false },
-						"west": { "texture": "#metal", "uv": [ 10.0, 13.5, 12.5, 14.0 ] },
-						"up": { "texture": "#metal", "uv": [ 4.5, 2.5, 5.0, 5.0 ] },
-						"down": { "texture": "#metal", "uv": [ 10.0, 0.5, 10.5, 3.0 ] }
-					}
-				},
-				{
-					"name": "Loop4",
-					"from": [ 0.4, 0.55, 0.0 ], 
-					"to": [ 0.4, 0.55, 0.0 ], 
-					"rotationOrigin": [ 0.4, 0.55, 0.0 ],
-					"faces": {
-						"north": { "texture": "#metal", "uv": [ 11.0, 13.0, 11.5, 13.5 ] },
-						"east": { "texture": "#metal", "uv": [ 5.5, 5.5, 6.0, 6.0 ] },
-						"south": { "texture": "#metal", "uv": [ 0.0, 2.5, 0.5, 3.0 ] },
-						"west": { "texture": "#metal", "uv": [ 13.0, 8.5, 13.5, 9.0 ] },
-						"up": { "texture": "#metal", "uv": [ 10.0, 8.0, 10.5, 8.5 ] },
-						"down": { "texture": "#metal", "uv": [ 12.5, 0.5, 13.0, 1.0 ] }
-					},
-					"children": [
-						{
-							"name": "LoopPart89",
-							"from": [ -1.0, -0.5, -0.24 ], 
-							"to": [ 0.25, -0.25, 0.24 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.24 ],
-							"rotationZ": 45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 8.0, 0.0, 9.0, 0.5 ] },
-								"east": { "texture": "#metal", "uv": [ 9.5, 13.5, 10.0, 14.0 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 3.0, 15.0, 4.0, 15.5 ] },
-								"west": { "texture": "#metal", "uv": [ 11.0, 3.5, 11.5, 4.0 ] },
-								"up": { "texture": "#metal", "uv": [ 3.0, 12.5, 4.0, 13.0 ] },
-								"down": { "texture": "#metal", "uv": [ 14.0, 4.5, 15.0, 5.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart90",
-							"from": [ -1.0, -0.5, -0.25 ], 
-							"to": [ 0.0, -0.25, 0.25 ], 
-							"rotationOrigin": [ -1.0, -0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 3.0, 7.0, 4.0, 7.5 ] },
-								"east": { "texture": "#metal", "uv": [ 3.5, 11.5, 4.0, 12.0 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 5.5, 12.5, 6.5, 13.0 ] },
-								"west": { "texture": "#metal", "uv": [ 0.5, 5.5, 1.0, 6.0 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 1.0, 13.0, 2.0, 13.5 ] },
-								"down": { "texture": "#metal", "uv": [ 9.0, 13.5, 10.0, 14.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart91",
-							"from": [ -0.35, 0.5, -0.25 ], 
-							"to": [ 1.15, 0.75, 0.25 ], 
-							"rotationOrigin": [ -0.35, 0.5, -0.25 ],
-							"rotationZ": -45.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 8.5, 1.5, 10.0, 2.0 ] },
-								"east": { "texture": "#metal", "uv": [ 0.5, 11.5, 1.0, 12.0 ] },
-								"south": { "texture": "#metal", "uv": [ 11.5, 14.5, 13.0, 15.0 ] },
-								"west": { "texture": "#metal", "uv": [ 15.0, 12.0, 15.5, 12.5 ] },
-								"up": { "texture": "#metal", "uv": [ 10.5, 14.5, 12.0, 15.0 ] },
-								"down": { "texture": "#metal", "uv": [ 0.0, 13.5, 1.5, 14.0 ] }
-							}
-						},
-						{
-							"name": "LoopPart92",
-							"from": [ 0.55, -0.425, -0.25 ], 
-							"to": [ 1.71, -0.175, 0.25 ], 
-							"rotationOrigin": [ 0.55, -0.4, -0.25 ],
-							"rotationZ": -135.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 1.0, 1.5, 2.0, 2.0 ] },
-								"east": { "texture": "#metal", "uv": [ 10.5, 3.0, 11.0, 3.5 ] },
-								"south": { "texture": "#metal", "uv": [ 0.5, 2.0, 1.5, 2.5 ] },
-								"west": { "texture": "#metal", "uv": [ 6.5, 3.0, 7.0, 3.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 8.0, 11.0, 9.0, 11.5 ] },
-								"down": { "texture": "#metal", "uv": [ 2.5, 9.0, 3.5, 9.5 ] }
-							}
-						},
-						{
-							"name": "SmallHook4",
-							"from": [ -0.25, -1.0, 0.0 ], 
-							"to": [ -0.25, -1.0, 0.0 ], 
-							"rotationOrigin": [ -0.25, -1.0, 0.0 ],
-							"rotationY": 180.0,
-							"faces": {
-								"north": { "texture": "#metal", "uv": [ 0.0, 1.0, 0.5, 1.5 ], "enabled": false },
-								"east": { "texture": "#metal", "uv": [ 14.0, 7.0, 14.5, 7.5 ], "enabled": false },
-								"south": { "texture": "#metal", "uv": [ 13.0, 0.0, 13.5, 0.5 ], "enabled": false },
-								"west": { "texture": "#metal", "uv": [ 2.0, 2.0, 2.5, 2.5 ], "enabled": false },
-								"up": { "texture": "#metal", "uv": [ 0.5, 0.0, 1.0, 0.5 ], "enabled": false },
-								"down": { "texture": "#metal", "uv": [ 14.5, 7.5, 15.0, 8.0 ], "enabled": false }
-							},
-							"children": [
-								{
-									"name": "SmallHookPart94",
-									"from": [ -0.4, 0.2, -0.5 ], 
-									"to": [ 0.1, 0.45, 0.5 ], 
-									"rotationOrigin": [ -0.4, 0.2, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 12.5, 3.0, 13.0, 3.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 12.0, 6.5, 13.0, 7.0 ] },
-										"south": { "texture": "#metal", "uv": [ 14.5, 8.0, 15.0, 8.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 1.0, 5.0, 2.0, 5.5 ] },
-										"up": { "texture": "#metal", "uv": [ 0.5, 12.0, 1.0, 13.0 ] },
-										"down": { "texture": "#metal", "uv": [ 6.0, 14.5, 6.5, 15.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart95",
-									"from": [ -0.39, 0.35, 0.27 ], 
-									"to": [ 0.09, 0.6, 1.27 ], 
-									"rotationOrigin": [ -0.39, 0.35, 0.27 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 0.5, 9.0, 1.0, 9.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 10.0, 2.0, 11.0, 2.5 ] },
-										"south": { "texture": "#metal", "uv": [ 10.0, 6.5, 10.5, 7.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 1.0, 12.5, 2.0, 13.0 ] },
-										"up": { "texture": "#metal", "uv": [ 7.5, 8.0, 8.0, 9.0 ] },
-										"down": { "texture": "#metal", "uv": [ 10.5, 13.5, 11.0, 14.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart96",
-									"from": [ -0.39, 0.45, -0.5 ], 
-									"to": [ 0.09, 0.7, 0.5 ], 
-									"rotationOrigin": [ -0.39, 0.45, -0.5 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 7.5, 2.5, 8.0, 3.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 14.5, 8.5, 15.5, 9.0 ] },
-										"south": { "texture": "#metal", "uv": [ 0.5, 11.0, 1.0, 11.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 2.5, 1.5, 3.5, 2.0 ] },
-										"up": { "texture": "#metal", "uv": [ 10.5, 1.0, 11.0, 2.0 ] },
-										"down": { "texture": "#metal", "uv": [ 8.5, 13.5, 9.0, 14.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart97",
-									"from": [ -0.4, -0.46, 0.62 ], 
-									"to": [ 0.1, -0.21, 1.12 ], 
-									"rotationOrigin": [ -0.4, -0.47, 0.62 ],
-									"rotationX": 90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 4.0, 2.0, 4.5, 2.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 12.0, 2.0, 12.5, 2.5 ] },
-										"south": { "texture": "#metal", "uv": [ 4.5, 5.5, 5.0, 6.0 ] },
-										"west": { "texture": "#metal", "uv": [ 13.0, 10.0, 13.5, 10.5 ] },
-										"up": { "texture": "#metal", "uv": [ 13.5, 12.0, 14.0, 12.5 ] },
-										"down": { "texture": "#metal", "uv": [ 12.5, 10.5, 13.0, 11.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart98",
-									"from": [ -0.4, -0.46, -0.88 ], 
-									"to": [ 0.1, -0.21, 3.12 ], 
-									"rotationOrigin": [ -0.4, -0.46, -0.88 ],
-									"rotationX": 67.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 14.5, 10.5, 15.0, 11.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 2.0, 10.0, 6.0, 10.5 ] },
-										"south": { "texture": "#metal", "uv": [ 2.5, 6.5, 3.0, 7.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 1.5, 5.5, 5.5, 6.0 ] },
-										"up": { "texture": "#metal", "uv": [ 0.5, 6.0, 1.0, 10.0 ] },
-										"down": { "texture": "#metal", "uv": [ 9.0, 1.5, 9.5, 5.5 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart99",
-									"from": [ -0.39, -3.95, 0.65 ], 
-									"to": [ 0.09, -3.7, 1.65 ], 
-									"rotationOrigin": [ -0.39, -3.95, 0.65 ],
-									"rotationX": 112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 3.0, 12.5, 3.5, 13.0 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 7.5, 14.0, 8.5, 14.5 ] },
-										"south": { "texture": "#metal", "uv": [ 6.5, 4.0, 7.0, 4.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 10.0, 0.5, 11.0, 1.0 ] },
-										"up": { "texture": "#metal", "uv": [ 9.0, 14.0, 9.5, 15.0 ] },
-										"down": { "texture": "#metal", "uv": [ 6.0, 1.0, 6.5, 2.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart100",
-									"from": [ -0.4, -4.97, -0.5 ], 
-									"to": [ 0.1, -4.72, 0.5 ], 
-									"rotationOrigin": [ -0.4, -4.97, -0.5 ],
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 1.5, 7.0, 2.0, 7.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 0.5, 9.5, 1.5, 10.0 ] },
-										"south": { "texture": "#metal", "uv": [ 2.0, 9.5, 2.5, 10.0 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 10.0, 12.0, 11.0, 12.5 ] },
-										"up": { "texture": "#metal", "uv": [ 0.5, 12.0, 1.0, 13.0 ] },
-										"down": { "texture": "#metal", "uv": [ 1.5, 8.0, 2.0, 9.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart101",
-									"from": [ -0.39, -4.87, -0.27 ], 
-									"to": [ 0.09, -4.62, 0.73 ], 
-									"rotationOrigin": [ -0.39, -4.87, -0.27 ],
-									"rotationX": -112.5,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 10.0, 13.0, 10.5, 13.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 8.5, 11.5, 9.5, 12.0 ] },
-										"south": { "texture": "#metal", "uv": [ 3.5, 2.0, 4.0, 2.5 ], "enabled": false },
-										"west": { "texture": "#metal", "uv": [ 8.0, 9.5, 9.0, 10.0 ] },
-										"up": { "texture": "#metal", "uv": [ 0.5, 10.5, 1.0, 11.5 ] },
-										"down": { "texture": "#metal", "uv": [ 14.5, 3.0, 15.0, 4.0 ] }
-									}
-								},
-								{
-									"name": "SmallHookPart102",
-									"from": [ -0.4, -4.05, -0.63 ], 
-									"to": [ 0.1, -3.8, -0.13 ], 
-									"rotationOrigin": [ -0.4, -4.05, -0.63 ],
-									"rotationX": -90.0,
-									"faces": {
-										"north": { "texture": "#metal", "uv": [ 9.0, 15.0, 9.5, 15.5 ], "enabled": false },
-										"east": { "texture": "#metal", "uv": [ 1.0, 11.0, 1.5, 11.5 ] },
-										"south": { "texture": "#metal", "uv": [ 4.0, 0.5, 4.5, 1.0 ] },
-										"west": { "texture": "#metal", "uv": [ 14.5, 14.5, 15.0, 15.0 ] },
-										"up": { "texture": "#metal", "uv": [ 7.0, 15.0, 7.5, 15.5 ] },
-										"down": { "texture": "#metal", "uv": [ 2.0, 10.0, 2.5, 10.5 ] }
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	]}
+  "editor": {
+    "collapsedPaths": "Root/origin/RoundHook4,Root/origin/RoundHook3,Root/origin/RoundHook2,Root/origin/RoundHook1,Root/RoundHook4,Root/origin,Root/RoundHook2,Root/origin/RoundHook1/Loop1,Root/RoundHook3,Root/origin2,Root/RoundHook1,Root/origin/RoundHook5",
+    "allAngles": false,
+    "entityTextureMode": false
+  },
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+  },
+  "textures": {
+  },
+  "elements": [
+    {
+      "name": "origin",
+      "from": [ 8.0, 0.0, 8.0 ],
+      "to": [ 8.0, 0.0, 8.0 ],
+      "rotationOrigin": [ 8.0, 0.0, 8.0 ],
+      "faces": {
+        "north": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "east": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "south": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "west": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "up": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "down": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] }
+      },
+      "children": [
+        {
+          "name": "Plank1",
+          "from": [ -8.0, 14.8, -5.0 ],
+          "to": [ 8.0, 15.8, -1.0 ],
+          "rotationOrigin": [ -8.0, 14.8, -5.0 ],
+          "faces": {
+            "north": { "texture": "#wood", "uv": [ 0.0, 5.0, 16.0, 6.0 ] },
+            "east": { "texture": "#wood", "uv": [ 3.5, 5.0, 7.5, 6.0 ] },
+            "south": { "texture": "#wood", "uv": [ 0.0, 5.0, 16.0, 6.0 ] },
+            "west": { "texture": "#wood", "uv": [ 7.5, 5.0, 11.5, 6.0 ] },
+            "up": { "texture": "#wood", "uv": [ 0.0, 6.5, 16.0, 10.5 ] },
+            "down": { "texture": "#wood", "uv": [ 0.0, 7.0, 16.0, 11.0 ] }
+          }
+        },
+        {
+          "name": "Plank2",
+          "from": [ -8.0, 14.8, 1.0 ],
+          "to": [ 8.0, 15.8, 5.0 ],
+          "rotationOrigin": [ -8.0, 14.8, 1.0 ],
+          "faces": {
+            "north": { "texture": "#wood", "uv": [ 0.0, 10.0, 16.0, 11.0 ] },
+            "east": { "texture": "#wood", "uv": [ 11.5, 10.0, 15.5, 11.0 ] },
+            "south": { "texture": "#wood", "uv": [ 0.0, 10.0, 16.0, 11.0 ] },
+            "west": { "texture": "#wood", "uv": [ 4.5, 10.0, 8.5, 11.0 ] },
+            "up": { "texture": "#wood", "uv": [ 0.0, 12.0, 16.0, 16.0 ] },
+            "down": { "texture": "#wood", "uv": [ 0.0, 1.5, 16.0, 5.5 ] }
+          }
+        },
+        {
+          "name": "RoundHook1",
+          "from": [ -3.25, 13.5, 3.0 ],
+          "to": [ -3.25, 13.5, 3.0 ],
+          "rotationOrigin": [ -3.25, 13.5, 3.0 ],
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 5.0, 3.5, 5.5, 4.0 ] },
+            "east": { "texture": "#metal", "uv": [ 9.0, 3.0, 9.5, 3.5 ] },
+            "south": { "texture": "#metal", "uv": [ 10.5, 2.0, 11.0, 2.5 ] },
+            "west": { "texture": "#metal", "uv": [ 13.0, 5.5, 13.5, 6.0 ] },
+            "up": { "texture": "#metal", "uv": [ 13.5, 5.0, 14.0, 5.5 ] },
+            "down": { "texture": "#metal", "uv": [ 3.5, 4.5, 4.0, 5.0 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart1",
+              "from": [ 0.01, 0.0, 0.0 ],
+              "to": [ 0.47, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.01, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 7.0, 11.5, 10.0, 12.0 ] },
+                "west": { "texture": "#metal", "uv": [ 10.5, 13.5, 13.5, 14.0 ] },
+                "up": { "texture": "#metal", "uv": [ 10.0, 0.0, 10.5, 3.0 ] },
+                "down": { "texture": "#metal", "uv": [ 1.0, 5.0, 1.5, 8.0 ] }
+              }
+            },
+            {
+              "name": "HookPart2",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 6.0, 4.0, 7.0, 4.5 ] },
+                "south": { "texture": "#metal", "uv": [ 3.5, 4.0, 4.0, 4.5 ] },
+                "west": { "texture": "#metal", "uv": [ 0.5, 14.0, 1.5, 14.5 ] },
+                "up": { "texture": "#metal", "uv": [ 2.0, 3.5, 2.5, 4.5 ] },
+                "down": { "texture": "#metal", "uv": [ 12.5, 11.0, 13.0, 12.0 ] }
+              }
+            },
+            {
+              "name": "HookPart3",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 13.5, 9.0, 14.0, 13.5 ] },
+                "east": { "texture": "#metal", "uv": [ 13.0, 4.5, 13.5, 9.0 ] },
+                "south": { "texture": "#metal", "uv": [ 10.5, 9.5, 11.0, 14.0 ] },
+                "west": { "texture": "#metal", "uv": [ 10.0, 10.0, 10.5, 14.5 ] }
+              }
+            },
+            {
+              "name": "HookPart4",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 9.5, 2.5, 10.5, 3.0 ] },
+                "south": { "texture": "#metal", "uv": [ 3.5, 8.5, 4.0, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 6.5, 9.0, 7.5, 9.5 ] },
+                "up": { "texture": "#metal", "uv": [ 4.0, 2.5, 4.5, 3.5 ] },
+                "down": { "texture": "#metal", "uv": [ 10.5, 4.0, 11.0, 5.0 ] }
+              }
+            },
+            {
+              "name": "HookPart5",
+              "from": [ 0.01, 1.15, -2.73 ],
+              "to": [ 0.49, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.01, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 7.5, 6.0, 10.0, 6.5 ] },
+                "west": { "texture": "#metal", "uv": [ 0.0, 3.0, 2.5, 3.5 ] },
+                "up": { "texture": "#metal", "uv": [ 14.0, 4.0, 14.5, 6.5 ] },
+                "down": { "texture": "#metal", "uv": [ 9.5, 11.0, 10.0, 13.5 ] }
+              }
+            },
+            {
+              "name": "Loop1",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 2.0, 10.5, 2.5, 11.0 ] },
+                "east": { "texture": "#metal", "uv": [ 8.0, 11.0, 8.5, 11.5 ] },
+                "south": { "texture": "#metal", "uv": [ 5.0, 7.5, 5.5, 8.0 ] },
+                "west": { "texture": "#metal", "uv": [ 9.0, 3.5, 9.5, 4.0 ] },
+                "up": { "texture": "#metal", "uv": [ 14.0, 9.5, 14.5, 10.0 ] },
+                "down": { "texture": "#metal", "uv": [ 5.0, 3.0, 5.5, 3.5 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart1",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 9.0, 12.0, 10.0, 12.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 6.5, 11.5, 7.5, 12.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 10.0, 7.5, 10.5, 8.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 0.5, 11.5, 1.5, 12.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 10.5, 9.5, 11.5, 10.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart2",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 3.0, 10.5, 4.0, 11.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.5, 0.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 8.0, 9.5, 9.0, 10.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart3",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 9.0, 2.5, 10.5, 3.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 13.0, 7.0, 13.5, 7.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 9.0, 5.0, 10.5, 5.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 2.0, 12.0, 2.5, 12.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 8.0, 14.0, 9.5, 14.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 10.0, 10.0, 11.5, 10.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart4",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 6.0, 12.0, 7.0, 12.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 9.0, 10.5, 9.5, 11.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 14.5, 12.5, 15.5, 13.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 6.5, 6.0, 7.5, 6.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 3.5, 14.5, 4.5, 15.0 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook1",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart1",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 8.5, 15.0, 9.5, 15.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.0, 11.5, 12.0, 12.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.0, 11.5, 13.5, 12.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 6.0, 11.0, 6.5, 12.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart2",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.5, 10.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.5, 14.5, 12.5, 15.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 7.0, 7.5, 8.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 13.0, 15.0, 14.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart4",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 9.5, 6.5, 10.0, 7.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 1.5, 9.0, 2.0, 10.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart3",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.5, 11.5, 7.0, 12.0 ] },
+                        "south": { "texture": "#metal", "uv": [ 9.0, 10.0, 9.5, 10.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.0, 9.0, 11.5, 9.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 8.5, 5.0, 9.0, 5.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 0.0, 13.0, 0.5, 13.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart5",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 11.5, 14.5, 15.5, 15.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 3.5, 8.0, 7.5, 8.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 3.5, 2.5, 4.0, 6.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 7.0, 7.5, 7.5, 11.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart6",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 14.5, 6.5, 15.5, 7.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 9.5, 15.0, 10.5, 15.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.0, 14.5, 0.5, 15.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 11.5, 6.0, 12.0, 7.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart7",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.5, 12.0, 13.5, 12.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 7.0, 12.0, 8.0, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.5, 14.0, 7.0, 15.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.5, 5.5, 10.0, 6.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart8",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 14.0, 8.5, 15.0, 9.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 9.0, 11.0, 9.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 4.5, 1.0, 5.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 8.0, 13.5, 8.5, 14.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart9",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 8.0, 4.0, 8.5, 4.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 0.0, 11.5, 0.5, 12.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 2.5, 9.0, 3.0, 9.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.0, 0.0, 6.5, 0.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.0, 7.0, 9.5, 7.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RoundHook2",
+          "from": [ 2.75, 13.5, 3.0 ],
+          "to": [ 2.75, 13.5, 3.0 ],
+          "rotationOrigin": [ 2.75, 13.5, 3.0 ],
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 9.5, 4.5, 10.0, 5.0 ] },
+            "east": { "texture": "#metal", "uv": [ 2.0, 15.0, 2.5, 15.5 ] },
+            "south": { "texture": "#metal", "uv": [ 7.5, 12.0, 8.0, 12.5 ] },
+            "west": { "texture": "#metal", "uv": [ 10.5, 7.0, 11.0, 7.5 ] },
+            "up": { "texture": "#metal", "uv": [ 14.0, 0.0, 14.5, 0.5 ] },
+            "down": { "texture": "#metal", "uv": [ 0.5, 13.5, 1.0, 14.0 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart41",
+              "from": [ 0.01, 0.0, 0.0 ],
+              "to": [ 0.49, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.01, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 9.5, 10.0, 12.5, 10.5 ] },
+                "west": { "texture": "#metal", "uv": [ 5.5, 8.5, 8.5, 9.0 ] },
+                "up": { "texture": "#metal", "uv": [ 7.5, 12.5, 8.0, 15.5 ] },
+                "down": { "texture": "#metal", "uv": [ 7.0, 2.5, 7.5, 5.5 ] }
+              }
+            },
+            {
+              "name": "HookPart42",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 13.5, 0.0, 14.5, 0.5 ] },
+                "south": { "texture": "#metal", "uv": [ 2.5, 9.5, 3.0, 10.0 ] },
+                "west": { "texture": "#metal", "uv": [ 6.0, 11.5, 7.0, 12.0 ] },
+                "up": { "texture": "#metal", "uv": [ 8.0, 10.0, 8.5, 11.0 ] },
+                "down": { "texture": "#metal", "uv": [ 11.0, 9.5, 11.5, 10.5 ] }
+              }
+            },
+            {
+              "name": "HookPart43",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 0.0, 2.0, 0.5, 6.5 ] },
+                "east": { "texture": "#metal", "uv": [ 11.5, 0.0, 12.0, 4.5 ] },
+                "south": { "texture": "#metal", "uv": [ 0.5, 1.5, 1.0, 6.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 10.0, 13.5, 14.5 ] }
+              }
+            },
+            {
+              "name": "HookPart44",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 7.5, 6.0, 8.5, 6.5 ] },
+                "south": { "texture": "#metal", "uv": [ 7.0, 8.5, 7.5, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 14.5, 14.0, 15.0 ] },
+                "up": { "texture": "#metal", "uv": [ 3.5, 1.0, 4.0, 2.0 ] },
+                "down": { "texture": "#metal", "uv": [ 2.0, 13.0, 2.5, 14.0 ] }
+              }
+            },
+            {
+              "name": "HookPart45",
+              "from": [ 0.02, 1.15, -2.73 ],
+              "to": [ 0.48, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.02, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 4.5, 3.5, 7.0, 4.0 ] },
+                "west": { "texture": "#metal", "uv": [ 6.0, 7.5, 8.5, 8.0 ] },
+                "up": { "texture": "#metal", "uv": [ 2.5, 11.5, 3.0, 14.0 ] },
+                "down": { "texture": "#metal", "uv": [ 14.0, 2.0, 14.5, 4.5 ] }
+              }
+            },
+            {
+              "name": "Loop2",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 10.5, 13.5, 11.0, 14.0 ] },
+                "east": { "texture": "#metal", "uv": [ 0.0, 2.5, 0.5, 3.0 ] },
+                "south": { "texture": "#metal", "uv": [ 13.0, 8.5, 13.5, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 8.5, 2.0, 9.0, 2.5 ] },
+                "up": { "texture": "#metal", "uv": [ 3.0, 7.0, 3.5, 7.5 ] },
+                "down": { "texture": "#metal", "uv": [ 1.0, 12.0, 1.5, 12.5 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart47",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 2.0, 2.0, 3.0, 2.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.5, 0.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 11.0, 7.0, 11.5, 7.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 6.5, 10.0, 7.5, 10.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 5.0, 6.0, 6.0, 6.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart48",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 10.5, 0.0, 11.5, 0.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 7.5, 0.5, 8.5, 1.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 13.5, 3.0, 14.5, 3.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 12.5, 8.5, 13.5, 9.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart49",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 6.0, 14.0, 7.5, 14.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 7.5, 9.5, 8.0, 10.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 14.0, 8.0, 15.5, 8.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 2.5, 11.5, 3.0, 12.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 6.0, 9.5, 7.5, 10.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 2.0, 2.0, 3.5, 2.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart50",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 10.5, 4.5, 11.5, 5.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 3.5, 9.5, 4.0, 10.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 9.0, 12.0, 10.0, 12.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 1.5, 8.5, 2.5, 9.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 7.5, 11.5, 8.5, 12.0 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook2",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart52",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.0, 11.0, 1.0, 11.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 0.5, 11.0, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.5, 7.5, 7.0, 8.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.5, 13.0, 10.0, 14.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart53",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 8.5, 2.5, 9.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 2.0, 8.5, 3.0, 9.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 1.0, 7.5, 2.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 13.5, 5.5, 14.0, 6.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart54",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 13.5, 0.0, 14.5, 0.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.0, 14.5, 2.0, 15.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 10.0, 3.0, 10.5, 4.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 3.5, 12.0, 4.0, 13.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart55",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.5, 9.0, 7.0, 9.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 14.5, 5.0, 15.0, 5.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 0.0, 12.0, 0.5, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 8.5, 13.5, 9.0, 14.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.0, 12.0, 4.5, 12.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart56",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 8.0, 5.5, 8.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 6.5, 10.5, 10.5, 11.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.0, 7.0, 13.5, 11.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 11.5, 9.0, 12.0, 13.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart57",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.5, 13.0, 7.5, 13.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 6.0, 9.5, 7.0, 10.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.0, 12.0, 0.5, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 14.5, 15.0, 15.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart58",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.0, 7.0, 2.0, 7.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.5, 14.0, 2.5, 14.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 14.5, 13.0, 15.0, 14.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.5, 6.5, 5.0, 7.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart59",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 7.0, 2.5, 7.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 5.5, 10.5, 6.5, 11.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.0, 5.0, 6.5, 6.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 11.0, 5.0, 11.5, 6.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart60",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.0, 13.5, 6.5, 14.0 ] },
+                        "south": { "texture": "#metal", "uv": [ 5.5, 6.5, 6.0, 7.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 8.0, 11.5, 8.5, 12.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.5, 13.0, 14.0, 13.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 3.5, 12.0, 4.0, 12.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RoundHook3",
+          "from": [ -2.75, 13.5, -3.0 ],
+          "to": [ -2.75, 13.5, -3.0 ],
+          "rotationOrigin": [ -2.75, 13.5, -3.0 ],
+          "rotationX": -180.0,
+          "rotationZ": -180.0,
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 14.0, 12.0, 14.5, 12.5 ] },
+            "east": { "texture": "#metal", "uv": [ 7.5, 5.0, 8.0, 5.5 ] },
+            "south": { "texture": "#metal", "uv": [ 3.5, 8.5, 4.0, 9.0 ] },
+            "west": { "texture": "#metal", "uv": [ 10.0, 12.5, 10.5, 13.0 ] },
+            "up": { "texture": "#metal", "uv": [ 13.0, 4.0, 13.5, 4.5 ] },
+            "down": { "texture": "#metal", "uv": [ 1.0, 0.5, 1.5, 1.0 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart62",
+              "from": [ 0.02, 0.0, 0.0 ],
+              "to": [ 0.48, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.02, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 0.5, 4.0, 3.5, 4.5 ] },
+                "west": { "texture": "#metal", "uv": [ 1.0, 14.0, 4.0, 14.5 ] },
+                "up": { "texture": "#metal", "uv": [ 14.5, 12.5, 15.0, 15.5 ] },
+                "down": { "texture": "#metal", "uv": [ 10.0, 1.0, 10.5, 4.0 ] }
+              }
+            },
+            {
+              "name": "HookPart63",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 4.5, 11.5, 5.5, 12.0 ] },
+                "south": { "texture": "#metal", "uv": [ 10.5, 1.5, 11.0, 2.0 ] },
+                "west": { "texture": "#metal", "uv": [ 11.0, 7.5, 12.0, 8.0 ] },
+                "up": { "texture": "#metal", "uv": [ 8.0, 13.5, 8.5, 14.5 ] },
+                "down": { "texture": "#metal", "uv": [ 6.0, 8.5, 6.5, 9.5 ] }
+              }
+            },
+            {
+              "name": "HookPart64",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 4.0, 4.5, 4.5, 9.0 ] },
+                "east": { "texture": "#metal", "uv": [ 13.5, 6.5, 14.0, 11.0 ] },
+                "south": { "texture": "#metal", "uv": [ 3.5, 2.0, 4.0, 6.5 ] },
+                "west": { "texture": "#metal", "uv": [ 3.0, 3.0, 3.5, 7.5 ] }
+              }
+            },
+            {
+              "name": "HookPart65",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 4.0, 6.5, 5.0, 7.0 ] },
+                "south": { "texture": "#metal", "uv": [ 4.5, 4.5, 5.0, 5.0 ] },
+                "west": { "texture": "#metal", "uv": [ 4.0, 14.5, 5.0, 15.0 ] },
+                "up": { "texture": "#metal", "uv": [ 14.5, 14.0, 15.0, 15.0 ] },
+                "down": { "texture": "#metal", "uv": [ 12.5, 2.5, 13.0, 3.5 ] }
+              }
+            },
+            {
+              "name": "HookPart66",
+              "from": [ 0.01, 1.15, -2.73 ],
+              "to": [ 0.49, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.01, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 0.0, 6.0, 2.5, 6.5 ] },
+                "west": { "texture": "#metal", "uv": [ 9.5, 7.5, 12.0, 8.0 ] },
+                "up": { "texture": "#metal", "uv": [ 7.5, 9.0, 8.0, 11.5 ] },
+                "down": { "texture": "#metal", "uv": [ 7.5, 3.0, 8.0, 5.5 ] }
+              }
+            },
+            {
+              "name": "Loop3",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 4.5, 10.5, 5.0, 11.0 ] },
+                "east": { "texture": "#metal", "uv": [ 6.0, 10.5, 6.5, 11.0 ] },
+                "south": { "texture": "#metal", "uv": [ 0.5, 1.5, 1.0, 2.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 12.0, 13.5, 12.5 ] },
+                "up": { "texture": "#metal", "uv": [ 7.0, 5.5, 7.5, 6.0 ] },
+                "down": { "texture": "#metal", "uv": [ 1.0, 5.5, 1.5, 6.0 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart68",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 11.5, 13.0, 12.5, 13.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 9.5, 5.5, 10.5, 6.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 6.0, 0.0, 6.5, 0.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 14.0, 12.5, 15.0, 13.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 2.5, 4.5, 3.5, 5.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart69",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 2.5, 11.0, 3.5, 11.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 0.0, 4.0, 0.5, 4.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 10.0, 1.5, 11.0, 2.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 3.5, 8.0, 4.0, 8.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 8.0, 13.0, 9.0, 13.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 13.5, 8.0, 14.5, 8.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart70",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 0.5, 8.0, 2.0, 8.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 2.0, 10.5, 2.5, 11.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 1.5, 14.5, 3.0, 15.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.0, 10.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 3.0, 11.0, 4.5, 11.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 1.5, 4.5, 3.0, 5.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart71",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 5.5, 7.5, 6.5, 8.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 3.0, 12.5, 3.5, 13.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 13.0, 8.0, 14.0, 8.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 0.5, 15.0, 1.5, 15.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 4.0, 7.5, 5.0, 8.0 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook3",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart73",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 5.0, 0.5, 6.0, 1.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 0.5, 0.5, 1.5, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 5.5, 1.0, 6.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.0, 12.5, 4.5, 13.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart74",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.5, 14.0, 1.5, 14.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 14.0, 12.0, 15.0, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 5.0, 14.5, 5.5, 15.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 7.0, 13.0, 7.5, 14.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart75",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 13.5, 2.5, 14.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 14.5, 4.5, 15.5, 5.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 2.5, 7.5, 3.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 10.5, 9.0, 11.0, 10.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart76",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 13.5, 5.0, 14.0, 5.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 11.0, 10.0, 11.5, 10.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 8.5, 0.5, 9.0, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 10.5, 1.0, 11.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 9.5, 15.0, 10.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart77",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 9.0, 1.0, 13.0, 1.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.5, 2.5, 5.5, 3.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.0, 13.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 13.0, 7.5, 13.5, 11.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart78",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.0, 15.0, 7.0, 15.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 6.0, 4.5, 7.0, 5.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 8.0, 8.5, 8.5, 9.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 3.0, 0.5, 3.5, 1.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart79",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 11.5, 11.0, 12.5, 11.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 3.5, 0.0, 4.5, 0.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 2.0, 5.0, 2.5, 6.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.0, 1.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart80",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 5.0, 10.5, 6.0, 11.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 3.0, 3.0, 4.0, 3.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 2.0, 2.0, 2.5, 3.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 13.5, 6.0, 14.0, 7.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart81",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.0, 8.5, 0.5, 9.0 ] },
+                        "south": { "texture": "#metal", "uv": [ 2.5, 2.0, 3.0, 2.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.5, 11.5, 12.0, 12.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 5.5, 12.5, 6.0, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 10.5, 1.0, 11.0, 1.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RoundHook4",
+          "from": [ 3.25, 13.5, -3.0 ],
+          "to": [ 3.25, 13.5, -3.0 ],
+          "rotationOrigin": [ 3.25, 13.5, -3.0 ],
+          "rotationX": -180.0,
+          "rotationZ": -180.0,
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 14.0, 0.5, 14.5, 1.0 ] },
+            "east": { "texture": "#metal", "uv": [ 1.5, 11.5, 2.0, 12.0 ] },
+            "south": { "texture": "#metal", "uv": [ 14.0, 4.0, 14.5, 4.5 ] },
+            "west": { "texture": "#metal", "uv": [ 14.5, 6.5, 15.0, 7.0 ] },
+            "up": { "texture": "#metal", "uv": [ 1.5, 9.5, 2.0, 10.0 ] },
+            "down": { "texture": "#metal", "uv": [ 5.5, 12.0, 6.0, 12.5 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart83",
+              "from": [ 0.02, 0.0, 0.0 ],
+              "to": [ 0.48, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.02, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 2.5, 12.5, 5.5, 13.0 ] },
+                "west": { "texture": "#metal", "uv": [ 11.5, 4.0, 14.5, 4.5 ] },
+                "up": { "texture": "#metal", "uv": [ 7.5, 12.5, 8.0, 15.5 ] },
+                "down": { "texture": "#metal", "uv": [ 8.5, 7.5, 9.0, 10.5 ] }
+              }
+            },
+            {
+              "name": "HookPart84",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 11.0, 2.5, 12.0, 3.0 ] },
+                "south": { "texture": "#metal", "uv": [ 4.0, 15.0, 4.5, 15.5 ] },
+                "west": { "texture": "#metal", "uv": [ 13.5, 8.0, 14.5, 8.5 ] },
+                "up": { "texture": "#metal", "uv": [ 5.5, 0.5, 6.0, 1.5 ] },
+                "down": { "texture": "#metal", "uv": [ 8.0, 6.0, 8.5, 7.0 ] }
+              }
+            },
+            {
+              "name": "HookPart85",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 5.5, 7.0, 6.0, 11.5 ] },
+                "east": { "texture": "#metal", "uv": [ 8.0, 1.5, 8.5, 6.0 ] },
+                "south": { "texture": "#metal", "uv": [ 6.5, 3.5, 7.0, 8.0 ] },
+                "west": { "texture": "#metal", "uv": [ 14.5, 7.0, 15.0, 11.5 ] }
+              }
+            },
+            {
+              "name": "HookPart86",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 1.0, 13.0, 2.0, 13.5 ] },
+                "south": { "texture": "#metal", "uv": [ 0.5, 8.5, 1.0, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 14.5, 4.5, 15.5, 5.0 ] },
+                "up": { "texture": "#metal", "uv": [ 6.5, 3.0, 7.0, 4.0 ] },
+                "down": { "texture": "#metal", "uv": [ 11.0, 4.0, 11.5, 5.0 ] }
+              }
+            },
+            {
+              "name": "HookPart87",
+              "from": [ 0.01, 1.15, -2.73 ],
+              "to": [ 0.49, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.01, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 2.0, 3.0, 4.5, 3.5 ] },
+                "west": { "texture": "#metal", "uv": [ 10.0, 13.5, 12.5, 14.0 ] },
+                "up": { "texture": "#metal", "uv": [ 4.5, 2.5, 5.0, 5.0 ] },
+                "down": { "texture": "#metal", "uv": [ 10.0, 0.5, 10.5, 3.0 ] }
+              }
+            },
+            {
+              "name": "Loop4",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 11.0, 13.0, 11.5, 13.5 ] },
+                "east": { "texture": "#metal", "uv": [ 5.5, 5.5, 6.0, 6.0 ] },
+                "south": { "texture": "#metal", "uv": [ 0.0, 2.5, 0.5, 3.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 8.5, 13.5, 9.0 ] },
+                "up": { "texture": "#metal", "uv": [ 10.0, 8.0, 10.5, 8.5 ] },
+                "down": { "texture": "#metal", "uv": [ 12.5, 0.5, 13.0, 1.0 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart89",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 8.0, 0.0, 9.0, 0.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 3.0, 15.0, 4.0, 15.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 11.0, 3.5, 11.5, 4.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 3.0, 12.5, 4.0, 13.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 14.0, 4.5, 15.0, 5.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart90",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 3.0, 7.0, 4.0, 7.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 5.5, 12.5, 6.5, 13.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 1.0, 13.0, 2.0, 13.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 9.0, 13.5, 10.0, 14.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart91",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 8.5, 1.5, 10.0, 2.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 0.5, 11.5, 1.0, 12.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 11.5, 14.5, 13.0, 15.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 15.0, 12.0, 15.5, 12.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 10.5, 14.5, 12.0, 15.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 0.0, 13.5, 1.5, 14.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart92",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 1.0, 1.5, 2.0, 2.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 10.5, 3.0, 11.0, 3.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 0.5, 2.0, 1.5, 2.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 8.0, 11.0, 9.0, 11.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 2.5, 9.0, 3.5, 9.5 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook4",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart94",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.0, 6.5, 13.0, 7.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.0, 5.0, 2.0, 5.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 12.0, 1.0, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 6.0, 14.5, 6.5, 15.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart95",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 10.0, 2.0, 11.0, 2.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.0, 12.5, 2.0, 13.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.5, 8.0, 8.0, 9.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 10.5, 13.5, 11.0, 14.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart96",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 14.5, 8.5, 15.5, 9.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 2.5, 1.5, 3.5, 2.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 10.5, 1.0, 11.0, 2.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 8.5, 13.5, 9.0, 14.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart97",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.0, 2.0, 12.5, 2.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 4.5, 5.5, 5.0, 6.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 13.0, 10.0, 13.5, 10.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.5, 12.0, 14.0, 12.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 12.5, 10.5, 13.0, 11.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart98",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 2.0, 10.0, 6.0, 10.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.5, 5.5, 5.5, 6.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 6.0, 1.0, 10.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.0, 1.5, 9.5, 5.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart99",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 7.5, 14.0, 8.5, 14.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 0.5, 11.0, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 9.0, 14.0, 9.5, 15.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 6.0, 1.0, 6.5, 2.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart100",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.5, 9.5, 1.5, 10.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 12.0, 11.0, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 12.0, 1.0, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 1.5, 8.0, 2.0, 9.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart101",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 8.5, 11.5, 9.5, 12.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 8.0, 9.5, 9.0, 10.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 10.5, 1.0, 11.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 3.0, 15.0, 4.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart102",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.0, 11.0, 1.5, 11.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 4.0, 0.5, 4.5, 1.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 14.5, 14.5, 15.0, 15.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 15.0, 7.5, 15.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 2.0, 10.0, 2.5, 10.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "origin2",
+      "from": [ 8.0, 0.0, 8.0 ],
+      "to": [ 8.0, 0.0, 8.0 ],
+      "rotationOrigin": [ 8.0, 0.0, 8.0 ],
+      "rotationY": 90.0,
+      "faces": {
+        "north": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "east": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "south": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "west": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "up": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "down": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] }
+      },
+      "children": [
+        {
+          "name": "Plank3",
+          "from": [ -8.0, 14.8, -5.0 ],
+          "to": [ 8.0, 15.8, -1.0 ],
+          "rotationOrigin": [ -8.0, 14.8, -5.0 ],
+          "faces": {
+            "north": { "texture": "#wood", "uv": [ 0.0, 5.0, 16.0, 6.0 ] },
+            "east": { "texture": "#wood", "uv": [ 3.5, 5.0, 7.5, 6.0 ] },
+            "south": { "texture": "#wood", "uv": [ 0.0, 5.0, 16.0, 6.0 ] },
+            "west": { "texture": "#wood", "uv": [ 7.5, 5.0, 11.5, 6.0 ] },
+            "up": { "texture": "#wood", "uv": [ 0.0, 6.5, 16.0, 10.5 ] },
+            "down": { "texture": "#wood", "uv": [ 0.0, 7.0, 16.0, 11.0 ] }
+          }
+        },
+        {
+          "name": "Plank4",
+          "from": [ -8.0, 14.8, 1.0 ],
+          "to": [ 8.0, 15.8, 5.0 ],
+          "rotationOrigin": [ -8.0, 14.8, 1.0 ],
+          "faces": {
+            "north": { "texture": "#wood", "uv": [ 0.0, 10.0, 16.0, 11.0 ] },
+            "east": { "texture": "#wood", "uv": [ 11.5, 10.0, 15.5, 11.0 ] },
+            "south": { "texture": "#wood", "uv": [ 0.0, 10.0, 16.0, 11.0 ] },
+            "west": { "texture": "#wood", "uv": [ 4.5, 10.0, 8.5, 11.0 ] },
+            "up": { "texture": "#wood", "uv": [ 0.0, 12.0, 16.0, 16.0 ] },
+            "down": { "texture": "#wood", "uv": [ 0.0, 1.5, 16.0, 5.5 ] }
+          }
+        },
+        {
+          "name": "RoundHook5",
+          "from": [ -3.25, 13.5, 3.0 ],
+          "to": [ -3.25, 13.5, 3.0 ],
+          "rotationOrigin": [ -3.25, 13.5, 3.0 ],
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 5.0, 3.5, 5.5, 4.0 ] },
+            "east": { "texture": "#metal", "uv": [ 9.0, 3.0, 9.5, 3.5 ] },
+            "south": { "texture": "#metal", "uv": [ 10.5, 2.0, 11.0, 2.5 ] },
+            "west": { "texture": "#metal", "uv": [ 13.0, 5.5, 13.5, 6.0 ] },
+            "up": { "texture": "#metal", "uv": [ 13.5, 5.0, 14.0, 5.5 ] },
+            "down": { "texture": "#metal", "uv": [ 3.5, 4.5, 4.0, 5.0 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart6",
+              "from": [ 0.01, 0.0, 0.0 ],
+              "to": [ 0.47, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.01, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 7.0, 11.5, 10.0, 12.0 ] },
+                "west": { "texture": "#metal", "uv": [ 10.5, 13.5, 13.5, 14.0 ] },
+                "up": { "texture": "#metal", "uv": [ 10.0, 0.0, 10.5, 3.0 ] },
+                "down": { "texture": "#metal", "uv": [ 1.0, 5.0, 1.5, 8.0 ] }
+              }
+            },
+            {
+              "name": "HookPart7",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 6.0, 4.0, 7.0, 4.5 ] },
+                "south": { "texture": "#metal", "uv": [ 3.5, 4.0, 4.0, 4.5 ] },
+                "west": { "texture": "#metal", "uv": [ 0.5, 14.0, 1.5, 14.5 ] },
+                "up": { "texture": "#metal", "uv": [ 2.0, 3.5, 2.5, 4.5 ] },
+                "down": { "texture": "#metal", "uv": [ 12.5, 11.0, 13.0, 12.0 ] }
+              }
+            },
+            {
+              "name": "HookPart8",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 13.5, 9.0, 14.0, 13.5 ] },
+                "east": { "texture": "#metal", "uv": [ 13.0, 4.5, 13.5, 9.0 ] },
+                "south": { "texture": "#metal", "uv": [ 10.5, 9.5, 11.0, 14.0 ] },
+                "west": { "texture": "#metal", "uv": [ 10.0, 10.0, 10.5, 14.5 ] }
+              }
+            },
+            {
+              "name": "HookPart9",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 9.5, 2.5, 10.5, 3.0 ] },
+                "south": { "texture": "#metal", "uv": [ 3.5, 8.5, 4.0, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 6.5, 9.0, 7.5, 9.5 ] },
+                "up": { "texture": "#metal", "uv": [ 4.0, 2.5, 4.5, 3.5 ] },
+                "down": { "texture": "#metal", "uv": [ 10.5, 4.0, 11.0, 5.0 ] }
+              }
+            },
+            {
+              "name": "HookPart10",
+              "from": [ 0.01, 1.15, -2.73 ],
+              "to": [ 0.49, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.01, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 7.5, 6.0, 10.0, 6.5 ] },
+                "west": { "texture": "#metal", "uv": [ 0.0, 3.0, 2.5, 3.5 ] },
+                "up": { "texture": "#metal", "uv": [ 14.0, 4.0, 14.5, 6.5 ] },
+                "down": { "texture": "#metal", "uv": [ 9.5, 11.0, 10.0, 13.5 ] }
+              }
+            },
+            {
+              "name": "Loop5",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 2.0, 10.5, 2.5, 11.0 ] },
+                "east": { "texture": "#metal", "uv": [ 8.0, 11.0, 8.5, 11.5 ] },
+                "south": { "texture": "#metal", "uv": [ 5.0, 7.5, 5.5, 8.0 ] },
+                "west": { "texture": "#metal", "uv": [ 9.0, 3.5, 9.5, 4.0 ] },
+                "up": { "texture": "#metal", "uv": [ 14.0, 9.5, 14.5, 10.0 ] },
+                "down": { "texture": "#metal", "uv": [ 5.0, 3.0, 5.5, 3.5 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart5",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 9.0, 12.0, 10.0, 12.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 6.5, 11.5, 7.5, 12.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 10.0, 7.5, 10.5, 8.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 0.5, 11.5, 1.5, 12.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 10.5, 9.5, 11.5, 10.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart6",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 3.0, 10.5, 4.0, 11.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.5, 0.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 8.0, 9.5, 9.0, 10.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart7",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 9.0, 2.5, 10.5, 3.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 13.0, 7.0, 13.5, 7.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 9.0, 5.0, 10.5, 5.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 2.0, 12.0, 2.5, 12.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 8.0, 14.0, 9.5, 14.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 10.0, 10.0, 11.5, 10.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart8",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 6.0, 12.0, 7.0, 12.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 9.0, 10.5, 9.5, 11.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 14.5, 12.5, 15.5, 13.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 6.5, 6.0, 7.5, 6.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 3.5, 14.5, 4.5, 15.0 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook5",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart10",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 8.5, 15.0, 9.5, 15.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.0, 11.5, 12.0, 12.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.0, 11.5, 13.5, 12.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 6.0, 11.0, 6.5, 12.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart11",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.5, 10.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.5, 14.5, 12.5, 15.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 7.0, 7.5, 8.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 13.0, 15.0, 14.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart12",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 12.5, 9.5, 13.5, 10.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 9.5, 6.5, 10.0, 7.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 1.5, 9.0, 2.0, 10.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart13",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.5, 11.5, 7.0, 12.0 ] },
+                        "south": { "texture": "#metal", "uv": [ 9.0, 10.0, 9.5, 10.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.0, 9.0, 11.5, 9.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 8.5, 5.0, 9.0, 5.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 0.0, 13.0, 0.5, 13.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart14",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 11.5, 14.5, 15.5, 15.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 3.5, 8.0, 7.5, 8.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 3.5, 2.5, 4.0, 6.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 7.0, 7.5, 7.5, 11.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart15",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 14.5, 6.5, 15.5, 7.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 9.5, 15.0, 10.5, 15.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.0, 14.5, 0.5, 15.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 11.5, 6.0, 12.0, 7.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart16",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.5, 12.0, 13.5, 12.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 7.0, 12.0, 8.0, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.5, 14.0, 7.0, 15.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.5, 5.5, 10.0, 6.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart17",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 14.0, 8.5, 15.0, 9.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 9.0, 11.0, 9.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 4.5, 1.0, 5.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 8.0, 13.5, 8.5, 14.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart18",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 8.0, 4.0, 8.5, 4.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 0.0, 11.5, 0.5, 12.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 2.5, 9.0, 3.0, 9.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.0, 0.0, 6.5, 0.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.0, 7.0, 9.5, 7.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RoundHook6",
+          "from": [ 2.75, 13.5, 3.0 ],
+          "to": [ 2.75, 13.5, 3.0 ],
+          "rotationOrigin": [ 2.75, 13.5, 3.0 ],
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 9.5, 4.5, 10.0, 5.0 ] },
+            "east": { "texture": "#metal", "uv": [ 2.0, 15.0, 2.5, 15.5 ] },
+            "south": { "texture": "#metal", "uv": [ 7.5, 12.0, 8.0, 12.5 ] },
+            "west": { "texture": "#metal", "uv": [ 10.5, 7.0, 11.0, 7.5 ] },
+            "up": { "texture": "#metal", "uv": [ 14.0, 0.0, 14.5, 0.5 ] },
+            "down": { "texture": "#metal", "uv": [ 0.5, 13.5, 1.0, 14.0 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart46",
+              "from": [ 0.01, 0.0, 0.0 ],
+              "to": [ 0.49, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.01, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 9.5, 10.0, 12.5, 10.5 ] },
+                "west": { "texture": "#metal", "uv": [ 5.5, 8.5, 8.5, 9.0 ] },
+                "up": { "texture": "#metal", "uv": [ 7.5, 12.5, 8.0, 15.5 ] },
+                "down": { "texture": "#metal", "uv": [ 7.0, 2.5, 7.5, 5.5 ] }
+              }
+            },
+            {
+              "name": "HookPart47",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 13.5, 0.0, 14.5, 0.5 ] },
+                "south": { "texture": "#metal", "uv": [ 2.5, 9.5, 3.0, 10.0 ] },
+                "west": { "texture": "#metal", "uv": [ 6.0, 11.5, 7.0, 12.0 ] },
+                "up": { "texture": "#metal", "uv": [ 8.0, 10.0, 8.5, 11.0 ] },
+                "down": { "texture": "#metal", "uv": [ 11.0, 9.5, 11.5, 10.5 ] }
+              }
+            },
+            {
+              "name": "HookPart48",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 0.0, 2.0, 0.5, 6.5 ] },
+                "east": { "texture": "#metal", "uv": [ 11.5, 0.0, 12.0, 4.5 ] },
+                "south": { "texture": "#metal", "uv": [ 0.5, 1.5, 1.0, 6.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 10.0, 13.5, 14.5 ] }
+              }
+            },
+            {
+              "name": "HookPart49",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 7.5, 6.0, 8.5, 6.5 ] },
+                "south": { "texture": "#metal", "uv": [ 7.0, 8.5, 7.5, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 14.5, 14.0, 15.0 ] },
+                "up": { "texture": "#metal", "uv": [ 3.5, 1.0, 4.0, 2.0 ] },
+                "down": { "texture": "#metal", "uv": [ 2.0, 13.0, 2.5, 14.0 ] }
+              }
+            },
+            {
+              "name": "HookPart50",
+              "from": [ 0.02, 1.15, -2.73 ],
+              "to": [ 0.48, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.02, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 4.5, 3.5, 7.0, 4.0 ] },
+                "west": { "texture": "#metal", "uv": [ 6.0, 7.5, 8.5, 8.0 ] },
+                "up": { "texture": "#metal", "uv": [ 2.5, 11.5, 3.0, 14.0 ] },
+                "down": { "texture": "#metal", "uv": [ 14.0, 2.0, 14.5, 4.5 ] }
+              }
+            },
+            {
+              "name": "Loop6",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 10.5, 13.5, 11.0, 14.0 ] },
+                "east": { "texture": "#metal", "uv": [ 0.0, 2.5, 0.5, 3.0 ] },
+                "south": { "texture": "#metal", "uv": [ 13.0, 8.5, 13.5, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 8.5, 2.0, 9.0, 2.5 ] },
+                "up": { "texture": "#metal", "uv": [ 3.0, 7.0, 3.5, 7.5 ] },
+                "down": { "texture": "#metal", "uv": [ 1.0, 12.0, 1.5, 12.5 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart51",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 2.0, 2.0, 3.0, 2.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.5, 0.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 11.0, 7.0, 11.5, 7.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 6.5, 10.0, 7.5, 10.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 5.0, 6.0, 6.0, 6.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart52",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 10.5, 0.0, 11.5, 0.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 7.5, 0.5, 8.5, 1.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 13.5, 3.0, 14.5, 3.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 12.5, 8.5, 13.5, 9.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart53",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 6.0, 14.0, 7.5, 14.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 7.5, 9.5, 8.0, 10.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 14.0, 8.0, 15.5, 8.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 2.5, 11.5, 3.0, 12.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 6.0, 9.5, 7.5, 10.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 2.0, 2.0, 3.5, 2.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart54",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 10.5, 4.5, 11.5, 5.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 3.5, 9.5, 4.0, 10.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 9.0, 12.0, 10.0, 12.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 1.5, 8.5, 2.5, 9.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 7.5, 11.5, 8.5, 12.0 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook6",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart61",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.0, 11.0, 1.0, 11.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 0.5, 11.0, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.5, 7.5, 7.0, 8.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.5, 13.0, 10.0, 14.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart62",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 8.5, 2.5, 9.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 2.0, 8.5, 3.0, 9.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 1.0, 7.5, 2.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 13.5, 5.5, 14.0, 6.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart63",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 13.5, 0.0, 14.5, 0.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.0, 14.5, 2.0, 15.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 10.0, 3.0, 10.5, 4.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 3.5, 12.0, 4.0, 13.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart64",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.5, 9.0, 7.0, 9.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 14.5, 5.0, 15.0, 5.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 0.0, 12.0, 0.5, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 8.5, 13.5, 9.0, 14.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.0, 12.0, 4.5, 12.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart65",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 8.0, 5.5, 8.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 6.5, 10.5, 10.5, 11.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.0, 7.0, 13.5, 11.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 11.5, 9.0, 12.0, 13.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart66",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.5, 13.0, 7.5, 13.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 6.0, 9.5, 7.0, 10.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.0, 12.0, 0.5, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 14.5, 15.0, 15.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart67",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.0, 7.0, 2.0, 7.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.5, 14.0, 2.5, 14.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 14.5, 13.0, 15.0, 14.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.5, 6.5, 5.0, 7.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart68",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 7.0, 2.5, 7.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 5.5, 10.5, 6.5, 11.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 6.0, 5.0, 6.5, 6.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 11.0, 5.0, 11.5, 6.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart69",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.0, 13.5, 6.5, 14.0 ] },
+                        "south": { "texture": "#metal", "uv": [ 5.5, 6.5, 6.0, 7.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 8.0, 11.5, 8.5, 12.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.5, 13.0, 14.0, 13.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 3.5, 12.0, 4.0, 12.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RoundHook7",
+          "from": [ -2.75, 13.5, -3.0 ],
+          "to": [ -2.75, 13.5, -3.0 ],
+          "rotationOrigin": [ -2.75, 13.5, -3.0 ],
+          "rotationX": -180.0,
+          "rotationZ": -180.0,
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 14.0, 12.0, 14.5, 12.5 ] },
+            "east": { "texture": "#metal", "uv": [ 7.5, 5.0, 8.0, 5.5 ] },
+            "south": { "texture": "#metal", "uv": [ 3.5, 8.5, 4.0, 9.0 ] },
+            "west": { "texture": "#metal", "uv": [ 10.0, 12.5, 10.5, 13.0 ] },
+            "up": { "texture": "#metal", "uv": [ 13.0, 4.0, 13.5, 4.5 ] },
+            "down": { "texture": "#metal", "uv": [ 1.0, 0.5, 1.5, 1.0 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart67",
+              "from": [ 0.02, 0.0, 0.0 ],
+              "to": [ 0.48, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.02, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 0.5, 4.0, 3.5, 4.5 ] },
+                "west": { "texture": "#metal", "uv": [ 1.0, 14.0, 4.0, 14.5 ] },
+                "up": { "texture": "#metal", "uv": [ 14.5, 12.5, 15.0, 15.5 ] },
+                "down": { "texture": "#metal", "uv": [ 10.0, 1.0, 10.5, 4.0 ] }
+              }
+            },
+            {
+              "name": "HookPart68",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 4.5, 11.5, 5.5, 12.0 ] },
+                "south": { "texture": "#metal", "uv": [ 10.5, 1.5, 11.0, 2.0 ] },
+                "west": { "texture": "#metal", "uv": [ 11.0, 7.5, 12.0, 8.0 ] },
+                "up": { "texture": "#metal", "uv": [ 8.0, 13.5, 8.5, 14.5 ] },
+                "down": { "texture": "#metal", "uv": [ 6.0, 8.5, 6.5, 9.5 ] }
+              }
+            },
+            {
+              "name": "HookPart69",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 4.0, 4.5, 4.5, 9.0 ] },
+                "east": { "texture": "#metal", "uv": [ 13.5, 6.5, 14.0, 11.0 ] },
+                "south": { "texture": "#metal", "uv": [ 3.5, 2.0, 4.0, 6.5 ] },
+                "west": { "texture": "#metal", "uv": [ 3.0, 3.0, 3.5, 7.5 ] }
+              }
+            },
+            {
+              "name": "HookPart70",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 4.0, 6.5, 5.0, 7.0 ] },
+                "south": { "texture": "#metal", "uv": [ 4.5, 4.5, 5.0, 5.0 ] },
+                "west": { "texture": "#metal", "uv": [ 4.0, 14.5, 5.0, 15.0 ] },
+                "up": { "texture": "#metal", "uv": [ 14.5, 14.0, 15.0, 15.0 ] },
+                "down": { "texture": "#metal", "uv": [ 12.5, 2.5, 13.0, 3.5 ] }
+              }
+            },
+            {
+              "name": "HookPart71",
+              "from": [ 0.01, 1.15, -2.73 ],
+              "to": [ 0.49, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.01, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 0.0, 6.0, 2.5, 6.5 ] },
+                "west": { "texture": "#metal", "uv": [ 9.5, 7.5, 12.0, 8.0 ] },
+                "up": { "texture": "#metal", "uv": [ 7.5, 9.0, 8.0, 11.5 ] },
+                "down": { "texture": "#metal", "uv": [ 7.5, 3.0, 8.0, 5.5 ] }
+              }
+            },
+            {
+              "name": "Loop7",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 4.5, 10.5, 5.0, 11.0 ] },
+                "east": { "texture": "#metal", "uv": [ 6.0, 10.5, 6.5, 11.0 ] },
+                "south": { "texture": "#metal", "uv": [ 0.5, 1.5, 1.0, 2.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 12.0, 13.5, 12.5 ] },
+                "up": { "texture": "#metal", "uv": [ 7.0, 5.5, 7.5, 6.0 ] },
+                "down": { "texture": "#metal", "uv": [ 1.0, 5.5, 1.5, 6.0 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart72",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 11.5, 13.0, 12.5, 13.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 9.5, 5.5, 10.5, 6.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 6.0, 0.0, 6.5, 0.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 14.0, 12.5, 15.0, 13.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 2.5, 4.5, 3.5, 5.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart73",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 2.5, 11.0, 3.5, 11.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 0.0, 4.0, 0.5, 4.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 10.0, 1.5, 11.0, 2.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 3.5, 8.0, 4.0, 8.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 8.0, 13.0, 9.0, 13.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 13.5, 8.0, 14.5, 8.5 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart74",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 0.5, 8.0, 2.0, 8.5 ] },
+                    "east": { "texture": "#metal", "uv": [ 2.0, 10.5, 2.5, 11.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 1.5, 14.5, 3.0, 15.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.0, 10.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 3.0, 11.0, 4.5, 11.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 1.5, 4.5, 3.0, 5.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart75",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 5.5, 7.5, 6.5, 8.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 3.0, 12.5, 3.5, 13.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 13.0, 8.0, 14.0, 8.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 0.5, 15.0, 1.5, 15.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 4.0, 7.5, 5.0, 8.0 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook7",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart82",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 5.0, 0.5, 6.0, 1.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 0.5, 0.5, 1.5, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 5.5, 1.0, 6.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.0, 12.5, 4.5, 13.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart83",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.5, 14.0, 1.5, 14.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 14.0, 12.0, 15.0, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 5.0, 14.5, 5.5, 15.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 7.0, 13.0, 7.5, 14.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart84",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.5, 13.5, 2.5, 14.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 14.5, 4.5, 15.5, 5.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 2.5, 7.5, 3.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 10.5, 9.0, 11.0, 10.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart85",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 13.5, 5.0, 14.0, 5.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 11.0, 10.0, 11.5, 10.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 8.5, 0.5, 9.0, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 10.5, 1.0, 11.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 9.5, 15.0, 10.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart86",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 9.0, 1.0, 13.0, 1.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.5, 2.5, 5.5, 3.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 5.5, 9.5, 6.0, 13.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 13.0, 7.5, 13.5, 11.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart87",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 6.0, 15.0, 7.0, 15.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 6.0, 4.5, 7.0, 5.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 8.0, 8.5, 8.5, 9.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 3.0, 0.5, 3.5, 1.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart88",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 11.5, 11.0, 12.5, 11.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 3.5, 0.0, 4.5, 0.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 2.0, 5.0, 2.5, 6.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 4.5, 0.0, 5.0, 1.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart89",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 5.0, 10.5, 6.0, 11.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 3.0, 3.0, 4.0, 3.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 2.0, 2.0, 2.5, 3.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 13.5, 6.0, 14.0, 7.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart90",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.0, 8.5, 0.5, 9.0 ] },
+                        "south": { "texture": "#metal", "uv": [ 2.5, 2.0, 3.0, 2.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 11.5, 11.5, 12.0, 12.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 5.5, 12.5, 6.0, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 10.5, 1.0, 11.0, 1.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RoundHook8",
+          "from": [ 3.25, 13.5, -3.0 ],
+          "to": [ 3.25, 13.5, -3.0 ],
+          "rotationOrigin": [ 3.25, 13.5, -3.0 ],
+          "rotationX": -180.0,
+          "rotationZ": -180.0,
+          "faces": {
+            "north": { "texture": "#metal", "uv": [ 14.0, 0.5, 14.5, 1.0 ] },
+            "east": { "texture": "#metal", "uv": [ 1.5, 11.5, 2.0, 12.0 ] },
+            "south": { "texture": "#metal", "uv": [ 14.0, 4.0, 14.5, 4.5 ] },
+            "west": { "texture": "#metal", "uv": [ 14.5, 6.5, 15.0, 7.0 ] },
+            "up": { "texture": "#metal", "uv": [ 1.5, 9.5, 2.0, 10.0 ] },
+            "down": { "texture": "#metal", "uv": [ 5.5, 12.0, 6.0, 12.5 ] }
+          },
+          "children": [
+            {
+              "name": "HookPart88",
+              "from": [ 0.02, 0.0, 0.0 ],
+              "to": [ 0.48, 0.5, 3.0 ],
+              "rotationOrigin": [ 0.02, 0.0, 0.0 ],
+              "rotationX": -22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 2.5, 12.5, 5.5, 13.0 ] },
+                "west": { "texture": "#metal", "uv": [ 11.5, 4.0, 14.5, 4.5 ] },
+                "up": { "texture": "#metal", "uv": [ 7.5, 12.5, 8.0, 15.5 ] },
+                "down": { "texture": "#metal", "uv": [ 8.5, 7.5, 9.0, 10.5 ] }
+              }
+            },
+            {
+              "name": "HookPart89",
+              "from": [ 0.0, 1.15, 2.77 ],
+              "to": [ 0.5, 1.65, 4.07 ],
+              "rotationOrigin": [ 0.0, 1.15, 2.77 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 11.0, 2.5, 12.0, 3.0 ] },
+                "south": { "texture": "#metal", "uv": [ 4.0, 15.0, 4.5, 15.5 ] },
+                "west": { "texture": "#metal", "uv": [ 13.5, 8.0, 14.5, 8.5 ] },
+                "up": { "texture": "#metal", "uv": [ 5.5, 0.5, 6.0, 1.5 ] },
+                "down": { "texture": "#metal", "uv": [ 8.0, 6.0, 8.5, 7.0 ] }
+              }
+            },
+            {
+              "name": "HookPart90",
+              "from": [ 0.0, 2.2, 2.27 ],
+              "to": [ 0.5, 6.7, 2.52 ],
+              "rotationOrigin": [ 0.0, 2.2, 2.27 ],
+              "rotationX": -90.0,
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 5.5, 7.0, 6.0, 11.5 ] },
+                "east": { "texture": "#metal", "uv": [ 8.0, 1.5, 8.5, 6.0 ] },
+                "south": { "texture": "#metal", "uv": [ 6.5, 3.5, 7.0, 8.0 ] },
+                "west": { "texture": "#metal", "uv": [ 14.5, 7.0, 15.0, 11.5 ] }
+              }
+            },
+            {
+              "name": "HookPart91",
+              "from": [ 0.0, 1.15, -2.23 ],
+              "to": [ 0.5, 1.65, -0.93 ],
+              "rotationOrigin": [ 0.0, 1.15, -2.23 ],
+              "rotationX": -90.0,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 1.0, 13.0, 2.0, 13.5 ] },
+                "south": { "texture": "#metal", "uv": [ 0.5, 8.5, 1.0, 9.0 ] },
+                "west": { "texture": "#metal", "uv": [ 14.5, 4.5, 15.5, 5.0 ] },
+                "up": { "texture": "#metal", "uv": [ 6.5, 3.0, 7.0, 4.0 ] },
+                "down": { "texture": "#metal", "uv": [ 11.0, 4.0, 11.5, 5.0 ] }
+              }
+            },
+            {
+              "name": "HookPart92",
+              "from": [ 0.01, 1.15, -2.73 ],
+              "to": [ 0.49, 1.65, 0.25 ],
+              "rotationOrigin": [ 0.01, 1.15, -2.73 ],
+              "rotationX": 22.5,
+              "faces": {
+                "east": { "texture": "#metal", "uv": [ 2.0, 3.0, 4.5, 3.5 ] },
+                "west": { "texture": "#metal", "uv": [ 10.0, 13.5, 12.5, 14.0 ] },
+                "up": { "texture": "#metal", "uv": [ 4.5, 2.5, 5.0, 5.0 ] },
+                "down": { "texture": "#metal", "uv": [ 10.0, 0.5, 10.5, 3.0 ] }
+              }
+            },
+            {
+              "name": "Loop8",
+              "from": [ 0.35, 0.55, 0.0 ],
+              "to": [ 0.35, 0.55, 0.0 ],
+              "rotationOrigin": [ 0.35, 0.55, 0.0 ],
+              "faces": {
+                "north": { "texture": "#metal", "uv": [ 11.0, 13.0, 11.5, 13.5 ] },
+                "east": { "texture": "#metal", "uv": [ 5.5, 5.5, 6.0, 6.0 ] },
+                "south": { "texture": "#metal", "uv": [ 0.0, 2.5, 0.5, 3.0 ] },
+                "west": { "texture": "#metal", "uv": [ 13.0, 8.5, 13.5, 9.0 ] },
+                "up": { "texture": "#metal", "uv": [ 10.0, 8.0, 10.5, 8.5 ] },
+                "down": { "texture": "#metal", "uv": [ 12.5, 0.5, 13.0, 1.0 ] }
+              },
+              "children": [
+                {
+                  "name": "LoopPart93",
+                  "from": [ -1.0, -0.5, -0.24 ],
+                  "to": [ 0.25, -0.25, 0.24 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.24 ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 8.0, 0.0, 9.0, 0.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 3.0, 15.0, 4.0, 15.5 ] },
+                    "west": { "texture": "#metal", "uv": [ 11.0, 3.5, 11.5, 4.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 3.0, 12.5, 4.0, 13.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 14.0, 4.5, 15.0, 5.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart94",
+                  "from": [ -1.0, -0.5, -0.25 ],
+                  "to": [ 0.0, -0.25, 0.25 ],
+                  "rotationOrigin": [ -1.0, -0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 3.0, 7.0, 4.0, 7.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 5.5, 12.5, 6.5, 13.0 ] },
+                    "up": { "texture": "#metal", "uv": [ 1.0, 13.0, 2.0, 13.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 9.0, 13.5, 10.0, 14.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart95",
+                  "from": [ -0.35, 0.5, -0.25 ],
+                  "to": [ 1.15, 0.75, 0.25 ],
+                  "rotationOrigin": [ -0.35, 0.5, -0.25 ],
+                  "rotationZ": -45.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 8.5, 1.5, 10.0, 2.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 0.5, 11.5, 1.0, 12.0 ] },
+                    "south": { "texture": "#metal", "uv": [ 11.5, 14.5, 13.0, 15.0 ] },
+                    "west": { "texture": "#metal", "uv": [ 15.0, 12.0, 15.5, 12.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 10.5, 14.5, 12.0, 15.0 ] },
+                    "down": { "texture": "#metal", "uv": [ 0.0, 13.5, 1.5, 14.0 ] }
+                  }
+                },
+                {
+                  "name": "LoopPart96",
+                  "from": [ 0.55, -0.425, -0.25 ],
+                  "to": [ 1.71, -0.175, 0.25 ],
+                  "rotationOrigin": [ 0.55, -0.4, -0.25 ],
+                  "rotationZ": -135.0,
+                  "faces": {
+                    "north": { "texture": "#metal", "uv": [ 1.0, 1.5, 2.0, 2.0 ] },
+                    "east": { "texture": "#metal", "uv": [ 10.5, 3.0, 11.0, 3.5 ] },
+                    "south": { "texture": "#metal", "uv": [ 0.5, 2.0, 1.5, 2.5 ] },
+                    "up": { "texture": "#metal", "uv": [ 8.0, 11.0, 9.0, 11.5 ] },
+                    "down": { "texture": "#metal", "uv": [ 2.5, 9.0, 3.5, 9.5 ] }
+                  }
+                },
+                {
+                  "name": "SmallHook8",
+                  "from": [ -0.25, -1.0, 0.0 ],
+                  "to": [ -0.25, -1.0, 0.0 ],
+                  "rotationOrigin": [ -0.25, -1.0, 0.0 ],
+                  "rotationY": 180.0,
+                  "faces": {
+                  },
+                  "children": [
+                    {
+                      "name": "SmallHookPart103",
+                      "from": [ -0.4, 0.2, -0.5 ],
+                      "to": [ 0.1, 0.45, 0.5 ],
+                      "rotationOrigin": [ -0.4, 0.2, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.0, 6.5, 13.0, 7.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.0, 5.0, 2.0, 5.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 12.0, 1.0, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 6.0, 14.5, 6.5, 15.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart104",
+                      "from": [ -0.39, 0.35, 0.27 ],
+                      "to": [ 0.09, 0.6, 1.27 ],
+                      "rotationOrigin": [ -0.39, 0.35, 0.27 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 10.0, 2.0, 11.0, 2.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.0, 12.5, 2.0, 13.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.5, 8.0, 8.0, 9.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 10.5, 13.5, 11.0, 14.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart105",
+                      "from": [ -0.39, 0.45, -0.5 ],
+                      "to": [ 0.09, 0.7, 0.5 ],
+                      "rotationOrigin": [ -0.39, 0.45, -0.5 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 14.5, 8.5, 15.5, 9.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 2.5, 1.5, 3.5, 2.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 10.5, 1.0, 11.0, 2.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 8.5, 13.5, 9.0, 14.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart106",
+                      "from": [ -0.4, -0.46, 0.62 ],
+                      "to": [ 0.1, -0.21, 1.12 ],
+                      "rotationOrigin": [ -0.4, -0.47, 0.62 ],
+                      "rotationX": 90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 12.0, 2.0, 12.5, 2.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 4.5, 5.5, 5.0, 6.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 13.0, 10.0, 13.5, 10.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 13.5, 12.0, 14.0, 12.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 12.5, 10.5, 13.0, 11.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart107",
+                      "from": [ -0.4, -0.46, -0.88 ],
+                      "to": [ 0.1, -0.21, 3.12 ],
+                      "rotationOrigin": [ -0.4, -0.46, -0.88 ],
+                      "rotationX": 67.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 2.0, 10.0, 6.0, 10.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 1.5, 5.5, 5.5, 6.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 6.0, 1.0, 10.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 9.0, 1.5, 9.5, 5.5 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart108",
+                      "from": [ -0.39, -3.95, 0.65 ],
+                      "to": [ 0.09, -3.7, 1.65 ],
+                      "rotationOrigin": [ -0.39, -3.95, 0.65 ],
+                      "rotationX": 112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 7.5, 14.0, 8.5, 14.5 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 0.5, 11.0, 1.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 9.0, 14.0, 9.5, 15.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 6.0, 1.0, 6.5, 2.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart109",
+                      "from": [ -0.4, -4.97, -0.5 ],
+                      "to": [ 0.1, -4.72, 0.5 ],
+                      "rotationOrigin": [ -0.4, -4.97, -0.5 ],
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 0.5, 9.5, 1.5, 10.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 10.0, 12.0, 11.0, 12.5 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 12.0, 1.0, 13.0 ] },
+                        "down": { "texture": "#metal", "uv": [ 1.5, 8.0, 2.0, 9.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart110",
+                      "from": [ -0.39, -4.87, -0.27 ],
+                      "to": [ 0.09, -4.62, 0.73 ],
+                      "rotationOrigin": [ -0.39, -4.87, -0.27 ],
+                      "rotationX": -112.5,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 8.5, 11.5, 9.5, 12.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 8.0, 9.5, 9.0, 10.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 0.5, 10.5, 1.0, 11.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 14.5, 3.0, 15.0, 4.0 ] }
+                      }
+                    },
+                    {
+                      "name": "SmallHookPart111",
+                      "from": [ -0.4, -4.05, -0.63 ],
+                      "to": [ 0.1, -3.8, -0.13 ],
+                      "rotationOrigin": [ -0.4, -4.05, -0.63 ],
+                      "rotationX": -90.0,
+                      "faces": {
+                        "east": { "texture": "#metal", "uv": [ 1.0, 11.0, 1.5, 11.5 ] },
+                        "south": { "texture": "#metal", "uv": [ 4.0, 0.5, 4.5, 1.0 ] },
+                        "west": { "texture": "#metal", "uv": [ 14.5, 14.5, 15.0, 15.0 ] },
+                        "up": { "texture": "#metal", "uv": [ 7.0, 15.0, 7.5, 15.5 ] },
+                        "down": { "texture": "#metal", "uv": [ 2.0, 10.0, 2.5, 10.5 ] }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cube5",
+      "from": [ 10.75, 0.0, 4.75 ],
+      "to": [ 11.25, 17.0, 5.25 ],
+      "rotationOrigin": [ 11.0, 0.0, 5.0 ],
+      "faces": {
+        "north": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "east": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "south": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "west": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "up": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "down": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] }
+      }
+    },
+    {
+      "name": "Cube6",
+      "from": [ 4.75, 0.0, 4.75 ],
+      "to": [ 5.25, 17.0, 5.25 ],
+      "rotationOrigin": [ 5.0, 0.0, 5.0 ],
+      "faces": {
+        "north": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "east": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "south": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "west": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "up": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "down": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] }
+      }
+    },
+    {
+      "name": "Cube7",
+      "from": [ 4.75, 0.0, 10.75 ],
+      "to": [ 5.25, 17.0, 11.25 ],
+      "rotationOrigin": [ 5.0, 0.0, 11.0 ],
+      "faces": {
+        "north": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "east": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "south": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "west": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "up": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "down": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] }
+      }
+    },
+    {
+      "name": "Cube8",
+      "from": [ 10.75, 0.0, 10.75 ],
+      "to": [ 11.25, 17.0, 11.25 ],
+      "rotationOrigin": [ 11.0, 0.0, 11.0 ],
+      "faces": {
+        "north": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "east": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "south": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "west": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 17.0 ] },
+        "up": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
+        "down": { "texture": "#wood", "uv": [ 0.0, 0.0, 0.5, 0.5 ] }
+      }
+    }
+  ]}
