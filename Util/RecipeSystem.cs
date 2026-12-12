@@ -514,6 +514,11 @@ namespace ACulinaryArtillery
                                 continue;
                             }
 
+                            if (ingredient.TypeName == "fruit")
+                            {
+                                FruitNames.Add(ingredientName(stack, EnumIngredientNameType.InsturmentalCase));
+                            }
+
                             if (ingredient.TypeName == "fruitcandy")
                             {
                                 AddMultiIngredientInstrumentalSingle(stack, recipeCode, "fruitcandy", ref FruitCandyName);
@@ -539,15 +544,6 @@ namespace ACulinaryArtillery
                             else
                             {
                                 StacksByIngredient[ingredient.TypeName] = [stack];
-                            }
-                        }
-
-                        List<string> FruitIngredientNames = [];
-                        foreach ((string ingredient, List<ItemStack> stacks) in StacksByIngredient)
-                        {
-                            if (ingredient == "fruit")
-                            {
-                                AddMultiIngredientInstrumental(FruitIngredientNames, stacks, recipeCode, ingredient);
                             }
                         }
 
