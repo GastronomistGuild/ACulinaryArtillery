@@ -8,10 +8,14 @@
 - Current trader building changed to spawn in temperate climates; desert + cold trader buildings added
 - New, larger spile mold shape
 
-~1.22_v2.0.0-dev.33~
-- Wax brick describes how to get it from liquid containers in the handbook - DONE!!!
+~1.22_v2.0.0-dev.34~
 - Liquid wax fixed so 1L hardens into 1L of hard wax
-- Meat hook shape updated to be better centered - DONE!!!
+
+
+~1.22_v2.0.0-dev.33~
+- Wax brick describes how to get it from liquid containers in the handboo
+- Meat hook shape updated to be better centered
+- Rolling pin meat rack shape updated to be better centered
 - Russian translation updated (thanks to ChimMAG!)
 - When destroying cauldrons, chisels are now limited by material (thanks to Whiskey Sunshine!)
 
@@ -51,9 +55,6 @@ Lazula fixes:
 - Tweak: Add custom wine and sweetener text to compote
 - Tweak: Add separate mushroom ingredient to meals
 - Tweak: Add intoxication and psychedelic to expanded nutrients
-
-
-
 
 ~1.22_v2.0.0-dev.32~
 Lazula changes:
