@@ -7,8 +7,12 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textureSizes": {
+    "wood": [16,16],
+    "metal": [16,16]
   },
   "textures": {
+    "wood": "game:block/wood/planks/oak1",
+    "metal": "game:block/metal/ingot/copper"
   },
   "elements": [
     {

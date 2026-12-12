@@ -10,7 +10,7 @@
 
 ~1.22_v2.0.0-dev.34~
 - Liquid wax fixed so 1L hardens into 1L of hard wax
-
+- Meat rack now has default textures within the shape (should eliminate log spam) - DONE!!!
 
 ~1.22_v2.0.0-dev.33~
 - Wax brick describes how to get it from liquid containers in the handboo
