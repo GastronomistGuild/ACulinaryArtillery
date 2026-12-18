@@ -63,6 +63,8 @@ public class SeasoningProperties
 
         return ShapeLoc;
     }
+
+    public string? TextureLoc;
 }
 
 public class SeasoningUtil
@@ -322,7 +324,7 @@ public static class BlockMealSeasoningPatch
     {
         if (contentStacks == null || inSlot.Itemstack is not ItemStack mealStack) return;
         if (mealStack.Attributes.GetItemstack("seasoning") is not ItemStack seasoningStack) return;
-        seasoningStack.ResolveBlockOrItem(world);
+        if (!seasoningStack.ResolveBlockOrItem(world)) return;
         if (!mealStack.Attributes.HasAttribute("recipeCode")) return;
         if (seasoningStack?.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is not SeasoningProperties seasoningProps) return;
         if (!seasoningProps.CanUseOnRecipe(mealStack.Attributes.GetString("recipeCode"))) return;
@@ -430,9 +432,9 @@ public static class BlockMealSeasoningPatch
     {
         if (___api is not ICoreClientAPI capi
             || __result == null
-            || slot.Itemstack?.Attributes?.GetItemstack("seasoning") is not ItemStack seasoning
-            || !seasoning.ResolveBlockOrItem(___api.World)
-            || seasoning.ItemAttributes?["seasoningProps"]?.AsObject<SeasoningProperties>() is not SeasoningProperties seasoningProps
+            || slot.Itemstack?.Attributes?.GetItemstack("seasoning") is not ItemStack seasoningStack
+            || !seasoningStack.ResolveBlockOrItem(___api.World)
+            || seasoningStack.ItemAttributes?["seasoningProps"]?.AsObject<SeasoningProperties>() is not SeasoningProperties seasoningProps
             || seasoningProps.GetShapeLocForMeal(slot.Itemstack.Attributes?.GetString("recipeCode") ?? "") is not string shapeLoc
             || Shape.TryGet(capi, new AssetLocation(shapeLoc).CopyWithPathPrefixAndAppendixOnce("shapes/", ".json")) is not Shape shape)
         {
@@ -441,13 +443,15 @@ public static class BlockMealSeasoningPatch
 
 
         Dictionary<string, CompositeTexture> stackTextures = [];
-        if (slot.Itemstack.Collectible.ItemClass == EnumItemClass.Block)
+        if (seasoningStack.Collectible.ItemClass == EnumItemClass.Block)
         {
-            stackTextures.AddRange(slot.Itemstack.Block.Textures);
+            stackTextures.AddRange(seasoningStack.Block.Textures);
+            if (!stackTextures.ContainsKey("topping")) stackTextures.Add("topping", seasoningStack.Block.FirstTextureInventory);
         }
         else
         {
-            stackTextures.AddRange(slot.Itemstack.Item.Textures);
+            stackTextures.AddRange(seasoningStack.Item.Textures);
+            if (!stackTextures.ContainsKey("topping")) stackTextures.Add("topping", seasoningStack.Item.FirstTexture);
         }
 
         Dictionary<string, AssetLocation> stackTextureLocs = [];
@@ -456,9 +460,14 @@ public static class BlockMealSeasoningPatch
             stackTextureLocs[name] = texture.Base;
         }
 
+        if (seasoningProps.TextureLoc != null && !stackTextureLocs.ContainsKey("topping"))
+        {
+            stackTextureLocs.Add("topping", seasoningProps.TextureLoc);
+        }
+
         shape.Textures.AddRange(stackTextureLocs);
 
-        capi.Tesselator.TesselateShape(seasoning.Collectible.Code + "-seasoning", shape, out MeshData? seasoningMesh, new ShapeTextureSource(capi, shape, "seasoningprops0shape"));
+        capi.Tesselator.TesselateShape(seasoningStack.Collectible.Code + "-seasoning", shape, out MeshData? seasoningMesh, new ShapeTextureSource(capi, shape, "seasoningprops0shape"));
 
         if (seasoningMesh != null) __result.AddMeshData(seasoningMesh);
     }
@@ -710,7 +719,7 @@ public static class BlockCookedContainerBaseSeasoningPatch
         string bowlSeasoning = bowlSeasoningStack?.Collectible.Code;
 
         float quantityServingsPot = (float)(potslot?.Itemstack?.Attributes.GetDecimal("quantityServings") ?? 0);
-        float quantityServingsBowl = (float)(potslot?.Itemstack?.Attributes.GetDecimal("quantityServings") ?? 0);
+        float quantityServingsBowl = (float)(bowlSlot.Itemstack?.Attributes.GetDecimal("quantityServings") ?? 0);
         float servingsToTransfer = Math.Min(quantityServingsPot, bowlSlot.Itemstack?.Collectible.Attributes["servingCapacity"].AsFloat(1) ?? 1);
 
         if (servingsToTransfer == 0)
@@ -807,23 +816,25 @@ public static class BlockCookedContainerSeasoningPatch
     {
         if (___api is not ICoreClientAPI capi
             || __result == null
-            || slot.Itemstack?.Attributes?.GetItemstack("seasoning") is not ItemStack seasoning
-            || !seasoning.ResolveBlockOrItem(___api.World)
-            || seasoning.ItemAttributes?["seasoningProps"]?.AsObject<SeasoningProperties>() is not SeasoningProperties seasoningProps
-            || seasoningProps.GetShapeLocForMeal(slot.Itemstack.Attributes?.GetString("recipeCode") ?? "") is not string shapeLoc
+            || slot.Itemstack?.Attributes?.GetItemstack("seasoning") is not ItemStack seasoningStack
+            || !seasoningStack.ResolveBlockOrItem(___api.World)
+            || seasoningStack.ItemAttributes?["seasoningProps"]?.AsObject<SeasoningProperties>() is not SeasoningProperties seasoningProps
+            || seasoningProps.GetShapeLocForMeal(slot.Itemstack.Attributes?.GetString("recipeCode")) is not string shapeLoc
             || Shape.TryGet(capi, new AssetLocation(shapeLoc).CopyWithPathPrefixAndAppendixOnce("shapes/", ".json")) is not Shape shape)
         {
             return;
         }
 
         Dictionary<string, CompositeTexture> stackTextures = [];
-        if (slot.Itemstack.Collectible.ItemClass == EnumItemClass.Block)
+        if (seasoningStack.Collectible.ItemClass == EnumItemClass.Block)
         {
-            stackTextures.AddRange(slot.Itemstack.Block.Textures);
+            stackTextures.AddRange(seasoningStack.Block.Textures);
+            if (!stackTextures.ContainsKey("topping")) { stackTextures.Add("topping", seasoningStack.Block.FirstTextureInventory); }
         }
         else
         {
-            stackTextures.AddRange(slot.Itemstack.Item.Textures);
+            stackTextures.AddRange(seasoningStack.Item.Textures);
+            if (!stackTextures.ContainsKey("topping")) { stackTextures.Add("topping", seasoningStack.Item.FirstTexture); }
         }
 
         Dictionary<string, AssetLocation> stackTextureLocs = [];
@@ -832,9 +843,14 @@ public static class BlockCookedContainerSeasoningPatch
             stackTextureLocs[name] = texture.Base;
         }
 
+        if (seasoningProps.TextureLoc != null && !stackTextureLocs.ContainsKey("topping"))
+        {
+            stackTextureLocs.Add("topping", seasoningProps.TextureLoc);
+        }
+
         shape.Textures.AddRange(stackTextureLocs);
 
-        capi.Tesselator.TesselateShape(seasoning.Collectible.Code + "-seasoning", shape, out MeshData? seasoningMesh, new ShapeTextureSource(capi, shape, "seasoningprops-texturesource"));
+        capi.Tesselator.TesselateShape(seasoningStack.Collectible.Code + "-seasoning", shape, out MeshData? seasoningMesh, new ShapeTextureSource(capi, shape, "seasoningprops-texturesource"));
         seasoningMesh?.Translate(new Vec3f(0, ___yoff / 16f, 0));
 
         if (seasoningMesh != null) __result.AddMeshData(seasoningMesh);

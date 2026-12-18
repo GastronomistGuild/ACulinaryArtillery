@@ -1689,13 +1689,22 @@ namespace ACulinaryArtillery
 
             if (inSlotorFirstSlot.Itemstack?.Attributes.GetItemstack("seasoning") is ItemStack seasoning)
             {
+                SeasoningProperties? seasoningProps = seasoning.Collectible.Attributes?["seasoningProps"]?.AsObject<SeasoningProperties>();
+                float portionMul = seasoningProps != null ? (seasoningProps.IsLiquid ? seasoningProps.PortionSizeLitres : seasoningProps.PortionSize) : 1;
                 seasoning.ResolveBlockOrItem(world);
                 props = ItemExpandedRawFood.GetExpandedContentNutritionProperties(world, inSlotorFirstSlot, seasoning, forEntity, mulWithStacksize, nutritionMul, healthMul);
+
                 for (int j = 0; j < props.Length; j++)
                 {
                     FoodNutritionProperties prop = props[j];
                     if (prop == null)
                         continue;
+
+                    prop.Satiety *= portionMul;
+                    prop.Health *= portionMul;
+                    prop.Intoxication *= portionMul;
+                    prop.Psychedelic *= portionMul;
+
                     totalSatiety.TryGetValue(prop.FoodCategory, out float sat);
                     totalHealth += prop.Health;
                     totalSatiety[prop.FoodCategory] = sat + prop.Satiety;
