@@ -64,6 +64,9 @@ public class SeasoningProperties
         return ShapeLoc;
     }
 
+    /// <summary>
+    /// Override the default texture.
+    /// </summary>
     public string? TextureLoc;
 }
 
@@ -455,14 +458,18 @@ public static class BlockMealSeasoningPatch
         }
 
         Dictionary<string, AssetLocation> stackTextureLocs = [];
-        foreach ((string name, CompositeTexture texture) in stackTextures)
-        {
-            stackTextureLocs[name] = texture.Base;
-        }
 
         if (seasoningProps.TextureLoc != null && !stackTextureLocs.ContainsKey("topping"))
         {
             stackTextureLocs.Add("topping", seasoningProps.TextureLoc);
+        }
+
+        foreach ((string name, CompositeTexture texture) in stackTextures)
+        {
+            if (name != "topping" || !stackTextureLocs.ContainsKey("topping"))
+            {
+                stackTextureLocs[name] = texture.Base;
+            }
         }
 
         shape.Textures.AddRange(stackTextureLocs);
@@ -838,14 +845,18 @@ public static class BlockCookedContainerSeasoningPatch
         }
 
         Dictionary<string, AssetLocation> stackTextureLocs = [];
-        foreach ((string name, CompositeTexture texture) in stackTextures)
-        {
-            stackTextureLocs[name] = texture.Base;
-        }
 
         if (seasoningProps.TextureLoc != null && !stackTextureLocs.ContainsKey("topping"))
         {
             stackTextureLocs.Add("topping", seasoningProps.TextureLoc);
+        }
+
+        foreach ((string name, CompositeTexture texture) in stackTextures)
+        {
+            if (name != "topping" || !stackTextureLocs.ContainsKey("topping"))
+            {
+                stackTextureLocs[name] = texture.Base;
+            }
         }
 
         shape.Textures.AddRange(stackTextureLocs);
