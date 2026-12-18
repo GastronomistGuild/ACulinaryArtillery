@@ -1785,8 +1785,8 @@ namespace ACulinaryArtillery
         public static bool grindInputWIthInheritedAttributes(ref int ___nowOutputFace, BlockEntityQuern __instance)
         {
 
-            ItemStack grindedStack = __instance.InputGrindProps.GroundStack.ResolvedItemstack.Clone();
-            if (grindedStack.Collectible is IExpandedFood food) food.OnCreatedByGrinding(__instance.InputStack, grindedStack);
+            ItemStack? grindedStack = __instance.InputGrindProps.GroundStack.ResolvedItemstack?.Clone();
+            if (grindedStack?.Collectible is IExpandedFood food) food.OnCreatedByGrinding(__instance.InputStack, grindedStack);
             else return true;
 
             if (__instance.OutputSlot.Itemstack == null)
