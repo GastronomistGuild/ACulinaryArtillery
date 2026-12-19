@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using HarmonyLib;
 using Vintagestory.API.Client;
@@ -38,6 +37,13 @@ public class SeasoningProperties
     /// Nutrition properties that override nutritionPropertiesWhenInMeal.
     /// </summary>
     public FoodNutritionProperties? NutritionProperties;
+
+    public void SetIngredientStackSize(ref ItemStack stack)
+    {
+        stack.StackSize = IsLiquid
+            ? (int)((float)(BlockLiquidContainerBase.GetContainableProps(stack)?.ItemsPerLitre ?? 100) * PortionSizeLitres)
+            : PortionSize;
+    }
 
     public bool CanUseOnRecipe(string? code)
     {
@@ -96,11 +102,12 @@ public static class CollectibleObjectSeasoningPatch
 {
     [HarmonyPrefix]
     [HarmonyPatch(nameof(CollectibleObject.GetMergableQuantity))]
-    public static bool AddMealSeasoningInventoryQuantity(CollectibleObject __instance, ref int __result, ItemStack sinkStack, ItemStack sourceStack, EnumMergePriority priority)
+    public static bool AddMealSeasoningInventoryQuantity(CollectibleObject __instance, ref int __result, ref ICoreAPI ___api, ItemStack sinkStack, ItemStack sourceStack, EnumMergePriority priority)
     {
         if (__instance is BlockMeal
-            && priority != EnumMergePriority.AutoMerge
+            && priority == EnumMergePriority.DirectMerge
             && SeasoningUtil.ContentStackForSeasoning(sourceStack) is ItemStack seasoningStack
+            && seasoningStack.ResolveBlockOrItem(___api.World)
             && seasoningStack.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() != null
             && !sinkStack.Attributes.HasAttribute("seasoning")
             && sinkStack.Attributes.GetDecimal("quantityServings") > 0
@@ -125,6 +132,7 @@ public static class CollectibleObjectSeasoningPatch
         if (__instance is BlockMeal
             && op.CurrentPriority == EnumMergePriority.DirectMerge
             && SeasoningUtil.ContentStackForSeasoning(sourceStack) is ItemStack seasoningStack
+            && seasoningStack.ResolveBlockOrItem(op.World)
             && seasoningStack.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps
             && !sinkStack.Attributes.HasAttribute("seasoning")
             && sinkStack.Attributes.GetDecimal("quantityServings") > 0
@@ -235,6 +243,7 @@ public static class BlockMealSeasoningPatch
         if (heldStack == null || mealStack == null) return true;
 
         if (SeasoningUtil.ContentStackForSeasoning(heldStack) is ItemStack seasoningStack
+            && seasoningStack.ResolveBlockOrItem(be.Api.World)
             && seasoningStack.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps
             && !mealStack.Attributes.HasAttribute("seasoning")
             && mealStack.Attributes.GetDecimal("quantityServings") > 0
@@ -247,7 +256,7 @@ public static class BlockMealSeasoningPatch
                     "seasoningwrongrecipe",
                     Lang.Get("aculinaryartillery:seasoning-wrong-recipe",
                         Lang.Get($"mealrecipe-name-{mealStack.Attributes.GetString("recipeCode")}").ToLowerInvariant(),
-                        SeasoningUtil.LangKeyForStack(heldStack).ToLowerInvariant()
+                        SeasoningUtil.LangKeyForStack(seasoningStack).ToLowerInvariant()
                     )
                 );
                 __result = true;
@@ -331,6 +340,8 @@ public static class BlockMealSeasoningPatch
         if (!mealStack.Attributes.HasAttribute("recipeCode")) return;
         if (seasoningStack?.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is not SeasoningProperties seasoningProps) return;
         if (!seasoningProps.CanUseOnRecipe(mealStack.Attributes.GetString("recipeCode"))) return;
+
+        seasoningProps.SetIngredientStackSize(ref seasoningStack);
 
         FoodNutritionProperties? seasoningNutritionProps = seasoningProps.NutritionProperties;
         seasoningNutritionProps ??= BlockMeal.GetIngredientStackNutritionProperties(world, seasoningStack, forEntity);
@@ -512,6 +523,7 @@ public static class BlockCookedContainerBaseSeasoningPatch
         if (heldStack == null || potStack == null) return true;
 
         if (SeasoningUtil.ContentStackForSeasoning(heldStack) is ItemStack seasoningStack
+        && seasoningStack.ResolveBlockOrItem(be.Api.World)
             && seasoningStack.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps
             && !potStack.Attributes.HasAttribute("seasoning")
             && potStack.Attributes.GetDecimal("quantityServings") > 0
@@ -524,7 +536,7 @@ public static class BlockCookedContainerBaseSeasoningPatch
                     "seasoningwrongrecipe",
                     Lang.Get("aculinaryartillery:seasoning-wrong-recipe",
                         Lang.Get($"mealrecipe-name-{potStack.Attributes.GetString("recipeCode")}").ToLowerInvariant(),
-                        SeasoningUtil.LangKeyForStack(heldStack).ToLowerInvariant()
+                        SeasoningUtil.LangKeyForStack(seasoningStack).ToLowerInvariant()
                     )
                 );
                 return false;
@@ -600,12 +612,13 @@ public static class BlockCookedContainerBaseSeasoningPatch
 
     [HarmonyPrefix]
     [HarmonyPatch(nameof(BlockCookedContainerBase.GetMergableQuantity))]
-    public static bool AddSeasoningInventoryQuantity(BlockCookedContainerBase __instance, ref int __result, ItemStack sinkStack, ItemStack sourceStack, EnumMergePriority priority)
+    public static bool AddSeasoningInventoryQuantity(BlockCookedContainerBase __instance, ref int __result, ref ICoreAPI ___api, ItemStack sinkStack, ItemStack sourceStack, EnumMergePriority priority)
     {
-        if (priority != EnumMergePriority.AutoMerge
+        if (priority == EnumMergePriority.DirectMerge
             && sinkStack != null
             && sourceStack != null
             && SeasoningUtil.ContentStackForSeasoning(sourceStack) is ItemStack seasoningStack
+            && seasoningStack.ResolveBlockOrItem(___api.World)
             && seasoningStack.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps
             && sinkStack.Attributes.HasAttribute("seasoning") == false
             && sinkStack.Attributes.GetDecimal("quantityServings") > 0
@@ -642,6 +655,7 @@ public static class BlockCookedContainerBaseSeasoningPatch
 
         if (op.CurrentPriority == EnumMergePriority.DirectMerge
             && SeasoningUtil.ContentStackForSeasoning(sourceStack) is ItemStack seasoningStack
+            && seasoningStack.ResolveBlockOrItem(op.World)
             && seasoningStack.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps
             && !sinkStack.Attributes.HasAttribute("seasoning")
             && sinkStack.Attributes.GetDecimal("quantityServings") > 0)
@@ -927,6 +941,7 @@ public static class BlockFirepitSeasoningPatch
         if (heldSlot?.Itemstack == null || potSlot?.Itemstack == null) return true;
 
         if (SeasoningUtil.ContentStackForSeasoning(heldSlot.Itemstack) is ItemStack seasoningStack
+            && seasoningStack.ResolveBlockOrItem(world)
             && seasoningStack.ItemAttributes["seasoningProps"]?.AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps
             && potSlot.Itemstack?.Attributes.HasAttribute("seasoning") == false
             && potSlot.Itemstack.Attributes.GetDecimal("quantityServings") > 0)
@@ -938,7 +953,7 @@ public static class BlockFirepitSeasoningPatch
                     "seasoningwrongrecipe",
                     Lang.Get("aculinaryartillery:seasoning-wrong-recipe",
                         Lang.Get($"mealrecipe-name-{potSlot.Itemstack.Attributes.GetString("recipeCode")}").ToLowerInvariant(),
-                        SeasoningUtil.LangKeyForStack(heldSlot.Itemstack).ToLowerInvariant()
+                        SeasoningUtil.LangKeyForStack(seasoningStack).ToLowerInvariant()
                     )
                 );
                 return false;
