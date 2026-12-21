@@ -8,9 +8,11 @@
 - Current trader building changed to spawn in temperate climates; desert + cold trader buildings added
 - New, larger spile mold shape
 
-~1.22_v2.0.0-dev.34~
+~1.22_v2.0.0-dev.35~
 - Liquid wax fixed so 1L hardens into 1L of hard wax
-- Meat rack now has default textures within the shape (should eliminate log spam) - DONE!!!
+
+~1.22_v2.0.0-dev.34~
+- Meat rack now has default textures within the shape (should eliminate log spam)
 
 Lazula stuff:
 Feature: Add seasoning system
