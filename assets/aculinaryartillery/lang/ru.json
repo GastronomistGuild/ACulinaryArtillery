@@ -6,6 +6,11 @@
 	"block-handbooktitle-meathooks": "Стойка для мяса",
 	"block-handbooktext-meathooks": "Используется для <a href=\"handbook://aculinaryartilleryguide\">сушки мяса</a> — процесса, при котором жирные куски мяса хранятся при температуре чуть выше нуля в контролируемой среде. Влага испаряется, высушивая мясо, размягчая его и концентрируя вкус. Это способствует росту плесени на поверхности, которую необходимо срезать перед приготовлением.<br>Удерживая совместимый предмет и нацеливаясь на стойку для мяса, нажмите <icon name='rightmousebutton'></icon>, чтобы повесить предмет.<br><br>Стойка для мяса может удерживать не только мясо, но и другие предметы, такие как <a href=\"handbook://item-cleaver-steel\">тесак</a>, <a href=\"handbook://block-aculinaryartillery:cauldronmini-iron\">маленький казан</a> и <a href=\"handbook://block-aculinaryartillery:saucepan-blue-fired\">кастрюлю</a>.",
 
+	"blockhelp-herbrack-add-one": "Добавить одну",
+	"blockhelp-herbrack-add-bulk": "Добавить несколько",
+	"blockhelp-herbrack-remove-one": "Забрать одну",
+	"blockhelp-herbrack-remove-bulk": "Забрать несколько",
+
 	"item-bighook-blackbronze": "Большой крюк из чёрной бронзы",
 	"item-bighook-bismuthbronze": "Большой крюк из висмутовой бронзы",
 	"item-bighook-brass": "Большой латунный крюк",
@@ -59,6 +64,17 @@
 
 	"game:blockhelp-cheese-shear": "Срезать оболочку",
 	"cheesemaking-notenoughliquid": "Нужно как минимум {0} л этой жидкости, чтобы создать порцию",
+
+	"meal-seasoningtext-seasonedwith": "Приправлено: {0}",
+	"meal-seasoned": "<font color=\"#84ff84\">{0}</font>",
+	"cant-season-sealed-crock": "Нельзя приправлять блюда в запечатанном горшке",
+	"not-enough-seasoning-singular": "Нужно {0} этой приправы на 1 порцию",
+	"not-enough-seasoning-plural": "Нужно {0} этой приправы на {1} порций",
+	"not-enough-seasoning-liquid-singular": "Нужно {0} л этой приправы на 1 порцию",
+	"not-enough-seasoning-liquid-plural": "Нужно {0} л этой приправы на {1} порций",
+	"cant-mix-seasonings": "Нельзя смешивать блюда с разными приправами",
+	"seasoning-wrong-recipe": "Нельзя приправить {0} с помощью {1}",
+	"seasoning-cant-transfer-liquid": "Нельзя использовать жидкость из этой ёмкости",
 
 	"block-saucepan-blue-fired": "Тёмно-коричневая керамическая кастрюля",
 	"block-saucepan-earthyorange-fired": "Землисто-оранжевая керамическая кастрюля",
@@ -181,7 +197,11 @@
 	"liquid-container-perish-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} к скорости порчи</font>",
 	"liquid-container-cure-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} к скорости выдержки</font>",
 	"liquid-container-fulloffhandslot": "Чтобы открыть сосуд, левая рука должна быть свободна.",
+	"liquid-container-nooffhandknife": "Чтобы распечатать ёмкость, нужно держать нож во второй руке",
 	"not-enough-liquid-wax": "Нужно {0} л этой жидкости, чтобы запечатать сосуд.",
+
+	"collectibleobject-perish-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} к скорости порчи при применении к ёмкости</font>",
+	"collectibleobject-container-cure-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} к скорости созревания при применении к ёмкости</font>",
 
 	"bottle-toofullforrack": "В этой бутылке слишком много жидкости — она прольётся, если положить её на стойку.",
 
@@ -263,6 +283,7 @@
 	"efrecipes:x{0} {1} inserted": "x{0} {1} вставлено",
 	"efrecipes:x{0} {1} leftover": "x{0} {1} осталось",
 	"efrecipes:Extra Nutrients": "Дополнительные питательные вещества",
+	"efrecipes:expanded-food-has-mealsatlossdelay": "<font color=\"lightgreen\">Сытное и питательное. Приостанавливает расход сытости, как домашняя еда.</font>",
 	"efrecipes:- {0} {2} sat, {1} hp": "- {0} {2} насыщ., {1} хп",
 	"efrecipes:- {0} {1} sat": "- {0} {1} насыщ.",
 	"efrecipes:made with ": "сделано с",
@@ -856,5 +877,6 @@
 	"block-sealingwaxbrick-wax-white-hard": "Брикет белого застывшего воска",
 	"block-sealingwaxbrick-wax-yellow-hard": "Брикет жёлтого застывшего воска",
 
-	"blockdesc-sealingwaxbrick-*-*-hard": "Брикеты, созданные хранить то, что гниёт и портится."
+	"blockdesc-sealingwaxbrick-*-*-hard": "Брикеты, созданные хранить то, что гниёт и портится.",
+	"block-handbooktext-sealingwaxbrick": "Когда у вас будет ёмкость с затвердевшим воском, нажмите <hk>Ctrl</hk> + <icon name='rightmousebutton'></icon>, наведя курсор на землю, чтобы высыпать её содержимое и затем собрать его."
 }
