@@ -35,8 +35,12 @@ public class SeasoningProperties
 
     /// <summary>
     /// Nutrition properties that override nutritionPropertiesWhenInMeal.
+    /// 
+    /// Used as a fallback if NutritionPropertiesByRecipeCode is present.
     /// </summary>
     public FoodNutritionProperties? NutritionProperties;
+
+    public Dictionary<string, FoodNutritionProperties>? NutritionPropertiesByRecipeCode;
 
     public void SetIngredientStackSize(ref ItemStack stack)
     {
@@ -343,7 +347,9 @@ public static class BlockMealSeasoningPatch
 
         seasoningProps.SetIngredientStackSize(ref seasoningStack);
 
-        FoodNutritionProperties? seasoningNutritionProps = seasoningProps.NutritionProperties;
+        FoodNutritionProperties? seasoningNutritionProps = null;
+        seasoningProps.NutritionPropertiesByRecipeCode?.TryGetValue(mealStack.Attributes.GetString("recipeCode"), out seasoningNutritionProps);
+        seasoningNutritionProps ??= seasoningProps.NutritionProperties;
         seasoningNutritionProps ??= BlockMeal.GetIngredientStackNutritionProperties(world, seasoningStack, forEntity);
         if (seasoningNutritionProps == null) return;
 

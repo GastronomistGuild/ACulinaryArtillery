@@ -515,16 +515,23 @@ namespace ACulinaryArtillery
 
         // Get Nutrition Properties for a SINGLE STACK
         // SPANG - March 13, 2022
-        public static FoodNutritionProperties[] GetExpandedContentNutritionProperties(IWorldAccessor world, ItemSlot inSlot, ItemStack contentStack, EntityAgent? forEntity, bool mulWithStacksize = false, float nutritionMul = 1f, float healthMul = 1f)
+        public static FoodNutritionProperties[] GetExpandedContentNutritionProperties(IWorldAccessor world, ItemSlot inSlot, ItemStack contentStack, EntityAgent? forEntity, bool mulWithStacksize = false, float nutritionMul = 1f, float healthMul = 1f, bool isSeasoning = false)
         {
             List<FoodNutritionProperties> foodProps = [];
 
             CollectibleObject obj = contentStack.Collectible;
             CombustibleProperties? cprops = obj.GetCombustibleProperties(world, contentStack, null);
             WaterTightContainableProps? liquidProps = BlockLiquidContainerBase.GetContainableProps(contentStack);
-            FoodNutritionProperties? nutriProps;
+            FoodNutritionProperties? nutriProps = null;
 
-            nutriProps = obj.Attributes?["nutritionPropsWhenInMeal"].AsObject<FoodNutritionProperties>();
+            if (isSeasoning && obj.Attributes?["seasoningProps"].AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps)
+            {
+                seasoningProps.NutritionPropertiesByRecipeCode?.TryGetValue(inSlot.Itemstack?.Attributes.GetString("recipeCode") ?? "", out nutriProps);
+                nutriProps ??= seasoningProps.NutritionProperties;
+                if (nutriProps != null) return [nutriProps];
+            }
+
+            nutriProps ??= obj.Attributes?["nutritionPropsWhenInMeal"].AsObject<FoodNutritionProperties>();
             nutriProps ??= cprops?.SmeltedStack?.ResolvedItemstack?.Collectible.GetNutritionProperties(world, cprops.SmeltedStack.ResolvedItemstack, forEntity);
             nutriProps ??= liquidProps?.NutritionPropsPerLitreWhenInMeal;
 

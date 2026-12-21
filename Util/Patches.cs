@@ -1693,7 +1693,7 @@ namespace ACulinaryArtillery
             {
                 seasoningProps.SetIngredientStackSize(ref seasoningStack);
 
-                props = ItemExpandedRawFood.GetExpandedContentNutritionProperties(world, inSlotorFirstSlot, seasoningStack, forEntity, true, nutritionMul, healthMul);
+                props = ItemExpandedRawFood.GetExpandedContentNutritionProperties(world, inSlotorFirstSlot, seasoningStack, forEntity, true, nutritionMul, healthMul, isSeasoning: true);
                 for (int j = 0; j < props.Length; j++)
                 {
                     FoodNutritionProperties prop = props[j];
