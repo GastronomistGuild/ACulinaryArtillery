@@ -1687,7 +1687,8 @@ namespace ACulinaryArtillery
                 }
             }
 
-            if (inSlotorFirstSlot.Itemstack?.Attributes.GetItemstack("seasoning") is ItemStack seasoningStack
+            if (inSlotorFirstSlot.Itemstack?.Attributes?.GetItemstack("seasoning") is ItemStack seasoningStack
+                && seasoningStack.ResolveBlockOrItem(world)
                 && seasoningStack.ItemAttributes?["seasoningProps"].AsObject<SeasoningProperties>() is SeasoningProperties seasoningProps
                 && seasoningStack.ResolveBlockOrItem(world))
             {
