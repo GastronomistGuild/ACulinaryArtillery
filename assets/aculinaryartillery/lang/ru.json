@@ -6,10 +6,10 @@
 	"block-handbooktitle-meathooks": "Стойка для мяса",
 	"block-handbooktext-meathooks": "Используется для <a href=\"handbook://aculinaryartilleryguide\">сушки мяса</a> — процесса, при котором жирные куски мяса хранятся при температуре чуть выше нуля в контролируемой среде. Влага испаряется, высушивая мясо, размягчая его и концентрируя вкус. Это способствует росту плесени на поверхности, которую необходимо срезать перед приготовлением.<br>Удерживая совместимый предмет и нацеливаясь на стойку для мяса, нажмите <icon name='rightmousebutton'></icon>, чтобы повесить предмет.<br><br>Стойка для мяса может удерживать не только мясо, но и другие предметы, такие как <a href=\"handbook://item-cleaver-steel\">тесак</a>, <a href=\"handbook://block-aculinaryartillery:cauldronmini-iron\">маленький казан</a> и <a href=\"handbook://block-aculinaryartillery:saucepan-blue-fired\">кастрюлю</a>.",
 
-	"blockhelp-herbrack-add-one": "Добавить одну",
-	"blockhelp-herbrack-add-bulk": "Добавить несколько",
-	"blockhelp-herbrack-remove-one": "Забрать одну",
-	"blockhelp-herbrack-remove-bulk": "Забрать несколько",
+	"blockhelp-meathooks-add-one": "Добавить одну",
+	"blockhelp-meathooks-add-bulk": "Добавить несколько",
+	"blockhelp-meathooks-remove-one": "Забрать одну",
+	"blockhelp-meathooks-remove-bulk": "Забрать несколько",
 
 	"item-bighook-blackbronze": "Большой крюк из чёрной бронзы",
 	"item-bighook-bismuthbronze": "Большой крюк из висмутовой бронзы",

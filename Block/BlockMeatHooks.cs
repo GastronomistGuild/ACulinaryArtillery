@@ -12,8 +12,8 @@ namespace ACulinaryArtillery
 {
     public class BlockMeatHooks : Block, IContainedMeshSource
     {
-        static WorldInteraction[] interactions = null!;
-        static ItemStack[] meathookable = null!;
+        static WorldInteraction[]? interactions = null;
+        static ItemStack[]? meathookable = null;
 
         public string Wood = "game:plank-oak";
         public string Metal = "aculinaryartillery:bighook-copper";
@@ -37,61 +37,61 @@ namespace ACulinaryArtillery
 
                 interactions = [
                     new()
-                {
-                    ActionLangCode = "aculinaryartillery:blockhelp-meathook-add-one",
-                    MouseButton = EnumMouseButton.Right,
-                    Itemstacks = meathookable,
-                    GetMatchingStacks = (wi, bs, es) =>
                     {
-                        if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return null;
+                        ActionLangCode = "aculinaryartillery:blockhelp-meathooks-add-one",
+                        MouseButton = EnumMouseButton.Right,
+                        Itemstacks = meathookable,
+                        GetMatchingStacks = (wi, bs, es) =>
+                        {
+                            if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return null;
 
-                        ItemSlot slot = be.Inventory[bs.SelectionBoxIndex];
-                        if (slot.Empty) return meathookable;
+                            ItemSlot slot = be.Inventory[bs.SelectionBoxIndex];
+                            if (slot.Empty) return meathookable;
 
-                        int maxStackSize = slot.Itemstack?.ItemAttributes["meatHookStackSize"].AsInt(1) ?? 1;
+                            int maxStackSize = slot.Itemstack?.ItemAttributes["meatHookStackSize"].AsInt(1) ?? 1;
 
-                        return slot.Itemstack?.StackSize < maxStackSize ? [new(slot.Itemstack.Collectible)] : null;
-                    }
-                },
-                new()
-                {
-                    ActionLangCode = "aculinaryartillery:blockhelp-meathook-add-bulk",
-                    MouseButton = EnumMouseButton.Right,
-                    Itemstacks = meathookable,
-                    HotKeyCode = "ctrl",
-                    GetMatchingStacks = (wi, bs, es) =>
+                            return slot.Itemstack?.StackSize < maxStackSize ? [new(slot.Itemstack.Collectible)] : null;
+                        }
+                    },
+                    new()
                     {
-                        if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return null;
+                        ActionLangCode = "aculinaryartillery:blockhelp-meathooks-add-bulk",
+                        MouseButton = EnumMouseButton.Right,
+                        Itemstacks = meathookable,
+                        HotKeyCode = "ctrl",
+                        GetMatchingStacks = (wi, bs, es) =>
+                        {
+                            if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return null;
 
-                        ItemSlot slot = be.Inventory[bs.SelectionBoxIndex];
-                        if (slot.Empty) return meathookable;
+                            ItemSlot slot = be.Inventory[bs.SelectionBoxIndex];
+                            if (slot.Empty) return meathookable;
 
-                        int maxStackSize = slot.Itemstack?.ItemAttributes["meatHookStackSize"].AsInt(1) ?? 1;
+                            int maxStackSize = slot.Itemstack?.ItemAttributes["meatHookStackSize"].AsInt(1) ?? 1;
 
-                        return slot.Itemstack?.StackSize < maxStackSize ? [new(slot.Itemstack.Collectible)] : null;
+                            return slot.Itemstack?.StackSize < maxStackSize ? [new(slot.Itemstack.Collectible)] : null;
+                        }
+                    },
+                    new()
+                    {
+                        ActionLangCode = "aculinaryartillery:blockhelp-meathooks-remove-one",
+                        MouseButton = EnumMouseButton.Right,
+                        RequireFreeHand = true,
+                        ShouldApply = (wi, bs, es) => {
+                            if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return false;
+                            return !be.Inventory[bs.SelectionBoxIndex].Empty;
+                        }
+                    },
+                    new()
+                    {
+                        ActionLangCode = "aculinaryartillery:blockhelp-meathooks-remove-bulk",
+                        MouseButton = EnumMouseButton.Right,
+                        RequireFreeHand = true,
+                        HotKeyCode = "ctrl",
+                        ShouldApply = (wi, bs, es) => {
+                            if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return false;
+                            return !be.Inventory[bs.SelectionBoxIndex].Empty;
+                        }
                     }
-                },
-                new()
-                {
-                    ActionLangCode = "aculinaryartillery:blockhelp-meathook-remove-one",
-                    MouseButton = EnumMouseButton.Right,
-                    RequireFreeHand = true,
-                    ShouldApply = (wi, bs, es) => {
-                        if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return false;
-                        return !be.Inventory[bs.SelectionBoxIndex].Empty;
-                    }
-                },
-                new()
-                {
-                    ActionLangCode = "aculinaryartillery:blockhelp-meathook-remove-bulk",
-                    MouseButton = EnumMouseButton.Right,
-                    RequireFreeHand = true,
-                    HotKeyCode = "ctrl",
-                    ShouldApply = (wi, bs, es) => {
-                        if (api.World.BlockAccessor.GetBlockEntity<BlockEntityMeatHooks>(bs.Position) is not BlockEntityMeatHooks be) return false;
-                        return !be.Inventory[bs.SelectionBoxIndex].Empty;
-                    }
-                }
                 ];
             }
         }
@@ -251,6 +251,11 @@ namespace ACulinaryArtillery
                 ? Lang.Get("aculinaryartillery:blockdesc-meathooks-legacy")
                 : Lang.Get("aculinaryartillery:blockdesc-meathooks");
             return output;
+        }
+
+        public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer)
+        {
+            return interactions!;
         }
     }
 }
