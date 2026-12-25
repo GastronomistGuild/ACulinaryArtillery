@@ -94,11 +94,6 @@ namespace ACulinaryArtillery
             GuiDialogTransformEditor.extraTransforms.Add(meatHookTransformConfig);
         }
 
-        private void updateClientConfig(ACulinaryArtilleryConfig config)
-        {
-            ACulinaryArtilleryConfig.Current = config;
-        }
-
         public override void StartServerSide(ICoreServerAPI api)
         {
             sapi = api;
