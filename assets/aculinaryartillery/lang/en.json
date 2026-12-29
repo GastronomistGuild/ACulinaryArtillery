@@ -5,12 +5,10 @@
   "blockdesc-meathooks": "Best placed somewhere cold and dry - sealed in stone.",
   "block-handbooktitle-meathooks": "Meat Rack",
   "block-handbooktext-meathooks": "Used to <a href=\"handbook://aculinaryartilleryguide\">dry age</a> meat, a process by which fatty cuts of meat are stored near freezing temperatures in climate-controlled environments. Moisture evaporates, desiccating the meat, tenderizing it and concentrating the flavor. This promotes the growth of mold on the external surface, which must be trimmed off before cooking.<br>When holding a compatible item and targeting the meat rack, click <icon name='rightmousebutton'></icon> to hang your item.<br><br>The meat rack can hold items besides meat, such as the <a href=\"handbook://item-cleaver-steel\">cleaver</a>, <a href=\"handbook://block-aculinaryartillery:cauldronmini-iron\">small cauldron</a>, and <a href=\"handbook://block-aculinaryartillery:saucepan-blue-fired\">saucepan</a>.",
-
-  "blockhelp-herbrack-add-one": "Add one",
-	"blockhelp-herbrack-add-bulk": "Add many",
-	"blockhelp-herbrack-remove-one": "Remove one",
-	"blockhelp-herbrack-remove-bulk": "Remove many",
-
+  "blockhelp-meathooks-add-one": "Add one",
+  "blockhelp-meathooks-add-bulk": "Add many",
+  "blockhelp-meathooks-remove-one": "Remove one",
+  "blockhelp-meathooks-remove-bulk": "Remove many",
   "item-bighook-blackbronze": "Large hook (black bronze)",
   "item-bighook-bismuthbronze": "Large hook (bismuth bronze)",
   "item-bighook-brass": "Large hook (brass)",
@@ -22,7 +20,6 @@
   "itemdesc-bighook-*": "It's lonely without its friends...",
   "item-handbooktitle-bighook": "Large Hook",
   "item-handbooktext-bighook": "Hasn't a bowtorn thrown one of these at you before? Either way, this isn't useful on its own.",
-  
   "block-bighookmold-blue-fired": "Earthy brown ceramic hook mold",
   "block-bighookmold-earthyorange-fired": "Earthy orange ceramic hook mold",
   "block-bighookmold-black-fired": "Black ceramic hook mold",
@@ -36,18 +33,16 @@
   "block-bighookmold-blue-raw": "Raw blue clay hook mold",
   "block-bighookmold-red-raw": "Raw red clay hook mold",
   "block-bighookmold-fire-raw": "Raw fire clay hook mold",
-
-  "block-poweredmixingbowl-*" : "Powered mixing bowl",
+  "block-poweredmixingbowl-*": "Powered mixing bowl",
   "blockdesc-poweredmixingbowl-*": "Creation, distilled into a bowl - powered by locomotion.",
   "block-handbooktitle-poweredmixingbowl": "Powered Mixing Bowl",
   "block-handbooktext-poweredmixingbowl": "Used for <a href=\"handbook://kneadingmixingguide\">kneading and mixing</a> food, the mixing bowl is crucial for making complex culinary creations.<br>This type can be powered by placing an axle underneath it.",
-
-  "block-spile-copper-*" : "Copper spile",
-  "block-spile-brass-*" : "Brass spile",
-  "block-spile-tinbronze-*" : "Tin bronze spile",
-  "block-spile-bismuthbronze-*" : "Bismuth bronze spile",
-  "block-spile-blackbronze-*" : "Black bronze spile",
-  "block-spile-titanium-*" : "Titanium spile",
+  "block-spile-copper-*": "Copper spile",
+  "block-spile-brass-*": "Brass spile",
+  "block-spile-tinbronze-*": "Tin bronze spile",
+  "block-spile-bismuthbronze-*": "Bismuth bronze spile",
+  "block-spile-blackbronze-*": "Black bronze spile",
+  "block-spile-titanium-*": "Titanium spile",
   "block-spile-steel-*": "Steel spile",
   "blockdesc-spile": "Gently siphon the liquid nectar from the trees around you.",
   "spile-produces": "Produces {0}.",
@@ -61,42 +56,37 @@
   "game:placefailure-notspileable-other": "Spiles can only be placed on trees.",
   "block-handbooktitle-spile": "Metal Spile",
   "block-handbooktext-spile": "A metal peg that broaches liquid from various trees. Tapping a tree creates a small wound in the bark that allows sap to flow like blood, albeit slowly. Whether or not a tree produces liquid depends on the local temperature. Trees produce more sap, gum, or nectar at the beginning and end of their tapping seasons, while the changes in weather stimulate the movement of sap. To find the production temperature for a tree product, see its handbook page.",
-
   "game:blockhelp-cheese-shear": "Shear off coating",
   "cheesemaking-notenoughliquid": "Need at least {0} litres to create a bundle of this liquid",
-
   "meal-seasoningtext-seasonedwith": "Seasoned with {0}",
-	"meal-seasoned": "<font color=\"#84ff84\">{0}</font>",
-	"cant-season-sealed-crock": "Can't season meals inside of a sealed crock",
-	"not-enough-seasoning-singular": "Need {0} of this seasoning for 1 meal",
-	"not-enough-seasoning-plural": "Need {0} of this seasoning for {1} meals",
-	"not-enough-seasoning-liquid-singular": "Need {0}L of this seasoning for 1 meal",
-	"not-enough-seasoning-liquid-plural": "Need {0}L of this seasoning for {1} meals",
-	"cant-mix-seasonings": "Can't mix meals with different seasonings",
-	"seasoning-wrong-recipe": "Can't season {0} with {1}",
-	"seasoning-cant-transfer-liquid": "Can't use liquid from this container",
-
-  "block-saucepan-blue-fired" : "Earthy brown ceramic saucepan",
-  "block-saucepan-earthyorange-fired" : "Earthy orange ceramic saucepan",
-  "block-saucepan-black-fired" : "Black ceramic saucepan",
-  "block-saucepan-brown-fired" : "Brown ceramic saucepan",
-  "block-saucepan-cream-fired" : "Cream ceramic saucepan",
-  "block-saucepan-fire-fired" : "Fireclay ceramic saucepan",
-  "block-saucepan-gray-fired" : "Gray ceramic saucepan",
-  "block-saucepan-orange-fired" : "Orange ceramic saucepan",
-  "block-saucepan-red-fired" : "Red ceramic saucepan",
-  "block-saucepan-tan-fired" : "Tan ceramic saucepan",
-  "block-saucepan-blue-raw" : "Raw blue clay saucepan",
-  "block-saucepan-red-raw" : "Raw red clay saucepan",
-  "block-saucepan-fire-raw" : "Raw fire clay saucepan",
+  "meal-seasoned": "<font color=\"#84ff84\">{0}</font>",
+  "cant-season-sealed-crock": "Can't season meals inside of a sealed crock",
+  "not-enough-seasoning-singular": "Need {0} of this seasoning for 1 meal",
+  "not-enough-seasoning-plural": "Need {0} of this seasoning for {1} meals",
+  "not-enough-seasoning-liquid-singular": "Need {0}L of this seasoning for 1 meal",
+  "not-enough-seasoning-liquid-plural": "Need {0}L of this seasoning for {1} meals",
+  "cant-mix-seasonings": "Can't mix meals with different seasonings",
+  "seasoning-wrong-recipe": "Can't season {0} with {1}",
+  "seasoning-cant-transfer-liquid": "Can't use liquid from this container",
+  "block-saucepan-blue-fired": "Earthy brown ceramic saucepan",
+  "block-saucepan-earthyorange-fired": "Earthy orange ceramic saucepan",
+  "block-saucepan-black-fired": "Black ceramic saucepan",
+  "block-saucepan-brown-fired": "Brown ceramic saucepan",
+  "block-saucepan-cream-fired": "Cream ceramic saucepan",
+  "block-saucepan-fire-fired": "Fireclay ceramic saucepan",
+  "block-saucepan-gray-fired": "Gray ceramic saucepan",
+  "block-saucepan-orange-fired": "Orange ceramic saucepan",
+  "block-saucepan-red-fired": "Red ceramic saucepan",
+  "block-saucepan-tan-fired": "Tan ceramic saucepan",
+  "block-saucepan-blue-raw": "Raw blue clay saucepan",
+  "block-saucepan-red-raw": "Raw red clay saucepan",
+  "block-saucepan-fire-raw": "Raw fire clay saucepan",
   "blockdesc-saucepan-*-fired": "This will keep your liquids safe... for a time.",
   "blockdesc-saucepan-*-raw": "Could probably use some heat.",
   "block-handbooktitle-saucepan": "Ceramic Saucepan",
   "block-handbooktext-saucepan": "The first step in <a href=\"handbook://simmeringguide\">simmering</a> food, the saucepan boils ingredients into new items by cooking a liquid (and perhaps some solids) over heat for a long period of time. They excel at cooking basic ingredients without burning them like an oven can, if left unattended - a boiled slice of meat will never burn.<br>Try hanging one from the <a href=\"handbook://block-aculinaryartillery:meathooks-ebony-tinbronze-east\">meat rack</a>!",
-  
   "blockhelp-open": "Open lid",
   "blockhelp-close": "Close lid",
-
   "game:block-jug-blue-corked": "Stopped earthy brown ceramic jug",
   "game:block-jug-earthyorange-corked": "Stopped earthy orange ceramic jug",
   "game:block-jug-black-corked": "Stopped black ceramic jug",
@@ -107,7 +97,6 @@
   "game:block-jug-orange-corked": "Stopped orange ceramic jug",
   "game:block-jug-red-corked": "Stopped red ceramic jug",
   "game:block-jug-tan-corked": "Stopped tan ceramic jug",
-
   "game:block-jug-blue-waxed": "Wax-sealed earthy brown ceramic jug",
   "game:block-jug-earthyorange-waxed": "Wax-sealed earthy orange ceramic jug",
   "game:block-jug-black-waxed": "Wax-sealed black ceramic jug",
@@ -118,7 +107,6 @@
   "game:block-jug-orange-waxed": "Wax-sealed oange ceramic jug",
   "game:block-jug-red-waxed": "Wax-sealed red ceramic jug",
   "game:block-jug-tan-waxed": "Wax-sealed tan ceramic jug",
-
   "block-bottle-clay-blue-fired": "Earthy brown ceramic bottle",
   "block-bottle-clay-earthyorange-fired": "Earthy orange ceramic bottle",
   "block-bottle-clay-black-fired": "Black ceramic bottle",
@@ -143,7 +131,6 @@
   "block-bottle-glass-vintage-fired": "Vintage glass bottle",
   "block-bottle-glass-violet-fired": "Violet glass bottle",
   "block-bottle-glass-yellow-fired": "Yellow glass bottle",
-
   "block-bottle-clay-blue-corked": "Stopped earthy brown ceramic bottle",
   "block-bottle-clay-earthyorange-corked": "Stopped earthy orange ceramic bottle",
   "block-bottle-clay-black-corked": "Stopped black ceramic bottle",
@@ -165,7 +152,6 @@
   "block-bottle-glass-vintage-corked": "Stopped vintage glass bottle",
   "block-bottle-glass-violet-corked": "Stopped violet glass bottle",
   "block-bottle-glass-yellow-corked": "Stopped yellow glass bottle",
-
   "block-bottle-clay-blue-waxed": "Wax-sealed earthy brown ceramic bottle",
   "block-bottle-clay-earthyorange-waxed": "Wax-sealed earthy orange ceramic bottle",
   "block-bottle-clay-black-waxed": "Wax-sealed black ceramic bottle",
@@ -187,24 +173,19 @@
   "block-bottle-glass-vintage-waxed": "Wax-sealed vintage glass bottle",
   "block-bottle-glass-violet-waxed": "Wax-sealed violet glass bottle",
   "block-bottle-glass-yellow-waxed": "Wax-sealed yellow glass bottle",
-
   "blockdesc-bottle-*-raw": "Could probably use some heat.",
   "blockdesc-bottle-*-fired": "An empty bottle becomes desperate for purpose.",
   "mountfailure-transparentstopper": "Glass stoppers are too fragile for travel.",
   "block-handbooktitle-bottle": "Bottle",
   "block-handbooktext-bottle": "A narrow-necked container used for storing and preserving liquids. When combined with a high-quality stopper, such as a <a href=\"handbook://item-aculinaryartillery:stopper-bark-cork\">cork</a>, the aging of liquids becomes possible. Liquids placed into a bottle spoil at a slightly slower rate, but stoppering the bottle greatly extends the shelf life of any liquid inside it.<br>Stoppers made from oak cork are superior to all other stoppers, due to their ability to expand inside of the bottle.<br><br><strong>HOW TO CORK</strong><br>To cork an empty bottle, drag a cork onto the bottle's inventory slot, or press <hk>Shift</hk> + <icon name='rightmousebutton'></icon> while holding a cork in your off-hand and an open bottle in your main hand.<br>To uncork a bottle, equip it and click <icon name='rightmousebutton'></icon> while not targeting any blocks.",
-
   "liquid-container-perish-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} perish rate</font>",
   "liquid-container-cure-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} cure rate</font>",
   "liquid-container-fulloffhandslot": "You must have an empty offhand slot to open a container.",
   "liquid-container-nooffhandknife": "You must hold a knife in your offhand slot to unseal a container",
   "not-enough-liquid-wax": "Need {0}L of this liquid to seal a container.",
-
   "collectibleobject-perish-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} perish rate when applied to a container</font>",
   "collectibleobject-container-cure-rate-desc": "<font color=\"lightgreen\">{p0:0.#x||#.#x} cure rate when applied to a container</font>",
-
   "bottle-toofullforrack": "There's too much liquid in this bottle. It would spill if you put it on the rack.",
-
   "item-stopper-bark-cork": "Cork stopper",
   "item-stopper-wood-aged": "Aged stopper",
   "item-stopper-wood-acacia": "Acacia stopper",
@@ -266,47 +247,41 @@
   "block-handbooktitle-woodstopper": "Wooden Stopper",
   "block-handbooktext-woodstopper": "These are inserted into a bottle or jug to act as a seal and preserve liquids for extended periods of time. Created from the interior of trees, these stoppers are easy to make but seal less efficiently than cork, ceramic, or metal. A mediocre stopper.<br><br><strong>HOW TO CORK</strong><br>To cork an empty bottle, drag a cork onto the bottle's inventory slot, or press <hk>Shift</hk>+<icon name='rightmousebutton'></icon> while holding a cork in your off-hand and an open bottle in your main hand.<br>To uncork a bottle, equip it and click <icon name='rightmousebutton'></icon> while not targeting any blocks.",
   "blockdesc-stopper-*": "Time to put a stop to the world's slow decay.",
-
   "item-bark-oak-dry": "Oak bark",
   "item-bark-oak-boiled": "Boiled oak bark",
   "item-handbooktitle-bark": "Oak bark",
   "item-handbooktext-bark": "After bark is separated from an oak tree, it is boiled to sterilize and soften it. During this cleaning process, the bark is made easier to work with and can be cut into workable <a href=\"handbook://item-aculinaryartillery:stopper-bark-cork\">cork</a> pieces.",
-
   "game:blockhelp-oven-take": "Take",
   "game:ovenerror-notfuel": "Need to add fuel first",
   "game:ovenerror-toocold": "Can't bake in a cold oven",
   "game:ovenerror-notenoughspace": "Oven is full",
   "game:ovenerror-nonmatchingfuel": "Can't mix fuel types",
-
-  "efrecipes:Will make {0}" : "Will make {0}",
-  "efrecipes:Squeezing x{0} {1}" : "Squeezing x{0} {1}",
-  "efrecipes:x{0} {1} inserted" : "x{0} {1} inserted",
-  "efrecipes:x{0} {1} leftover" : "x{0} {1} leftover",
-  "efrecipes:Extra Nutrients" : "Extra nutrients",
+  "efrecipes:Will make {0}": "Will make {0}",
+  "efrecipes:Squeezing x{0} {1}": "Squeezing x{0} {1}",
+  "efrecipes:x{0} {1} inserted": "x{0} {1} inserted",
+  "efrecipes:x{0} {1} leftover": "x{0} {1} leftover",
+  "efrecipes:Extra Nutrients": "Extra nutrients",
   "efrecipes:expanded-food-has-mealsatlossdelay": "<font color=\"lightgreen\">Hearty and filling. Pauses satiety drain like a home-cooked meal.</font>",
-  "efrecipes:- {0} {2} sat, {1} hp" : "- {0} {2} sat, {1} hp",
-  "efrecipes:- {0} {1} sat" : "- {0} {1} sat",
-  "efrecipes:made with " : "made with ",
-  "efrecipes:and " : " and ",
+  "efrecipes:- {0} {2} sat, {1} hp": "- {0} {2} sat, {1} hp",
+  "efrecipes:- {0} {1} sat": "- {0} {1} sat",
+  "efrecipes:made with ": "made with ",
+  "efrecipes:and ": " and ",
   "efrecipes:Made with ": "Made with ",
   "efrecipes:Squeezing x{0} {1} for {2} hours": "Squeezing x{0} {1} for {2} hours",
-
-  "...kneading the dough." : "...kneading the dough.",
-  "mixingbowl-dialogtitle" : "Mixing bowl",
-  "poweredmixingbowl-dialogtitle" : "Powered mixing bowl",
-  "The chef and the apprentice..." : "The chef and the apprentice...",
-  "The butter and the bread..." : "Kneading the dough, letting it rise...",
-  "The syrup and lard..." : "A gentle simmer, then rolling boil...",
-  "blockhelp-screwpress-rightclick" : "Add item",
-  "blockhelp-screwpress-shiftrightclick" : "Add item x5",
-  "blockhelp-screwpress-liquid" : "Remove liquid",
-  "blockhelp-screwpress-crush" : "Crush contents",
+  "...kneading the dough.": "...kneading the dough.",
+  "mixingbowl-dialogtitle": "Mixing bowl",
+  "poweredmixingbowl-dialogtitle": "Powered mixing bowl",
+  "The chef and the apprentice...": "The chef and the apprentice...",
+  "The butter and the bread...": "Kneading the dough, letting it rise...",
+  "The syrup and lard...": "A gentle simmer, then rolling boil...",
+  "blockhelp-screwpress-rightclick": "Add item",
+  "blockhelp-screwpress-shiftrightclick": "Add item x5",
+  "blockhelp-screwpress-liquid": "Remove liquid",
+  "blockhelp-screwpress-crush": "Crush contents",
   "blockhelp-mixingbowl-mix": "Mix",
-
   "(Locked) ": "(Locked) ",
   "blockhelp-mixingbowl-autolock": "Lock",
   "blockhelp-mixingbowl-autounlock": "Unlock",
-
   "block-mixingbowl-blue": "Earthy brown ceramic mixing bowl",
   "block-mixingbowl-earthyorange": "Earthy orange ceramic mixing bowl",
   "block-mixingbowl-black": "Black ceramic mixing bowl",
@@ -320,9 +295,7 @@
   "blockdesc-mixingbowl-*": "Creation, distilled into a bowl - powered by weary hands.",
   "block-handbooktitle-mixingbowl": "Mixing Bowl",
   "block-handbooktext-mixingbowl": "Used for <a href=\"handbook://kneadingmixingguide\">kneading and mixing</a> food, the mixing bowl is crucial for making complex culinary creations.",
-
   "aculinaryartillery:Liquid Info:": "Liquid info:",
-
   "block-cauldron-copper": "Copper cauldron",
   "block-cauldron-tinbronze": "Tin bronze cauldron",
   "block-cauldron-bismuthbronze": "Bismuth bronze cauldron",
@@ -333,7 +306,6 @@
   "blockdesc-cauldron-*": "Double-sized, for boiling trouble...",
   "block-handbooktitle-cauldron": "Metal Cauldron",
   "block-handbooktext-cauldron": "An advanced <a href=\"handbook://simmeringguide\">simmering</a> instrument, the cauldron holds more than any other. For boiling or frying food en masse, accept no substitutions.",
-
   "block-cauldronminimold-blue-fired": "Earthy brown ceramic small cauldron mold",
   "block-cauldronminimold-earthyorange-fired": "Earthy orange ceramic small cauldron mold",
   "block-cauldronminimold-black-fired": "Black ceramic small cauldron mold",
@@ -347,7 +319,6 @@
   "block-cauldronminimold-blue-raw": "Raw blue clay small cauldron mold",
   "block-cauldronminimold-red-raw": "Raw red clay small cauldron mold",
   "block-cauldronminimold-fire-raw": "Raw fire clay small cauldron mold",
-
   "block-cauldronmini-copper": "Small copper cauldron",
   "block-cauldronmini-tinbronze": "Small tin bronze cauldron",
   "block-cauldronmini-bismuthbronze": "Small bismuth bronze cauldron",
@@ -358,7 +329,6 @@
   "blockdesc-cauldronmini-*": "Fires burn and the cauldrons bubble...",
   "block-handbooktitle-cauldronmini": "Small Metal Cauldron",
   "block-handbooktext-cauldronmini": "The intermediary <a href=\"handbook://simmeringguide\">simmering</a> instrument, small cauldrons are a step up from saucepans, but less greedy than a full-sized cauldron.<br>These may be hung from the <a href=\"handbook://block-aculinaryartillery:meathooks-ebony-tinbronze-east\">meat rack</a>.",
-
   "item-rollingpin-acacia": "Acacia rolling pin",
   "item-rollingpin-aged": "Aged rolling pin",
   "item-rollingpin-baldcypress": "Bald cypress rolling pin",
@@ -387,7 +357,6 @@
   "itemdesc-rollingpin-steel": "For smashing things that <i>really</i> deserve it.",
   "item-handbooktitle-rollingpin": "Rolling Pin",
   "item-handbooktext-rollingpin": "A cylindrical utensil used for flattening and shaping ingredients, primarily dough. The handles are made from the same piece of material used for the roller, so they do not rotate when in use; this offers greater precision over how much pressure is used when flattening. This also helps keep the roller in place when hitting a drifter in the face.",
-
   "blockdesc-bottlerack-*-*": "Break this block to update it to the new version. This legacy block will be removed in a future update.",
   "block-bottlerack-single": "{0} bottle rack",
   "block-bottlerack-double": "{0}-{1} bottle rack",
@@ -400,7 +369,6 @@
   "block-handbooktext-bottlerack": "Essential for liquid storage and presentation, the bottle rack can store up to 16 bottles at once and is the ideal implement for making fine wines and spirits. The bottles are stored horizontally, which prevents the stopper from drying out and allowing air to spoil the liquid via oxidation while keeping the bottles easily accessible. Best utilized in a cellar, away from temperature fluctuations. ",
   "block-handbooktitle-bottlerackcorner": "Bottle Rack (corner)",
   "block-handbooktext-bottlerackcorner": "Essential for liquid storage and presentation, the bottle rack can store up to 16 bottles at once and is the ideal implement for making fine wines and spirits. The bottles are stored horizontally, which prevents the stopper from drying out and allowing air to spoil the liquid via oxidation while keeping the bottles easily accessible. Best utilized in a cellar, away from temperature fluctuations. ",
-
   "bottlerack-woodname-game:plank-aged": "Aged wood",
   "bottlerack-woodname-game:plank-veryaged": "Very aged wood",
   "bottlerack-woodname-game:plank-birch": "Birch",
@@ -415,7 +383,6 @@
   "bottlerack-woodname-game:plank-ebony": "Ebony",
   "bottlerack-woodname-game:plank-walnut": "Walnut",
   "bottlerack-woodname-game:plank-purpleheart": "Purpleheart",
-
   "bottlerack-woodname-bdtree:plank-ash": "Ash",
   "bottlerack-woodname-bdtree:plank-azobe": "Ironwood",
   "bottlerack-woodname-bdtree:plank-banyan": "Banyan",
@@ -458,7 +425,6 @@
   "bottlerack-woodname-bdtree:plank-umnini": "Umgolotl",
   "bottlerack-woodname-bdtree:plank-willow": "Willow",
   "bottlerack-woodname-bdtree:plank-yew": "Yew",
-
   "bottlerack-woodname-wildcrafttree:plank-cedar": "Cedar pine",
   "bottlerack-woodname-wildcrafttree:plank-fir": "Fir",
   "bottlerack-woodname-wildcrafttree:plank-spruce": "Spruce",
@@ -503,7 +469,6 @@
   "bottlerack-woodname-wildcrafttree:plank-charred": "Charred wood",
   "bottlerack-woodname-wildcrafttree:plank-chlorociboria": "Chlorociboria-dyed wood",
   "bottlerack-woodname-wildcrafttree:plank-petrified": "Petrified wood",
-
   "bottlerack-woodname-floralzonescaperegion:plank-afrocarpusfalcatus": "Common yellowwood",
   "bottlerack-woodname-floralzonescaperegion:plank-ocoteabullata": "Black stinkwood",
   "bottlerack-woodname-floralzonescaperegion:plank-searsialancea": "Karee",
@@ -517,23 +482,18 @@
   "bottlerack-woodname-floralzonesneozeylandicregion:plank-nothofagusmenziesii": "Tawhai",
   "bottlerack-woodname-floralzonesneozeylandicregion:plank-podocarpustotara": "Totara",
   "bottlerack-woodname-floralzonesneozeylandicregion:plank-araucariaheterophylla": "Norfolk island pine",
-
   "heldhelp-drink": "Drink",
   "heldhelp-stopper": "Insert stopper",
   "heldhelp-unstopper": "Remove stopper",
   "heldhelp-seal": "Seal",
   "heldhelp-unseal": "Unseal",
-
   "game:tabname-aculinaryartillery": "A Culinary Artillery",
-
   "game:heldhelp-crack": "Crack (partial)",
   "game:heldhelp-crack2": "Crack (full)",
-
   "item-eggshell": "Egg shells",
   "itemdesc-eggshell": "Feed to animals... or the earth.",
   "item-handbooktitle-eggshell": "Egg Shells",
   "item-handbooktext-eggshell": "Primarily made of calcium, egg shells contain trace amounts of phosphorus and magnesium, as well as a host of other minerals. They have a variety of uses ranging from gardening fertilizer to animal feed, and are a valuable byproduct that should be regularly utilized.",
-  
   "item-eggyolkportion-chicken": "Chicken egg yolk portion",
   "game:recipeingredient-item-eggyolkportion-chicken": "chicken egg yolk",
   "recipeingredient-item-eggyolkportion-chicken-insturmentalcase": "chicken egg yolk",
@@ -543,7 +503,6 @@
   "game:meal-ingredient-stew-secondary-eggyolkportion-chicken": "chicken egg",
   "game:meal-ingredient-soup-primary-eggyolkportion-chicken": "chicken egg",
   "game:meal-ingredient-soup-secondary-eggyolkportion-chicken": "chicken egg",
-
   "item-eggyolkportion-pheasant": "Pheasant egg yolk portion",
   "game:recipeingredient-item-eggyolkportion-pheasant": "pheasant egg yolk",
   "recipeingredient-item-eggyolkportion-pheasant-insturmentalcase": "pheasant egg yolk",
@@ -553,7 +512,6 @@
   "game:meal-ingredient-stew-secondary-eggyolkportion-pheasant": "pheasant egg",
   "game:meal-ingredient-soup-primary-eggyolkportion-pheasant": "pheasant egg",
   "game:meal-ingredient-soup-secondary-eggyolkportion-pheasant": "pheasant egg",
-
   "item-eggyolkportion-goldenpheasant": "Golden pheasant egg yolk portion",
   "game:recipeingredient-item-eggyolkportion-goldenpheasant": "golden pheasant egg yolk",
   "recipeingredient-item-eggyolkportion-goldenpheasant-insturmentalcase": "golden pheasant egg yolk",
@@ -563,7 +521,6 @@
   "game:meal-ingredient-stew-secondary-eggyolkportion-goldenpheasant": "golden pheasant egg",
   "game:meal-ingredient-soup-primary-eggyolkportion-goldenpheasant": "golden pheasant egg",
   "game:meal-ingredient-soup-secondary-eggyolkportion-goldenpheasant": "golden pheasant egg",
-
   "item-eggyolkportion-capercaillie": "Capercaillie egg yolk portion",
   "game:recipeingredient-item-eggyolkportion-capercaillie": "capercaillie egg yolk",
   "recipeingredient-item-eggyolkportion-capercaillie-insturmentalcase": "capercaillie egg yolk",
@@ -573,11 +530,9 @@
   "game:meal-ingredient-stew-secondary-eggyolkportion-capercaillie": "capercaillie egg",
   "game:meal-ingredient-soup-primary-eggyolkportion-capercaillie": "capercaillie egg",
   "game:meal-ingredient-soup-secondary-eggyolkportion-capercaillie": "capercaillie egg",
-
   "itemdesc-eggyolkportion-*": "One half of an unfertilized life form.",
   "item-handbooktitle-eggyolkportion": "Egg Yolk",
   "item-handbooktext-eggyolkportion": "The most nutritious part of an egg, the main function of yolk is to supply food for the developing embryo. The high protein and lipid content makes egg yolk vital for adding richness and flavor to many foods. Their emulsifying qualities also help bind ingredients and retain moisture - critical for baking and sauce-making.",
-  
   "item-eggwhiteportion": "Egg white portion",
   "game:recipeingredient-item-eggwhiteportion": "egg white",
   "recipeingredient-item-eggwhiteportion-insturmentalcase": "egg white",
@@ -588,7 +543,6 @@
   "itemdesc-eggwhiteportion": "Another half of an unfertilized life form.",
   "item-handbooktitle-eggwhiteportion": "Egg White",
   "item-handbooktext-eggwhiteportion": "Its primary purpose is to protect the egg yolk within and provide additional vitamins and protein that the yolk does not. The ratio of water to protein makes egg whites excellent for creating foams and clarifying other liquids, such as broth and alcohol.",
-
   "item-eggyolk-chicken": "Cracked Chicken Egg",
   "item-eggyolk-pheasant": "Cracked Pheasant Egg",
   "item-eggyolk-goldenpheasant": "Cracked Golden Pheasant Egg",
@@ -596,7 +550,6 @@
   "itemdesc-eggyolk-*": "Better hurry up and pour the yolk out, before it's too late!",
   "item-handbooktitle-eggyolk": "Cracked Egg",
   "item-handbooktext-eggyolk": "This is an egg that you've partially cracked, keeping the egg yolk held inside the shell. Is this what the world is like now?",
-
   "item-eggyolkfullportion-chicken": "Liquid chicken egg portion",
   "game:recipeingredient-item-eggyolkfullportion-chicken": "liquid chicken egg",
   "recipeingredient-item-eggyolkfullportion-chicken-insturmentalcase": "liquid chicken egg",
@@ -606,7 +559,6 @@
   "game:meal-ingredient-stew-secondary-eggyolkfullportion-chicken": "chicken egg",
   "game:meal-ingredient-soup-primary-eggyolkfullportion-chicken": "chicken egg",
   "game:meal-ingredient-soup-secondary-eggyolkfullportion-chicken": "chicken egg",
-
   "item-eggyolkfullportion-pheasant": "Liquid pheasant egg portion",
   "game:recipeingredient-item-eggyolkfullportion-pheasant": "liquid pheasant egg",
   "recipeingredient-item-eggyolkfullportion-pheasant-insturmentalcase": "liquid pheasant egg",
@@ -616,7 +568,6 @@
   "game:meal-ingredient-stew-secondary-eggyolkfullportion-pheasant": "pheasant egg",
   "game:meal-ingredient-soup-primary-eggyolkfullportion-pheasant": "pheasant egg",
   "game:meal-ingredient-soup-secondary-eggyolkfullportion-pheasant": "pheasant egg",
-
   "item-eggyolkfullportion-goldenpheasant": "Liquid golden pheasant egg portion",
   "game:recipeingredient-item-eggyolkfullportion-goldenpheasant": "liquid golden pheasant egg",
   "recipeingredient-item-eggyolkfullportion-goldenpheasant-insturmentalcase": "liquid golden pheasant egg",
@@ -626,7 +577,6 @@
   "game:meal-ingredient-stew-secondary-eggyolkfullportion-goldenpheasant": "golden pheasant egg",
   "game:meal-ingredient-soup-primary-eggyolkfullportion-goldenpheasant": "golden pheasant egg",
   "game:meal-ingredient-soup-secondary-eggyolkfullportion-goldenpheasant": "golden pheasant egg",
-
   "item-eggyolkfullportion-capercaillie": "Liquid capercaillie egg portion",
   "game:recipeingredient-item-eggyolkfullportion-capercaillie": "liquid capercaillie egg",
   "recipeingredient-item-eggyolkfullportion-capercaillie-insturmentalcase": "liquid capercaillie egg",
@@ -636,36 +586,27 @@
   "game:meal-ingredient-stew-secondary-eggyolkfullportion-capercaillie": "capercaillie egg",
   "game:meal-ingredient-soup-primary-eggyolkfullportion-capercaillie": "capercaillie egg",
   "game:meal-ingredient-soup-secondary-eggyolkfullportion-capercaillie": "capercaillie egg",
-
   "itemdesc-eggyolkfullportion-*": "A wholly unfertilized life form. You'll put it to good use.",
   "item-handbooktitle-eggyolkfullportion": "Liquid Egg",
   "item-handbooktext-eggyolkfullportion": "Who needs fancy techniques like 'emulsification' and 'clarification' when you can just utilize the humble egg's full might? An entire egg mostly serves the same functions as its individual components (aside from their more delicate uses), but with an undiluted amount of protein. Wild animals go crazy for this stuff.",
-
   "aculinaryartilleryguide-title": "A Culinary Artillery: Cooking 100 - Your Tools",
   "aculinaryartilleryguide-text": "<strong>A Culinary Artillery: Cooking 100 - Your Tools</strong><br><i>The font of creation</i><br><br><strong>Introduction</strong><br>This mod adds a variety of cooking utensils and mechanics that don't do anything on their own but require another mod such as Expanded Foods in order to fully utilize. This mod is ONLY a library for other mods!<br><br><strong>Syntax</strong><br>To eliminate confusion, certain vocabulary will be defined here. When a guide using A Culinary Artillery uses these words, they are in a direct and specific manner.<br><br><i>Bake</i> - Place an item in a hot clay oven.<br><i>Boil</i> - Place the items in a Saucepan or Cauldron on a hot firepit.<br><i>Cook</i> - Place an item in a firepit's upper slot.<br><i>Dry Age</i> - Place the item on a Meat Rack by right-clicking, then wait for it to dry age. If the meat starts to rot before aging, it will NOT age.<br><i>Knead</i> - Place items in the top 6 slots of the Mixing Bowl and right-click to output an item.<br><i>Mix</i> - Place a cooking pot in the lower-left slot of a Mixing Bowl, then add food to the top 6 slots and right-click to output a meal.<br><i>Press</i> - Place a stack of items in the Fruit Press and right-click to begin pressing.<br><br><i>Expanded Food</i> - A special kind of food that can have multiple nutrition types.<br><br><strong><i>NEW COOKING BLOCKS</i></strong><br><br><strong><a href=\"handbook://block-aculinaryartillery:bottle-clay-blue-fired\">Bottles</a></strong><br>Made from clay or glass, bottles are capable of holding liquids in the same manner as bowls and can be placed in the world or on shelves or <a href=\"handbook://block-aculinaryartillery:bottlerack-north\">bottle racks</a>. Can be used to ferment drinks or for liquid consumption.<br><strong><a href=\"handbook://block-aculinaryartillery:meathooks-aged-copper-east\">Meat Rack</a></strong><br>Items with the 'meathookable' attribute can be Dried on a meat rack. This process ages the meat and boosts its nutritional value. Non-food items can be hung from the rack, such as mini-cauldrons, saucepans, and meat cleavers.<br><strong><a href=\"handbook://block-aculinaryartillery:mixingbowl-blue\">Mixing Bowl</a></strong><br>Vital for creating many Expanded Foods. Can take 6 slots of food or liquid, then Knead it together into a new item. Placing a pot into it allows you to Mix certain meals. It can be mechanically powered by connecting an axle to the top or bottom of the block.<br>The mixing bowl can be locked with <hk>Ctrl</hk>+<icon name='rightmousebutton'></icon> on the bowl. When locked, it will only accept the ingredients that were in it, and in those specific slots. It cannot automatically accept liquids.<br><strong><a href=\"handbook://block-aculinaryartillery:saucepan-blue-fired\">Saucepan</a></strong><br>Functions somewhat similarly to a bucket, but you can place it onto a firepit to Boil the liquids inside. In order to Boil something in the saucepan, it must be placed into its slots. It is capable of turning some solids into liquids, and turning some liquids into solids. Press <hk>Ctrl</hk>+<hk>Shift</hk>+<icon name='rightmousebutton'></icon> to place a lid on it, slightly increasing the lifespan of liquids within.<br><strong><a href=\"handbook://block-aculinaryartillery:cauldron-iron\">Cauldron</a></strong><br>The cauldron is a larger version of the saucepan and is also used to Boil liquids. It is created by pouring liquid metal into a clay cauldron mold. You can also place a lid on the cauldron, but it is more effective than the saucepan's lid.<br><strong><a href=\"handbook://block-aculinaryartillery:spile-copper-north\">Spile</a></strong><br>Jam this into a tree and place a bucket or saucepan beneath it to collect sap from the tree during certain times of the year. Does nothing on its own, another mod such as Expanded Foods is required to add new liquids.<br><br><strong><i>NEW COOKING ITEMS</i></strong><br><br><strong><a href=\"handbook://item-aculinaryartillery:rollingpin-maple\">Rolling Pin</a></strong><br>Carved from logs or smithed, rolling pins can be used to flatten foods such as meat and pasta dough. They are also a weak weapon.<br><br><strong>EGG CHANGES</strong><br>Any egg can be cracked into a bowl or bucket. Partially cracking it with <hk>Ctrl</hk>+<icon name='rightmousebutton'></icon> results in 0.1 L of <strong><a href=\"handbook://item-aculinaryartillery:eggwhiteportion\">Liquid Egg White</a></strong> and an <strong><a href=\"handbook://item-aculinaryartillery:eggyolk-chicken\">Egg Yolk</a></strong> item, which can be cracked again for 0.1 L of <strong><a href=\"handbook://item-aculinaryartillery:eggyolkportion-chicken\">Liquid Egg Yolk</a></strong>. These can be used as breading and will have more uses in the future. You can mix these liquids or fully crack an egg with <hk>Ctrl</hk>+<hk>Shift</hk>+<icon name='rightmousebutton'></icon> to get 0.1 L of <strong><a href=\"handbook://item-aculinaryartillery:eggyolkfullportion-chicken\">Liquid Egg</a></strong>, which is used in place of raw eggs in many recipes. Once an egg is cracked, it results in <strong><a href=\"handbook://item-aculinaryartillery:eggshell\">Eggshells</a></strong>, which can be used as fertilizer or animal feed.",
-
   "craftinginfo-mixing-title": "Crafting Mechanic: Kneading & Mixing",
   "craftinginfo-mixing-text": "<strong>Mixing</strong><br><i>The popular stereotype of the chef is that of a skeptic and a pessimist. Nothing could be further from the truth! Gastronomists must be optimists at heart, in order to block out the incessant chorus of those who say \"It cannot be done.\"</i><br><br>To craft a <a href=\"handbook://block-aculinaryartillery:mixingbowl-blue\">mixing bowl</a> is to approach a culinary event horizon. Through the labor of creation, infinite possibilies awaken. Once a mixing bowl is placed, <icon name='rightmousebutton'></icon> it in order to open the menu. There are 6 slots at the top - these are where ingredients are placed. The lower-right slot is the output slot, where finished foods or meals are placed. The lower-left slot is only used when mixing meals, and is reserved for the cooking pot.<br><i>NOTE</i>: To <strong>knead</strong> something is to create it in the mixing bowl without a cooking pot, outputting an item. To <strong>mix</strong> something is to create it in the mixing bowl WITH a cooking pot, outputting a meal.<br><br>Once your ingredients are placed, either hold <icon name='rightmousebutton'></icon> on the mixing bowl, or if you have a <a href=\"handbook://block-aculinaryartillery:poweredmixingbowl-blue-whitemarble\">powered mixing bowl</a> then you may utilize mechanical power through the bottom of the machine. This will start kneading your ingredients together. If your output slot is full, then the kneaded creation will be output directly next to the mixing bowl (hopefully into a <a href=\"handbook://block-hopper\">hopper</a> instead of the dirty ground).<br><br>Mixing meals works slightly differently. Unlike kneading foods (and like when creating meals in a cooking pot), a meal can only be mixed with exact ingredient proportions. In order to mix a meal, you MUST have a cooking pot in the lower-left slot, and it will ALWAYS be output into the lower-right slot - never dumped out of the mixing bowl. You can only have one cooking pot in an input/output slot at a time, they do not stack.<br><br><i>TIP</i>: You can click <hk>Ctrl</hk>+<icon name='rightmousebutton'></icon> on the top of the mixing bowl to \"lock\" its ingredients in place so they may not be changed. ",
   "handbook-mealrecipe-kneadingsearchkeywords": "kneading recipes",
   "handbook-mealrecipe-mixingsearchkeywords": "mixing recipes",
-
   "craftinginfo-simmering-title": "Crafting Mechanic: Simmering",
   "craftinginfo-simmering-text": "<strong>Simmering</strong><br><i>What actually transpires beneath the veil of a cauldron lid? Decent people shouldn't think too much about that.</i><br><br>A wide world of culinary options is at your fingertips, once you learn how to throw something into a hot pot of water (or other liquids). In order to start simmering food, fire a <a href=\"handbook://block-aculinaryartillery:saucepan-blue-fired\">saucepan</a>. Alternately, cast a <a href=\"handbook://block-aculinaryartillery:cauldron-iron\">cauldron</a> or <a href=\"handbook://block-aculinaryartillery:cauldronmini-iron\">small cauldron</a> or purchase one from a Kitchenware Trader. Once you have your new cooking implement, place it into a firepit, this will add 4 \"simmering\" slots to the firepit inventory, similar to when <a href=\"handbook://craftinginfo-mealcooking\">making meals</a>. Simmering ALWAYS requires a liquid, and anywhere from 1 to 4 slots may be required to make a new food item.<br>All used slots must hold an equal amount of portion, and portion sizes for any given item may be found directly on the item's page, under the \"Created by Simmering\" section (see <a href=\"handbook://item-expandedfoods:gelatin-blueberry\">gelatin</a> for example).<br><br>A simmer container can output items in two different ways: Solid items will be placed into the output slot and may be directly grabbed with your hands, as your container remains in its slot. Liquid items are placed into your simmer container, which is then moved from the input slot on into the output slot and <strong>must</strong> be removed from that slot in order to be used further.",
   "handbook-mealrecipe-simmersearchkeywords": "simmer recipes",
-
   "aculinaryartillery:smeltdesc-simmer-title": "Simmers into",
-
   "aculinaryartillery:handbook-createdby-mixingbowl": "Kneading",
   "aculinaryartillery:handbook-createdby-simmering": "Simmering (in saucepan or cauldron)",
-  
   "aculinaryartillery:firepit-gui-willwaste-liquid": "(will waste {0} of {1})",
   "aculinaryartillery:firepit-gui-willwaste": "(will waste {0}x {1})",
-
-  "aculinaryartillery:Will make {0}" : "Will make {0}",
-  "aculinaryartillery:made with " : "made with ",
-  "aculinaryartillery:and " : "and ",
+  "aculinaryartillery:Will make {0}": "Will make {0}",
+  "aculinaryartillery:made with ": "made with ",
+  "aculinaryartillery:and ": "and ",
   "aculinaryartillery:Made with ": "Made with ",
-
   "block-spilemold-blue-fired": "Earthy brown ceramic spile mold",
   "block-spilemold-earthyorange-fired": "Earthy orange ceramic spile mold",
   "block-spilemold-black-fired": "Black ceramic spile mold",
@@ -679,30 +620,25 @@
   "block-spilemold-blue-raw": "Raw blue clay spile mold",
   "block-spilemold-red-raw": "Raw red clay spile mold",
   "block-spilemold-fire-raw": "Raw fire clay spile mold",
-
   "item-creature-trader-*-kitchenware-cold": "Kitchenware trader (cold)",
   "item-creature-trader-*-kitchenware-temperate": "Kitchenware trader (temperate)",
   "item-creature-trader-*-kitchenware-desert": "Kitchenware trader (desert)",
   "game:tradingwindow-trader-male-kitchenware-*": "Local goods - {0} the kitchenware trader",
   "game:tradingwindow-trader-female-kitchenware-*": "Local goods - {0} the kitchenware trader",
-
   "item-clothes-head-c-hat": "Chef's hat",
   "item-clothes-head-c-hat1": "Chef's hat",
   "item-clothes-head-c-hat2": "Chef's hat",
   "itemdesc-clothes-head-c-*": "Seize the day, one spoonful at a time.",
   "item-handbooktitle-chefhead": "Chef's hat",
   "item-handbooktext-chefhead": "Also known as a <i>toque blanche</i>, this hat was worn by members of the ancient Gastronomist's Guild to signal their rank and political neutrality to the rest of society. As the world turned to rot, the venerable Gastronomist's toque became little more than a relic, never to grace a warm kitchen again. Hands that once grasped rolling pins and frying pans instead had to wield sword and shield to protect the dying hearth.",
-
   "item-clothes-head-l33that": "l33t chef's hat",
   "itemdesc-clothes-head-l33that": "The blackened crown christening an elite Gastronomist.",
   "item-handbooktitle-l33that": "l33t chef's hat",
   "item-handbooktext-l33that": "The fell <i>toque noire</i> has only graced the brows of royal gastronomists. Fearless knights of sensation, the most elite chefs are as at home in the frigid wilds as they are in a boiling kitchen, pushing the horizons of taste and elegance with exquisite precision. These paragons were relentlessly nomadic, never content to limit themselves to a singular court, and their stately hats ensured they had free reign in any kitchen.",
-
   "item-clothes-waist-l33tapron": "l33t chef's apron",
   "itemdesc-clothes-waist-l33tapron": "The royal apron, herald of an elite Gastronomist.",
   "item-handbooktitle-l33tapron": "l33t chef's apron",
   "item-handbooktext-l33tapron": "Any unknown person caught wearing the black cotton apron of the highest-ranking gastronomists was harshly punished. To be worthy of the dark regalia, many chefs toiled away for decades - but the right combination of vision and practical experience was hard to acquire. Entire generations went by without any elite gastronomists. Each swore a vow unto the ancient <i>'Source Culinaire'</i> before taking the black and renouncing their former identities, fully consigning their lives to the advancement of culinary enlightenment.",
-
   "item-rollingpin-douglasfir": "Douglas fir rolling pin",
   "item-rollingpin-willow": "Willow rolling pin",
   "item-rollingpin-honeylocust": "Honey locust rolling pin",
@@ -747,9 +683,7 @@
   "item-rollingpin-ash": "Ash rolling pin",
   "item-rollingpin-mangrove": "Mangrove rolling pin",
   "item-rollingpin-charred": "Charred rolling pin",
-
   "item-eggyolk-wildturkey": "Cracked Wild Turkey Egg",
-
   "item-eggyolkportion-wildturkey": "Wild turkey egg yolk portion",
   "game:recipeingredient-item-eggyolkportion-wildturkey": "wild turkey egg yolk",
   "recipeingredient-item-eggyolkportion-wildturkey-insturmentalcase": "wild turkey egg yolk",
@@ -759,7 +693,6 @@
   "game:meal-ingredient-stew-secondary-eggyolkportion-wildturkey": "wild turkey egg",
   "game:meal-ingredient-soup-primary-eggyolkportion-wildturkey": "wild turkey egg",
   "game:meal-ingredient-soup-secondary-eggyolkportion-wildturkey": "wild turkey egg",
-
   "item-eggyolkfullportion-wildturkey": "Liquid wild turkey egg portion",
   "game:recipeingredient-item-eggyolkfullportion-wildturkey": "liquid wild turkey egg",
   "recipeingredient-item-eggyolkfullportion-wildturkey-insturmentalcase": "liquid wild turkey egg",
@@ -769,29 +702,24 @@
   "game:meal-ingredient-stew-secondary-eggyolkfullportion-wildturkey": "wild turkey egg",
   "game:meal-ingredient-soup-primary-eggyolkfullportion-wildturkey": "wild turkey egg",
   "game:meal-ingredient-soup-secondary-eggyolkfullportion-wildturkey": "wild turkey egg",
-  
   "handbook-crackinghelp-title": "Egg Cracking Tips",
   "handbook-crackinghelp-text": "To crack eggs into a bowl or bucket, equip an egg and target the container, then hold <hk>Shift</hk>+<icon name='rightmousebutton'></icon> to 'partially' crack it, resulting in an <a href=\"handbook://item-aculinaryartillery:eggyolk-chicken\">cracked egg</a> in your hand and <a href=\"handbook://item-aculinaryartillery:eggwhiteportion\">egg white</a> in the container. Cracked eggs can be further cracked with <hk>Shift</hk>+<icon name='rightmousebutton'></icon> to leave an <a href=\"handbook://item-aculinaryartillery:eggshell\">egg shell</a> in your hand and <a href=\"handbook://item-aculinaryartillery:eggyolkportion-chicken\">egg yolk</a> in the container.<br>Alternately, hold <hk>Shift</hk>+<hk>Ctrl</hk>+<icon name='rightmousebutton'></icon> to 'fully' crack the egg, resulting in an <a href=\"handbook://item-aculinaryartillery:eggshell\">egg shell</a> in your hand and <a href=\"handbook://item-aculinaryartillery:eggyolkfullportion-chicken\">liquid egg</a> in the container.",
-
   "item-hoovedwearables-head-white-bridle1": "Bridle with snaffle bit (Chef's hat)",
   "item-hoovedwearables-head-l33t-bridle1": "Bridle with snaffle bit (l33t chef's hat)",
   "itemdesc-hoovedwearables-head-*-bridle1": "Useful for precise, short distance travel.",
   "item-hoovedwearables-head-white-bridle2": "Bridle with curb bit (Chef's hat)",
   "item-hoovedwearables-head-l33t-bridle2": "Bridle with curb bit (l33t chef's hat)",
   "itemdesc-hoovedwearables-head-*-bridle2": "Useful for long distance travel.",
-
   "game:piemaking-alreadycomplete": "This pie is already finished!",
   "game:piemaking-unabletoaddtopping": "You can't mix this topping with the other ingredients in the pie.",
   "game:piemaking-notenoughdough": "Need at least {0} of this dough to create a pie.",
   "game:piemaking-notenoughliquid": "Need at least {0:0.#}L liquid for this filling.",
   "game:piemaking-notenoughitems": "Need at least {0} items for this filling.",
   "game:blockhelp-pie-addcrustortopping": "Add crust or topping",
-  
   "pie-single-aculinaryartillery:eggyolkfullportion-chicken-raw": "Liquid chicken egg pie (raw)",
   "pie-single-aculinaryartillery:eggyolkfullportion-chicken-partbaked": "Liquid chicken egg pie (part-baked)",
   "pie-single-aculinaryartillery:eggyolkfullportion-chicken-perfect": "Liquid chicken egg pie",
   "pie-single-aculinaryartillery:eggyolkfullportion-chicken-charred": "Liquid chicken egg pie (charred)",
-
   "item-sealingwax-wax-generic-hot": "Sealing wax",
   "item-sealingwax-wax-generic-cold": "Hardened wax",
   "item-sealingwax-wax-black-hot": "Sealing wax (black)",
@@ -814,7 +742,6 @@
   "item-sealingwax-wax-white-cold": "Hardened wax (white)",
   "item-sealingwax-wax-yellow-hot": "Sealing wax (yellow)",
   "item-sealingwax-wax-yellow-cold": "Hardened wax (yellow)",
-
   "incontainer-item-sealingwax-wax-generic-hot": "sealing wax",
   "game:incontainer-item-sealingwax-wax-generic-hot": "sealing wax",
   "incontainer-item-sealingwax-wax-generic-cold": "hardened wax",
@@ -861,10 +788,8 @@
   "game:incontainer-item-sealingwax-wax-yellow-cold": "hardened wax (yellow)",
   "item-handbooktitle-sealingwax": "Sealing Wax",
   "item-handbooktext-sealingwax": "In the past, sealing wax had numerous purposes amongst the now-forgotten nobility. Presently, survivors use it to ensure whatever precious liquids they find last as long as possible, and is still a signifier of status or prestige.<br><br><strong>HOW TO SEAL BOTTLES/JUGS</strong><br>Place an open liquid container with hot wax on the ground, then equip a closed bottle or jug and press <hk>Shift</hk> + <icon name='rightmousebutton'></icon> while targeting the container to dip your bottle/jug into it, using 0.1L of hot wax.<br>To break the wax, equip a knife in your off-hand and a sealed bottle in your main hand, then hold <hk>Shift</hk> + <icon name='rightmousebutton'></icon> until the wax is cut away.",
-  
   "itemdesc-sealingwax-*-*-hot": "Hot wax is always a great final touch.",
   "itemdesc-sealingwax-*-*-cold": "For sealing and forgetting.",
-
   "block-sealingwaxbrick-wax-generic-hard": "Hardened wax brick",
   "block-sealingwaxbrick-wax-black-hard": "Hardened wax brick (black)",
   "block-sealingwaxbrick-wax-blue-hard": "Hardened wax brick (blue)",
@@ -876,7 +801,6 @@
   "block-sealingwaxbrick-wax-red-hard": "Hardened wax brick (red)",
   "block-sealingwaxbrick-wax-white-hard": "Hardened wax brick (white)",
   "block-sealingwaxbrick-wax-yellow-hard": "Hardened wax brick (yellow)",
-
   "blockdesc-sealingwaxbrick-*-*-hard": "Bricks meant to preserve that which rots and corrupts.",
   "block-handbooktext-sealingwaxbrick": "Once you have a liquid container full of hardened wax, press <hk>Ctrl</hk> + <icon name='rightmousebutton'></icon> while targeting the ground to dump its contents, which you can then collect."
 }
