@@ -7,11 +7,17 @@
 - Mechanized Mixer & Cutting Board partially added; no they don't work yet stop asking me
 - Current trader building changed to spawn in temperate climates; desert + cold trader buildings added
 - New, larger spile mold shape
+- Liquid wax fixed so 1L hardens into 1L of hard wax
+- Large iron cauldron added (separate from cast-iron cauldron)
 
 ~1.22_v2.0.0-dev.35~
-- Liquid wax fixed so 1L hardens into 1L of hard wax
-
 - Russian translation updated (thanks to ChimMAG!)
+
+Lazula stuff:
+- Fixed: AddExtraNutritionFacts did not resolve seasoning stack
+- Fixed: Multiple crashes when item attributes do not exist
+- Tweak: Add block help to meat rack
+
 
 ~1.22_v2.0.0-dev.34~
 - Meat rack now has default textures within the shape (should eliminate log spam)
@@ -20,7 +26,7 @@ Lazula stuff:
 Feature: Add seasoning system
 
 ~1.22_v2.0.0-dev.33~
-- Wax brick describes how to get it from liquid containers in the handboo
+- Wax brick describes how to get it from liquid containers in the handbook
 - Meat hook shape updated to be better centered
 - Rolling pin meat rack shape updated to be better centered
 - Russian translation updated (thanks to ChimMAG!)
