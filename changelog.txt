@@ -13,14 +13,12 @@
 - Updated to 1.23!
 - Rolling pin now acts like a blunt weapon
 
+
 ~1.22_v2.0.0-dev.36~
-- Hair should no longer clip through the chef's hat - DONE!!!
+- Hair should no longer clip through the chef's hat
 - Large iron cauldron added (separate from cast-iron cauldron)
 
 Lazula stuff:
-- Fixed: Infinite loop when failing to generate valid random meals
-
-~1.22_v2.0.0-dev.36~
 - Fixed: Infinite loop when failing to generate valid random meals
   Vanilla bug, backported fix from 1.23
 
@@ -31,7 +29,6 @@ Lazula stuff:
 - Fixed: AddExtraNutritionFacts did not resolve seasoning stack
 - Fixed: Multiple crashes when item attributes do not exist
 - Tweak: Add block help to meat rack
-
 
 ~1.22_v2.0.0-dev.34~
 - Meat rack now has default textures within the shape (should eliminate log spam)
