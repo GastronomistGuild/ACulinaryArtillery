@@ -68,7 +68,7 @@
 	"variantgroups": [
 		{
 			"code": "metal",
-			"states": [ "copper", "tinbronze", "bismuthbronze", "blackbronze", "iron", "steel", "meteoriciron" ]
+			"states": [ "copper", "tinbronze", "bismuthbronze", "blackbronze", "iron", "steel", "meteoriciron", "ironcraft" ]
 		}
 	],
 	"creativeinventory": {
@@ -171,7 +171,19 @@
 				"base": "block/cauldron/meteoriciron",
 				"overlays": [ "block/cauldron/metaloverlaygradient" ]
 			}
-		}
+		},
+        "*-ironcraft": {
+            "metal": { "base": "game:block/metal/sheet/iron1" },
+            "metal2": { "base": "game:block/metal/sheet/electrum1" },
+            "metaldark": {
+                "base": "game:block/metal/sheet/iron1",
+                "overlays": [ "block/cauldron/metaloverlay" ]
+            },
+            "metalgradient": {
+                "base": "game:block/metal/sheet/iron1",
+                "overlays": [ "block/cauldron/metaloverlaygradient" ]
+            }
+        }
 	},
 	"replaceable": 500,
 	"resistance": 1.5,
@@ -198,7 +210,7 @@
       "*-tinbronze": 7600,
       "*-bismuthbronze": 7900,
       "*-blackbronze": 9000,
-      "*-iron": 7870,
+      "@*-(iron|ironcraft)": 7870,
       "*-meteoriciron": 7800,
       "*-steel": 7820
     },

@@ -8,12 +8,17 @@
 - Current trader building changed to spawn in temperate climates; desert + cold trader buildings added
 - New, larger spile mold shape
 - Liquid wax fixed so 1L hardens into 1L of hard wax
-- Large iron cauldron added (separate from cast-iron cauldron)
 
-~1.22_v2.0.0-dev.36~
+~1.22_v2.0.0-dev.37~
 - Updated to 1.23!
 - Rolling pin now acts like a blunt weapon
+
+~1.22_v2.0.0-dev.36~
 - Hair should no longer clip through the chef's hat - DONE!!!
+- Large iron cauldron added (separate from cast-iron cauldron)
+
+Lazula stuff:
+- Fixed: Infinite loop when failing to generate valid random meals
 
 ~1.22_v2.0.0-dev.36~
 - Fixed: Infinite loop when failing to generate valid random meals

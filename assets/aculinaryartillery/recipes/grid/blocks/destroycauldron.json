@@ -62,6 +62,18 @@
   {
     "ingredientPattern": "CA",
     "ingredients": {
+      "C": { "type": "item", "tags": ["tool-chisel"], "allowedVariants": ["iron", "meteoriciron", "steel"], "isTool": true, "toolDurabilityCost": 2000 },
+      "A": { "type": "block", "code": "cauldron-ironcraft" }
+    },
+    "width": 1,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": true,
+    "output": { "type": "item", "code": "game:ingot-iron", "quantity": 9 }
+  },
+  {
+    "ingredientPattern": "CA",
+    "ingredients": {
       "C": { "type": "item", "tags": ["tool-chisel"], "allowedVariants": ["meteoriciron", "steel"], "isTool": true, "toolDurabilityCost": 2800 },
       "A": { "type": "block", "code": "cauldron-meteoriciron" }
     },
@@ -136,6 +148,18 @@
     "ingredients": {
       "C": { "type": "item", "tags": ["tool-chisel"], "allowedVariants": ["iron", "meteoriciron", "steel"], "isTool": true, "toolDurabilityCost": 2000 },
       "A": { "type": "block", "code": "cauldronmini-iron" }
+    },
+    "width": 1,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": true,
+    "output": { "type": "item", "code": "game:ingot-iron", "quantity": 2 }
+  },
+  {
+    "ingredientPattern": "CA",
+    "ingredients": {
+      "C": { "type": "item", "tags": ["tool-chisel"], "allowedVariants": ["iron", "meteoriciron", "steel"], "isTool": true, "toolDurabilityCost": 2000 },
+      "A": { "type": "block", "code": "cauldronmini-ironcraft" }
     },
     "width": 1,
     "height": 2,

@@ -10,5 +10,17 @@
     "width": 3,
     "height": 3,
     "output": { "type": "block", "code": "aculinaryartillery:cauldron-{metal}" }
+  },
+  {
+    "ingredientPattern": "ST_,U_U,IT_",
+    "ingredients": {
+      "S": { "type": "item", "tags": ["tool-solderingiron"], "isTool": true, "toolDurabilityCost": 5 },
+      "T": { "type": "item", "code": "game:metalplate-iron" },
+      "U": { "type": "item", "code": "game:metalplate-iron","quantity": 2},
+      "I": { "type": "item", "code": "game:solderbar-*", "quantity": 6,  "allowedVariants": ["tin", "silver"] }
+    },
+    "width": 3,
+    "height": 3,
+    "output": { "type": "block", "code": "aculinaryartillery:cauldron-ironcraft" }
   }
 ]

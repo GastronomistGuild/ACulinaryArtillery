@@ -176,6 +176,19 @@
         }
       },
       {
+        "code": "aculinaryartillery:cauldron-ironcraft",
+        "type": "block",
+        "stacksize": 1,
+        "stock": {
+          "avg": 1,
+          "var": 0
+        },
+        "price": {
+          "avg": 28,
+          "var": 7
+        }
+      },
+      {
         "code": "aculinaryartillery:cauldron-iron",
         "type": "block",
         "stacksize": 1,
@@ -264,6 +277,19 @@
         "price": {
           "avg": 9,
           "var": 2.25
+        }
+      },
+      {
+        "code": "aculinaryartillery:cauldronmini-ironcraft",
+        "type": "block",
+        "stacksize": 1,
+        "stock": {
+          "avg": 1,
+          "var": 0
+        },
+        "price": {
+          "avg": 11,
+          "var": 2.5
         }
       },
       {
