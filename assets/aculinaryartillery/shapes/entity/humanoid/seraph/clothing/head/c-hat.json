@@ -8,14 +8,14 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"c-hat": "entity/humanoid/seraphclothes/head/c-hat"
+      "c-hat": "entity/humanoid/seraphclothes/head/c-hat"
 	},
 	"elements": [
 		{
-			"name": "group",
+			"name": "hidehat",
 			"stepParentName": "Head",
-			"from": [ -4.9, 3.5, -5.5 ], 
-			"to": [ -4.9, 3.5, -5.5 ], 
+			"from": [ -4.9, 3.5, -5.5 ],
+			"to": [ -4.9, 3.5, -5.5 ],
 			"rotationOrigin": [ -0.5, 3.5, -0.55 ],
 			"faces": {
 				"north": { "texture": "#c-hat", "uv": [ 0.0, 0.0, 0.5, 0.5 ] },
@@ -28,8 +28,8 @@
 			"children": [
 				{
 					"name": "cube0",
-					"from": [ 4.4, 0.0, 4.85 ], 
-					"to": [ 11.6, 4.0, 11.15 ], 
+					"from": [ 4.4, 0.0, 4.85 ],
+					"to": [ 11.6, 4.0, 11.15 ],
 					"rotationOrigin": [ 4.4, 0.0, 4.85 ],
 					"faces": {
 						"north": { "texture": "#c-hat", "uv": [ 0.0, 12.0, 7.0, 16.0 ], "autoUv": false },
@@ -42,8 +42,8 @@
 				},
 				{
 					"name": "cube1",
-					"from": [ 3.0, 3.975, 5.9289 ], 
-					"to": [ 13.0, 7.475, 10.0711 ], 
+					"from": [ 3.0, 3.975, 5.9289 ],
+					"to": [ 13.0, 7.475, 10.0711 ],
 					"rotationOrigin": [ 8.0, 6.0, 8.0 ],
 					"rotationY": -22.5,
 					"faces": {
@@ -57,8 +57,8 @@
 					"children": [
 						{
 							"name": "cube2",
-							"from": [ 0.0, 0.025, 0.0 ], 
-							"to": [ 10.0, 3.525, 4.1421 ], 
+							"from": [ 0.0, 0.025, 0.0 ],
+							"to": [ 10.0, 3.525, 4.1421 ],
 							"rotationOrigin": [ 5.0, 2.025, 2.0711 ],
 							"rotationY": 45.0,
 							"faces": {
@@ -72,8 +72,8 @@
 						},
 						{
 							"name": "cube3",
-							"from": [ 2.9289, 0.05, -2.9289 ], 
-							"to": [ 7.0711, 3.55, 7.0711 ], 
+							"from": [ 2.9289, 0.05, -2.9289 ],
+							"to": [ 7.0711, 3.55, 7.0711 ],
 							"rotationOrigin": [ 5.0, 2.025, 2.0711 ],
 							"faces": {
 								"north": { "texture": "#c-hat", "uv": [ 4.0, 0.0, 8.0, 4.0 ], "autoUv": false },
@@ -86,8 +86,8 @@
 						},
 						{
 							"name": "cube4",
-							"from": [ 2.9289, 0.075, -2.9289 ], 
-							"to": [ 7.0711, 3.575, 7.0711 ], 
+							"from": [ 2.9289, 0.075, -2.9289 ],
+							"to": [ 7.0711, 3.575, 7.0711 ],
 							"rotationOrigin": [ 5.0, 2.025, 2.0711 ],
 							"rotationY": 45.0,
 							"faces": {

@@ -14,7 +14,8 @@
       "rainProtectionPerc": 1,
       "wearableAttachment": true,
       "clothescategory": "head",
-      "disableElements": ["Ponytail1"],
+      "disableElements": ["ponytailhigh", "hair-uncovered", "sidehigh", "hoodshoulder", "hoodupperover" ],
+      "keepElements": ["hair-covered", "hoodtight"],
       "attachedShapeBySlotCode": {
         "*-head": {"base":  "entity/humanoid/seraph/clothing/head/c-hat1"}
       },
