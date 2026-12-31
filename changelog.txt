@@ -15,6 +15,10 @@
 - Rolling pin now acts like a blunt weapon
 - Hair should no longer clip through the chef's hat - DONE!!!
 
+~1.22_v2.0.0-dev.36~
+- Fixed: Infinite loop when failing to generate valid random meals
+  Vanilla bug, backported fix from 1.23
+
 ~1.22_v2.0.0-dev.35~
 - Russian translation updated (thanks to ChimMAG!)
 
