@@ -8,6 +8,10 @@
 - Current trader building changed to spawn in temperate climates; desert + cold trader buildings added
 - New, larger spile mold shape
 
+~1.22_v2.0.0-dev.36~
+- Fixed: Infinite loop when failing to generate valid random meals
+  Vanilla bug, backported fix from 1.23
+
 ~1.22_v2.0.0-dev.35~
 - Liquid wax fixed so 1L hardens into 1L of hard wax
 

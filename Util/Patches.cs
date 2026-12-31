@@ -1330,14 +1330,163 @@ namespace ACulinaryArtillery
     }
 
 
+    /// <summary>
+    /// Fixed version from 1.23. Prevents an infinite loop when failing to create a matching meal.
+    /// </summary>
     [HarmonyPatch(typeof(CookingRecipe), "GenerateRandomMeal")]
-    public static class CookingRecipeRandomPatch
+    public static class CookingRecipeRandomMealPatch
     {
-        public static bool Prefix(ref CookingRecipe __instance, ref ICoreClientAPI api, ref Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? cachedValidStacksByIngredient)
+        public static bool Prefix(ref CookingRecipe __instance, ref ItemStack?[] __result, ref ICoreClientAPI api, ref Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? cachedValidStacksByIngredient, ItemStack[] allstacks, int slots = 4, ItemStack? ingredientStack = null)
         {
-            if (__instance.Ingredients == null) return false;
+            if (__instance.Ingredients == null) { __result = new ItemStack?[slots]; return false; }
             cachedValidStacksByIngredient ??= HandbookInfoExtensions.CreateCachedMealRecipeStacks(api, __instance);
-            return true;
+
+            __result = GenerateRandomMeal(__instance, api, ref cachedValidStacksByIngredient, allstacks, slots, ingredientStack);
+            return false;
+        }
+
+        public static ItemStack?[] GenerateRandomMeal(CookingRecipe recipe, ICoreAPI api, ref Dictionary<CookingRecipeIngredient, HashSet<ItemStack?>>? cachedValidStacksByIngredient, ItemStack[] allstacks, int slots = 4, ItemStack? ingredientStack = null)
+        {
+            var validStacksByIngredient = cachedValidStacksByIngredient;
+
+            if (validStacksByIngredient == null && recipe.Ingredients != null)
+            {
+                validStacksByIngredient = [];
+
+                foreach (var ingredient in recipe.Ingredients)
+                {
+                    HashSet<ItemStack?> ingredientStacks = [];
+
+                    CookingRecipeIngredientPatcher.Resolve(ingredient, api.World, "handbook meal recipes");
+                    foreach (var astack in allstacks)
+                    {
+                        if (ingredient.GetMatchingStack(astack) is not CookingRecipeStack vstack) continue;
+
+                        ItemStack stack = astack.Clone();
+                        stack.StackSize = vstack.StackSize;
+
+                        if (BlockLiquidContainerBase.GetContainableProps(stack) is WaterTightContainableProps props)
+                        {
+                            stack.StackSize *= (int)(props.ItemsPerLitre * ingredient.PortionSizeLitres);
+                        }
+
+                        ingredientStacks.Add(stack);
+                    }
+
+                    if (ingredient.MinQuantity <= 0) ingredientStacks.Add(null);
+
+                    validStacksByIngredient.Add(ingredient.Clone(), ingredientStacks);
+                }
+
+                cachedValidStacksByIngredient = validStacksByIngredient;
+            }
+
+            if (validStacksByIngredient == null) return new ItemStack?[slots];
+
+            List<ItemStack?> randomMeal = new();
+
+            int limit = 0;
+            while (!recipe.Matches(randomMeal.ToArray()) && limit < 10)
+            {
+                limit++;
+                var valIngStacks = new Dictionary<CookingRecipeIngredient, List<ItemStack?>>();
+                foreach (var entry in validStacksByIngredient) valIngStacks.Add(entry.Key.Clone(), entry.Value.ToList());
+                valIngStacks = valIngStacks.OrderBy(x => api.World.Rand.Next()).ToDictionary(item => item.Key, item => item.Value);
+
+                CookingRecipeIngredient? requestedIngredient = null;
+                if (ingredientStack != null)
+                {
+                    var validIngredients = recipe.Ingredients?.Where(ingredient => ingredient.Matches(ingredientStack)).ToList();
+                    requestedIngredient = validIngredients?[api.World.Rand.Next(validIngredients.Count)].Clone();
+                }
+
+                randomMeal = new List<ItemStack?>();
+
+                foreach (var entry in valIngStacks.Where(entry => entry.Key.MinQuantity > 0))
+                {
+                    var ingredient = entry.Key;
+                    var validStacks = entry.Value;
+
+                    if (ingredient.Code == requestedIngredient?.Code)
+                    {
+                        ItemStack? stack = validStacks.First(stack => stack?.Collectible.Code == ingredientStack?.Collectible.Code);
+                        if (stack != null)
+                        {
+                            randomMeal.Add(stack.Clone());
+
+                            ingredient.MinQuantity--;
+                            ingredient.MaxQuantity--;
+                        }
+                        requestedIngredient = null;
+                    }
+
+                    while (ingredient.MinQuantity > 0)
+                    {
+                        randomMeal.Add(validStacks[api.World.Rand.Next(validStacks.Count)]?.Clone());
+
+                        ingredient.MinQuantity--;
+                        ingredient.MaxQuantity--;
+                    }
+
+                    if (ingredient.MaxQuantity > 0) validStacks.Add(null);
+                    else valIngStacks.Remove(ingredient);
+                }
+
+                int tries = slots - randomMeal.Count;
+                int requestedTry = 0;
+                if (requestedIngredient != null) requestedTry = api.World.Rand.Next(tries) + 1;
+                while (tries > 0)
+                {
+                    if (api.World.Rand.NextDouble() > 0.25 || tries == requestedTry)
+                    {
+                        valIngStacks = valIngStacks.OrderBy(x => api.World.Rand.Next()).ToDictionary(item => item.Key, item => item.Value);
+
+                        foreach (var entry in valIngStacks)
+                        {
+                            var ingredient = entry.Key;
+                            var validStacks = entry.Value;
+
+                            if (tries == requestedTry)
+                            {
+                                if (requestedIngredient != null && ingredient.Code != requestedIngredient?.Code) continue;
+
+                                if (ingredient.Code == requestedIngredient?.Code)
+                                {
+                                    ItemStack? stack = validStacks.First(stack => stack?.Collectible.Code == ingredientStack?.Collectible.Code);
+                                    if (stack != null)
+                                    {
+                                        randomMeal.Add(stack.Clone());
+                                        ingredient.MaxQuantity--;
+
+                                        requestedIngredient = null;
+                                        break;
+                                    }
+                                }
+                            }
+
+                            if (ingredient.MaxQuantity > 0 && api.World.Rand.NextDouble() < 0.5)
+                            {
+                                var stack = validStacks[api.World.Rand.Next(validStacks.Count)];
+
+                                if (stack != null)
+                                {
+                                    randomMeal.Add(stack.Clone());
+                                    ingredient.MaxQuantity--;
+
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    tries--;
+                }
+            }
+
+            randomMeal.Shuffle(api.World.Rand);
+
+            while (randomMeal.Count < slots) randomMeal.Add(null);
+            return randomMeal.ToArray();
         }
     }
 
